@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-11-28",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "deck": "Hvert år behandler skifteretterne omkring 4.000 begæringer om gældssanering. Kun hver fjerde afsluttede sag ender med en kendelse — og andelen svinger fra 14 til 42 procent afhængigt af retskredsen.",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "time": "09:00"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "category": "Udland · Dokumentation",
     "date": "2026-11-26",

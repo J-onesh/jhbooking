@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "tags": "hullet i bunden gældssanering gæld skifteretten konkursloven rådighedsbeløb skifteret sø- og handelsretten domstolsstyrelsen retsstat social ulighed økonomi forbrugslån inkasso rki gældsrådgivning konkurs rekonstruktion iværksætteri samfund analyse"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "cat": "Udland · Dokumentation",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",

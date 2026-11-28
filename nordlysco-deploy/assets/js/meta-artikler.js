@@ -6,6 +6,27 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "kategori": "Samfund & Retsstat · Analyse",
+    "dato": "2026-11-28",
+    "tid": "09:00",
+    "min": 14,
+    "billede": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "manchet": "Hvert år behandler skifteretterne omkring 4.000 begæringer om gældssanering. Kun hver fjerde afsluttede sag ender med en kendelse — og andelen svinger fra 14 til 42 procent afhængigt af retskredsen.",
+    "emner": [
+      "samfund",
+      "retsstat",
+      "gaeld",
+      "gaeldssanering",
+      "okonomi",
+      "ulighed",
+      "domstole"
+    ]
+  },
+  {
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",

@@ -42,6 +42,13 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/gaeldssanering-i-danmark-2026.html",
+      "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+      "dato": "2026-11-28",
+      "min": "14",
+      "kategori": "Samfund & Retsstat · Analyse"
+    },
+    {
       "url": "articles/hertil-og-ikke-laengere.html",
       "titel": "Hertil og ikke længere",
       "dato": "2026-11-26",
