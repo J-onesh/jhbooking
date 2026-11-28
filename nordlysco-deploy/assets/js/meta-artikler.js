@@ -84,7 +84,7 @@ window.NORDLYS_META = [
       "krig",
       "gaza",
       "folkeret",
-      "statistik",
+      "statistik"
     ]
   },
   {
@@ -104,7 +104,7 @@ window.NORDLYS_META = [
       "drabssag",
       "las-vegas",
       "undersoegende",
-      "retssag",
+      "retssag"
     ]
   },
   {
@@ -125,7 +125,7 @@ window.NORDLYS_META = [
       "overgreb",
       "metoo",
       "hollywood",
-      "undersoegende",
+      "undersoegende"
     ]
   },
   {
@@ -163,7 +163,7 @@ window.NORDLYS_META = [
       "operation-highjump",
       "kold-krig",
       "myter",
-      "marine",
+      "marine"
     ]
   },
   {
