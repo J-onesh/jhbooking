@@ -6,6 +6,27 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "kategori": "Samfund & Retsstat · Analyse",
+    "dato": "2026-11-28",
+    "tid": "09:00",
+    "min": 14,
+    "billede": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "manchet": "Hvert år behandler skifteretterne omkring 4.000 begæringer om gældssanering. Kun hver fjerde afsluttede sag ender med en kendelse — og andelen svinger fra 14 til 42 procent afhængigt af retskredsen.",
+    "emner": [
+      "samfund",
+      "retsstat",
+      "gaeld",
+      "gaeldssanering",
+      "okonomi",
+      "ulighed",
+      "domstole"
+    ]
+  },
+  {
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
@@ -46,6 +67,68 @@ window.NORDLYS_META = [
     ]
   },
   {
+    "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+    "kategori": "Historie & Mysterier · Baggrund",
+    "dato": "2026-11-23",
+    "tid": "16:20",
+    "min": 15,
+    "billede": "historie-2026/hero.jpg",
+    "alt": "David Ben-Gurion læser erklæringen om staten Israels oprettelse op i Tel Aviv 1948",
+    "manchet": "Israel har haft luftovermagten i hver eneste konflikt siden 1967, og det afspejler sig i dødstallene. Nordlys & Co. har samlet de dokumenterede opgørelser krig for krig, inklusive Syrien, Jordan og Egypten — og markeret, hvor kilderne er uenige, og hvor tallene er politiske.",
+    "emner": [
+      "historie",
+      "mellemoesten",
+      "israel",
+      "krig",
+      "gaza",
+      "folkeret",
+      "statistik"
+    ]
+  },
+  {
+    "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+    "kategori": "Historie & Mysterier · Undersøgende",
+    "dato": "2026-11-23",
+    "tid": "07:30",
+    "min": 6,
+    "billede": "tupac-2026/strip.jpg",
+    "alt": "Las Vegas Boulevard om natten med neonreklamer for Bally’s og Paris Las Vegas",
+    "manchet": "Årtiers modstridende forklaringer og bevismæssige huller efterlader centrale spørgsmål ubesvarede i en af musikhistoriens mest omdiskuterede drabssager.",
+    "emner": [
+      "historie",
+      "tupac",
+      "drabssag",
+      "las-vegas",
+      "undersoegende",
+      "retssag"
+    ]
+  },
+  {
+    "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+    "kategori": "Samfund & Retsstat · Undersøgende",
+    "dato": "2026-11-21",
+    "tid": "14:30",
+    "min": 6,
+    "billede": "magtens-maend/christiansborg-skygge.jpg",
+    "alt": "Christiansborg set fra slotspladsen i skumringen under en tung, mørk himmel",
+    "manchet": "Gennem årtier købte de sig til tavshed med positioner, formuer og advokathære. Men fra danske byretter og Christiansborgs gange til retssale i New York og Paris er et net af overgreb mod kvinder og mindreårige nu blevet trevlet op — og opgøret rammer helt ind i magtens top.",
+    "emner": [
+      "samfund",
+      "retsstat",
+      "magtmisbrug",
+      "overgreb",
+      "metoo",
+      "hollywood",
+      "undersoegende"
+    ]
+  },
+  {
     "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
@@ -61,6 +144,26 @@ window.NORDLYS_META = [
       "klima",
       "energi",
       "tech-ai"
+    ]
+  },
+  {
+    "url": "articles/operation-highjump-1946-1947.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+    "kategori": "Historie & Mysterier · Baggrund",
+    "dato": "2026-11-20",
+    "tid": "06:50",
+    "min": 3,
+    "billede": "operation-highjump-1946-1947/carrier.jpg",
+    "alt": "Douglas R4D-fly på dækket af hangarskibet USS Philippine Sea",
+    "manchet": "USA sendte 13 skibe mod Antarktis efter Anden Verdenskrig. En flyvebåd styrtede ned. Siden blev en barsk polarekspedition til en fortælling om en skjult nazibase.",
+    "emner": [
+      "historie",
+      "antarktis",
+      "operation-highjump",
+      "kold-krig",
+      "myter",
+      "marine"
     ]
   },
   {

@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-11-28",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "deck": "Hvert år behandler skifteretterne omkring 4.000 begæringer om gældssanering. Kun hver fjerde afsluttede sag ender med en kendelse — og andelen svinger fra 14 til 42 procent afhængigt af retskredsen.",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "time": "09:00"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "category": "Udland · Dokumentation",
     "date": "2026-11-26",
@@ -25,6 +37,42 @@ window.NORDLYS_EDITION = [
     "time": "07:30"
   },
   {
+    "title": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+    "category": "Historie & Mysterier · Baggrund",
+    "date": "2026-11-23",
+    "author": "Jonas Håkansson",
+    "minutes": 15,
+    "image": "historie-2026/hero.jpg",
+    "alt": "David Ben-Gurion læser erklæringen om staten Israels oprettelse op i Tel Aviv 1948",
+    "deck": "Israel har haft luftovermagten i hver eneste konflikt siden 1967, og det afspejler sig i dødstallene. Nordlys & Co. har samlet de dokumenterede opgørelser krig for krig, inklusive Syrien, Jordan og Egypten — og markeret, hvor kilderne er uenige, og hvor tallene er politiske.",
+    "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+    "time": "16:20"
+  },
+  {
+    "title": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+    "category": "Historie & Mysterier · Undersøgende",
+    "date": "2026-11-23",
+    "author": "Jonas Håkansson",
+    "minutes": 6,
+    "image": "tupac-2026/strip.jpg",
+    "alt": "Las Vegas Boulevard om natten med neonreklamer for Bally’s og Paris Las Vegas",
+    "deck": "Årtiers modstridende forklaringer og bevismæssige huller efterlader centrale spørgsmål ubesvarede i en af musikhistoriens mest omdiskuterede drabssager.",
+    "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+    "time": "07:30"
+  },
+  {
+    "title": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+    "category": "Samfund & Retsstat · Undersøgende",
+    "date": "2026-11-21",
+    "author": "Jonas Håkansson",
+    "minutes": 6,
+    "image": "magtens-maend/christiansborg-skygge.jpg",
+    "alt": "Christiansborg set fra slotspladsen i skumringen under en tung, mørk himmel",
+    "deck": "Gennem årtier købte de sig til tavshed med positioner, formuer og advokathære. Men fra danske byretter og Christiansborgs gange til retssale i New York og Paris er et net af overgreb mod kvinder og mindreårige nu blevet trevlet op — og opgøret rammer helt ind i magtens top.",
+    "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+    "time": "14:30"
+  },
+  {
     "title": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
     "category": "Klima & Energi · Analyse",
     "date": "2026-11-21",
@@ -35,6 +83,18 @@ window.NORDLYS_EDITION = [
     "deck": "Det havsystem, som blev gjort berømt af filmen “The Day After Tomorrow”, svækkes, mens Grønland smelter — og ny forskning tyder på, at konsekvenserne for Midtvesten kan vare i tusind år.",
     "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
     "time": "12:00"
+  },
+  {
+    "title": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+    "category": "Historie & Mysterier · Baggrund",
+    "date": "2026-11-20",
+    "author": "Jonas Håkansson",
+    "minutes": 3,
+    "image": "operation-highjump-1946-1947/carrier.jpg",
+    "alt": "Douglas R4D-fly på dækket af hangarskibet USS Philippine Sea",
+    "deck": "USA sendte 13 skibe mod Antarktis efter Anden Verdenskrig. En flyvebåd styrtede ned. Siden blev en barsk polarekspedition til en fortælling om en skjult nazibase.",
+    "url": "articles/operation-highjump-1946-1947.html",
+    "time": "06:50"
   },
   {
     "title": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",

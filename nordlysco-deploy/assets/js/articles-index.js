@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "tags": "hullet i bunden gældssanering gæld skifteretten konkursloven rådighedsbeløb skifteret sø- og handelsretten domstolsstyrelsen retsstat social ulighed økonomi forbrugslån inkasso rki gældsrådgivning konkurs rekonstruktion iværksætteri samfund analyse"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "cat": "Udland · Dokumentation",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
@@ -13,10 +19,34 @@ window.NORDLYS_INDEX = [
     "tags": "hertil og ikke længere menneskerettigheder retsstat politi nøgenvisitation højesteret det kriminalpræventive råd dkr folketinget magtens tredeling ragnarok samfund retsstat kronik debat"
   },
   {
+    "title": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+    "cat": "Historie & Mysterier · Baggrund",
+    "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+    "tags": "otte årtier i krig israel 1948 2026 dødstal seksdageskrigen yom kippur libanon intifada gaza syrien jordan egypten luftovermagt historie baggrund mellemøsten"
+  },
+  {
+    "title": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+    "cat": "Historie & Mysterier · Undersøgende",
+    "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+    "tags": "tupac shakur drab las vegas 1996 keffe d davis orlando anderson death row suge knight vidneudsagn officiel udlægning tvivl historie mysterier undersøgende"
+  },
+  {
+    "title": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+    "cat": "Samfund & Retsstat · Undersøgende",
+    "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+    "tags": "fra christiansborg til hollywood magtens mænd metoo overgreb weinstein diddy combs depardieu pelicot epstein maxwell prins andrew sass larsen frank jensen jeppe kofod martin brygmann jes dorph larry nassar r kelly samfund retsstat undersøgende"
+  },
+  {
     "title": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
     "cat": "Klima & Energi · Analyse",
     "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
     "tags": "amoc atlantisk strøm havstrøm chicago klima grønland issmelt klimaændringer the day after tomorrow klima & energi"
+  },
+  {
+    "title": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+    "cat": "Historie & Mysterier · Baggrund",
+    "url": "articles/operation-highjump-1946-1947.html",
+    "tags": "operation highjump antarktis byrd admiral richard byrd 1946 1947 neuschwabenland nazibase flyvebåd george 1 uss philippine sea kold krig myte konspiration historie baggrund"
   },
   {
     "title": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",
