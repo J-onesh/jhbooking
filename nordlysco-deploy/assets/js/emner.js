@@ -56,6 +56,13 @@ window.NORDLYS_EMNE_STOF = {
       "kategori": "Samfund & Retsstat · Interviewserie"
     },
     {
+      "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+      "titel": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+      "dato": "2026-11-21",
+      "min": "6",
+      "kategori": "Samfund & Retsstat · Undersøgende"
+    },
+    {
       "url": "articles/peter-thiel-og-palantir.html",
       "titel": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",
       "dato": "2026-11-18",
@@ -112,6 +119,13 @@ window.NORDLYS_EMNE_STOF = {
       "dato": "2026-11-26",
       "min": "9",
       "kategori": "Udland · Dokumentation"
+    },
+    {
+      "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+      "titel": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+      "dato": "2026-11-23",
+      "min": "15",
+      "kategori": "Historie & Mysterier · Baggrund"
     },
     {
       "url": "articles/iran-radioaktiv-bombe-washington-2026.html",
@@ -203,6 +217,27 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "historie": [
+    {
+      "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+      "titel": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+      "dato": "2026-11-23",
+      "min": "15",
+      "kategori": "Historie & Mysterier · Baggrund"
+    },
+    {
+      "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+      "titel": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+      "dato": "2026-11-23",
+      "min": "6",
+      "kategori": "Historie & Mysterier · Undersøgende"
+    },
+    {
+      "url": "articles/operation-highjump-1946-1947.html",
+      "titel": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+      "dato": "2026-11-20",
+      "min": "3",
+      "kategori": "Historie & Mysterier · Baggrund"
+    },
     {
       "url": "articles/frimurerne-lysbyggerne-2026.html",
       "titel": "1. Washington, hjørnesten lagt med korn, vin og olie",
