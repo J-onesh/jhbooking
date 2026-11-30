@@ -1,0 +1,1888 @@
+@import url('../fonts/inter-lokal.css');
+/* ============================================================
+   NORDLYSCO — Editorial Design System (2026 Broadsheet-Impact)
+   Hvid flade · Sort display-typografi · Dyb nyhedsrød · Gult Seneste-banner
+   ============================================================ */
+:root{
+  --ink:#111317;
+  --ink-2:#1c2026;
+  --ink-3:#2c323c;
+  --navy:#111317;
+  --paper:#f2f3f5;
+  --paper-2:#e5e8ed;
+  --card:#ffffff;
+  --line:#dcdfe6;
+  --line-soft:#eceef2;
+  --line-dark:rgba(255,255,255,.16);
+  --crimson:#c8102e;
+  --crimson-dark:#a30d24;
+  --crimson-deep:#8c0e1f;
+  --crimson-soft:#fdf1f2;
+  --red:#c8102e;
+  --aurora:#c8102e;
+  --aurora-deep:#8c0e1f;
+  --gold:#c8981e;
+  --ticker-bg:#f2c53d;
+  --ticker-label:#dcae23;
+  --ticker-ink:#172337;
+  --text:#1c2026;
+  --muted:#58606e;
+  --serif:"Georgia","Iowan Old Style","Charter","Times New Roman",serif;
+  /* Inter ligger lokalt (assets/fonts) — samme skrift på telefon og computer,
+     og ingen ekstern font-forespørgsel der kan blokere CSP. */
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --max:1180px;
+  --shadow:0 4px 18px rgba(17,19,23,.07);
+  --shadow-hover:0 10px 28px rgba(17,19,23,.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background-color:var(--paper);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.container{width:min(var(--max),100% - 2rem);margin-inline:auto}
+a{color:var(--crimson);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+
+/* ---------- Kicker / Kategori-mærke (roligt, professionelt, nul Kapow) ---------- */
+.kicker{
+  font-family:var(--sans);
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--crimson);
+  display:inline-flex;
+  align-items:center;
+  gap:.42rem;
+  line-height:1.2;
+}
+.kicker::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:1.5px;
+  background:var(--crimson);
+  flex:0 0 auto;
+  display:inline-block;
+}
+.kicker.red{color:var(--crimson)}.kicker.red::before{background:var(--crimson)}
+.kicker.gold{color:#8f6908}.kicker.gold::before{background:var(--gold)}
+
+/* ---------- Øverste statusbjælke (.utility) ---------- */
+.utility{
+  --aurora:#f2c53d;
+  background:var(--crimson-dark);
+  color:rgba(255,255,255,.86);
+  font-size:.71rem;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.utility .container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  padding:.32rem 0;
+}
+.utility a{color:#ffffff;font-weight:600}
+.utility a:hover{color:#f2c53d;text-decoration:none}
+.utility .dot{margin:0 .45rem;color:rgba(255,255,255,.42)}
+.utility .live-dot{
+  display:inline-block;
+  width:.46rem;
+  height:.46rem;
+  border-radius:50%;
+  background:#f2c53d;
+  margin-right:.35rem;
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------- Topbanner / Hoved-bjælke (.masthead — Dyb Mørkerød) ---------- */
+.masthead{
+  --aurora:#f2c53d;
+  background:linear-gradient(180deg,#8b181f 0%,#751218 100%);
+  color:#ffffff;
+  position:sticky;
+  top:0;
+  z-index:200;
+  border-bottom:1px solid rgba(0,0,0,.28);
+  box-shadow:0 3px 14px rgba(17,19,23,.18);
+}
+.masthead .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  padding:.52rem 0;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.68rem;
+  color:#ffffff;
+  min-width:0;
+}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  flex:0 0 auto;
+  width:50px !important;
+  height:50px !important;
+  border-radius:50%;
+  object-fit:contain;
+  box-shadow:0 2px 8px rgba(0,0,0,.32);
+  background:#111317;
+}
+.brand-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+.brand-name{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:1.42rem;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:#ffffff;
+  text-transform:uppercase;
+}
+.brand-name em{font-style:normal;color:#f2c53d}
+.brand-tag{
+  display:block;
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.8);
+  margin-top:.22rem;
+  line-height:1.2;
+}
+.brand-tag br{display:none}
+.brand-slogan{
+  font-family:"Playfair Slogan",Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:1.04rem;
+  line-height:1.24;
+  letter-spacing:.008em;
+  color:#f8dfa2;
+  text-shadow:0 1px 2px rgba(0,0,0,.36);
+  margin:0 auto 0 .25rem;
+  padding:.12rem 0 .12rem 1rem;
+  border-left:1.5px solid rgba(242,197,61,.5);
+  min-width:0;
+}
+@media (max-width:940px){
+  .masthead .container{flex-wrap:wrap;row-gap:.34rem}
+  .masthead .brand{order:1}
+  .masthead .mast-actions{order:2;margin-left:auto}
+  .masthead .brand-slogan{
+    order:3;
+    flex:1 0 100%;
+    margin:0;
+    padding:.32rem 0 .06rem;
+    border-left:0;
+    border-top:1px solid rgba(242,197,61,.24);
+    font-size:.88rem;
+    line-height:1.28;
+  }
+}
+.mast-actions{display:flex;align-items:center;gap:.48rem;flex:0 0 auto;margin-left:auto}
+
+/* Knapper */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  border:0;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-weight:800;
+  letter-spacing:.02em;
+  border-radius:999px;
+  padding:.52rem 1.05rem;
+  font-size:.78rem;
+  line-height:1.1;
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease,color .14s ease;
+}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-aurora{
+  background:var(--crimson);
+  color:#ffffff;
+  box-shadow:0 2px 10px rgba(132,22,28,.22);
+}
+.btn-aurora:hover{background:var(--crimson-dark);color:#ffffff}
+/* I den mørkerøde topbjælke står CTA-knappen som skarp hvid pill-knap (ala EB+, men mere pro) */
+.masthead .btn-aurora{
+  background:#ffffff;
+  color:var(--ink);
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.masthead .btn-aurora:hover{
+  background:#f2c53d;
+  color:#111317;
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--line);
+}
+.btn-ghost:hover{border-color:var(--crimson);color:var(--crimson)}
+.masthead .btn-ghost{color:#ffffff;border-color:rgba(255,255,255,.35)}
+.btn-dark{background:var(--ink);color:#ffffff}
+.btn-dark:hover{background:var(--ink-2);color:#ffffff}
+
+.icon-btn{
+  background:rgba(0,0,0,.14);
+  border:1px solid rgba(255,255,255,.28);
+  color:#ffffff;
+  border-radius:999px;
+  width:2.2rem;
+  height:2.2rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.icon-btn:hover{
+  background:rgba(255,255,255,.16);
+  border-color:#ffffff;
+  color:#ffffff;
+}
+.hamburger{display:none}
+
+/* ---------- Sektions-navigation (.section-nav — Skarp Hvid & Sort) ---------- */
+.section-nav{
+  background:#ffffff;
+  border-bottom:1px solid var(--line);
+}
+.section-nav .container{
+  display:flex;
+  align-items:center;
+  gap:.15rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.section-nav .container::-webkit-scrollbar{display:none}
+.section-nav a{
+  color:var(--ink);
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:.7rem .85rem;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+  transition:color .14s,border-color .14s;
+}
+.section-nav a:hover{
+  color:var(--crimson);
+  text-decoration:none;
+  border-bottom-color:var(--crimson);
+}
+.section-nav a.active{
+  color:var(--crimson);
+  border-bottom-color:var(--crimson);
+}
+.section-nav a.nav-stoet{
+  margin-left:auto;
+  color:var(--crimson);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+}
+.section-nav a.nav-stoet::before{
+  content:"";
+  width:.4rem;
+  height:.4rem;
+  border-radius:50%;
+  background:var(--crimson);
+}
+.section-nav a.nav-stoet:hover,.section-nav a.nav-stoet.active{
+  color:var(--crimson-dark);
+  border-bottom-color:var(--crimson-dark);
+}
+
+/* ---------- Det Gule Seneste-banner (.ticker — Bevaret!) ---------- */
+.ticker{
+  background:var(--ticker-bg);
+  color:var(--ticker-ink);
+  overflow:hidden;
+  display:flex;
+  align-items:stretch;
+  border-bottom:1px solid rgba(23,35,55,.12);
+}
+.ticker-label{
+  background:var(--ticker-label);
+  color:var(--ticker-ink);
+  font-size:.7rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  display:flex;
+  align-items:center;
+  padding:.38rem .9rem;
+  white-space:nowrap;
+  text-transform:uppercase;
+  z-index:1;
+}
+.ticker-viewport{overflow:hidden;display:flex;align-items:center;flex:1}
+.ticker-track{display:inline-flex;white-space:nowrap;animation:tick 32s linear infinite;padding-left:1rem}
+.ticker-track a{color:var(--ticker-ink);font-size:.8rem;font-weight:700;margin-right:2.5rem}
+.ticker-track a:hover{color:#000;text-decoration:underline}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Annonce-enheder (Diskrete, skarpe, ingen stiplede rammer) ---------- */
+.ad-slot{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:6px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  margin:1rem 0;
+  box-shadow:0 1px 4px rgba(17,19,23,.04);
+}
+.ad-slot .ad-tag{
+  position:absolute;
+  top:.35rem;
+  left:.55rem;
+  font-size:.54rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#6c7482;
+  background:#f2f3f5;
+  padding:.14rem .42rem;
+  border-radius:3px;
+  font-weight:700;
+}
+.ad-leaderboard{
+  width:min(var(--max),100% - 2rem);
+  margin:.9rem auto .1rem;
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.2rem;
+  padding:1.35rem 1.4rem .85rem;
+  text-align:left;
+}
+.ad-rail{
+  min-height:240px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  padding:1.8rem 1.1rem 1.2rem;
+}
+.ad-inline{
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.2rem;
+  padding:1.35rem 1.3rem .85rem;
+  margin:1.5rem 0;
+  text-align:left;
+}
+.ad-print{
+  font-family:var(--sans);
+  font-size:.98rem;
+  line-height:1.25;
+  color:var(--ink);
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.ad-sub{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.ad-cta{
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  border:1.5px solid var(--ink);
+  border-radius:999px;
+  padding:.38rem .85rem;
+  color:var(--ink);
+  white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.ad-cta:hover{
+  background:var(--crimson);
+  border-color:var(--crimson);
+  color:#ffffff;
+  text-decoration:none;
+}
+
+/* ---------- Forside-layout: Kort-strøm + Højre spalte ---------- */
+.front-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:1.5rem;
+  padding:1rem 0 2rem;
+  align-items:start;
+}
+
+/* PLADS 1: Tophistorie (.top-story — Stort fuldbredde foto + skarp hvid rubrikblok) */
+.top-story{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--crimson);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+.top-story:hover{
+  box-shadow:var(--shadow-hover);
+}
+.top-story-media{
+  display:block;
+  position:relative;
+  aspect-ratio:16/9;
+  width:100%;
+  overflow:hidden;
+  background:#14171d;
+}
+.top-story img{
+  position:static;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.top-story:hover img{transform:scale(1.022)}
+.top-story-content{
+  position:relative;
+  padding:1.3rem 1.45rem 1.4rem;
+  color:var(--ink);
+  background:#ffffff;
+}
+.top-story h1{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:clamp(1.72rem,3.3vw,2.55rem);
+  line-height:1.06;
+  letter-spacing:-.03em;
+  margin:.42rem 0 .65rem;
+  color:var(--ink);
+}
+.top-story h1 a{
+  color:var(--ink);
+  text-decoration:none;
+  transition:color .15s;
+}
+.top-story h1 a:hover{
+  color:var(--crimson);
+  text-decoration:none;
+}
+.top-story p{
+  color:#38404d;
+  font-size:.94rem;
+  line-height:1.52;
+  max-width:68ch;
+}
+.byline{
+  font-size:.71rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+  margin-top:.85rem;
+  padding-top:.65rem;
+  border-top:1px solid var(--line-soft);
+}
+.byline strong{color:var(--ink);font-weight:700}
+
+/* PLADS 2..10: Nyhedsstrøm (.story-strip — Veksel mellem 60/40 Split-kort & Fuldbredde Feature-kort) */
+.story-strip{
+  display:flex;
+  flex-direction:column;
+  gap:.95rem;
+  margin-top:.95rem;
+}
+
+/* Standard i strømmen: 60/40 Split-kort (Rubrik til venstre, foto til højre — som på dine screenshots) */
+.story-strip > .card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+  align-items:stretch;
+  box-shadow:0 2px 10px rgba(17,19,23,.045);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.story-strip > .card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-hover);
+  border-color:#c4c9d4;
+  text-decoration:none;
+}
+.story-strip > .card:hover h3{color:var(--crimson)}
+.story-strip > .card > .card-body{
+  order:1;
+  padding:1.05rem 1.25rem 1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.38rem;
+  min-width:0;
+}
+.story-strip > .card > .card-thumb{
+  order:2;
+  position:relative;
+  aspect-ratio:auto;
+  min-height:176px;
+  height:100%;
+  overflow:hidden;
+  background:#161920;
+}
+.story-strip > .card > .card-thumb img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  color:transparent;
+  font-size:0;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.story-strip > .card:hover > .card-thumb img{transform:scale(1.03)}
+
+/* Hvert 3. kort i strømmen (Plads 4 og Plads 7): Fuldbredde Feature-kort! */
+.story-strip > .card:nth-child(3),
+.story-strip > .card:nth-child(6){
+  display:flex;
+  flex-direction:column;
+}
+.story-strip > .card:nth-child(3) > .card-thumb,
+.story-strip > .card:nth-child(6) > .card-thumb{
+  order:1;
+  aspect-ratio:16/9;
+  min-height:0;
+  height:auto;
+  width:100%;
+}
+.story-strip > .card:nth-child(3) > .card-thumb img,
+.story-strip > .card:nth-child(6) > .card-thumb img{
+  position:static;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.story-strip > .card:nth-child(3) > .card-body,
+.story-strip > .card:nth-child(6) > .card-body{
+  order:2;
+  padding:1.15rem 1.35rem 1.2rem;
+  gap:.42rem;
+}
+.story-strip > .card:nth-child(3) h3,
+.story-strip > .card:nth-child(6) h3{
+  font-size:clamp(1.4rem,2.6vw,1.95rem);
+  font-weight:900;
+  line-height:1.08;
+  letter-spacing:-.028em;
+}
+.story-strip > .card:nth-child(3) p,
+.story-strip > .card:nth-child(6) p{
+  font-size:.9rem;
+  max-width:66ch;
+}
+
+/* Generelle kort-elementer (også hvis .card bruges andre steder) */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.card:hover{text-decoration:none}
+.card-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#161920}
+.card-thumb img{width:100%;height:100%;object-fit:cover;color:transparent;font-size:0}
+.card-body{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{
+  font-family:var(--sans);
+  font-weight:850;
+  font-size:clamp(1.14rem,2.05vw,1.5rem);
+  line-height:1.11;
+  letter-spacing:-.024em;
+  color:var(--ink);
+  transition:color .14s;
+}
+.card p{
+  font-size:.84rem;
+  line-height:1.44;
+  color:#464e5c;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card .card-meta{
+  font-size:.64rem;
+  font-weight:600;
+  color:#68707e;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin-top:auto;
+  padding-top:.55rem;
+  border-top:1px solid var(--line-soft);
+}
+
+/* Pinnede pladser (3, 6, 9): diskret dybrød redaktionel markering */
+.story-strip > .card:has(.pin-tag){
+  border-left:4px solid var(--crimson);
+}
+.pin-tag{
+  position:absolute;
+  top:.5rem;
+  left:.5rem;
+  z-index:2;
+  display:inline-block;
+  background:var(--crimson);
+  color:#ffffff;
+  font:800 .55rem/1 var(--sans);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  padding:.3rem .46rem;
+  border-radius:3px;
+  box-shadow:0 2px 8px rgba(0,0,0,.32);
+}
+.slot-num{
+  position:absolute;
+  top:.5rem;
+  right:.5rem;
+  z-index:2;
+  background:rgba(17,19,23,.82);
+  color:#ffffff;
+  font:800 .56rem/1 var(--sans);
+  letter-spacing:.05em;
+  padding:.28rem .4rem;
+  border-radius:3px;
+}
+
+/* ---------- Sektionsblokke under strømmen ---------- */
+.section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  border-top:3px solid var(--ink);
+  border-bottom:1px solid var(--line);
+  padding:.65rem 0 .5rem;
+  margin:1.9rem 0 .85rem;
+}
+.section-header h2{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:1.18rem;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+}
+.section-header h2::before{
+  content:"";
+  width:9px;
+  height:9px;
+  background:var(--crimson);
+  border-radius:1.5px;
+  display:inline-block;
+}
+.section-header a{
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--crimson);
+}
+
+.list-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:.7rem;
+}
+.list-row .list-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:.8rem .95rem;
+  display:flex;
+  gap:.75rem;
+  align-items:flex-start;
+  transition:border-color .15s,box-shadow .15s;
+}
+.list-row .list-item:hover{
+  border-color:#c2c7d2;
+  box-shadow:0 3px 10px rgba(17,19,23,.05);
+}
+.list-item{
+  display:flex;
+  gap:.7rem;
+  padding:.65rem 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.panel .list-item:last-child{border-bottom:0;padding-bottom:.1rem}
+.list-num{
+  font-family:var(--sans);
+  font-size:1.05rem;
+  color:var(--crimson);
+  font-weight:900;
+  line-height:1.15;
+  min-width:1.4rem;
+}
+.list-item h4{
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:.92rem;
+  line-height:1.28;
+  letter-spacing:-.012em;
+  color:var(--ink);
+  margin-top:.12rem;
+}
+.list-item h4 a:hover{color:var(--crimson) !important;text-decoration:none}
+.list-item span{
+  font-size:.61rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ---------- Højre spalte / Sidebar (.rail) ---------- */
+.rail{display:flex;flex-direction:column;gap:1.15rem}
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--ink);
+  border-radius:6px;
+  padding:1.05rem 1.1rem;
+  box-shadow:0 1px 4px rgba(17,19,23,.04);
+}
+.panel h3{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:.96rem;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  color:var(--ink);
+  border-bottom:1px solid var(--line-soft);
+  padding-bottom:.5rem;
+  margin-bottom:.55rem;
+}
+
+/* Nyhedsbrevsboks (The Nordlys Dispatch — Sort & Dyb Nyhedsrød) */
+.nl-box{
+  --aurora:#f2c53d;
+  background:var(--ink);
+  border:1px solid var(--ink-3);
+  border-top:4px solid var(--crimson);
+  color:#f3f5f8;
+  border-radius:8px;
+  padding:1.2rem;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.nl-box h3{
+  font-family:var(--sans);
+  font-weight:900;
+  color:#ffffff;
+  font-size:1.14rem;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  margin-bottom:.35rem;
+}
+.nl-box p{font-size:.78rem;color:#c5ccd6;margin-bottom:.75rem;line-height:1.48}
+.nl-badge{
+  display:inline-block;
+  background:var(--crimson);
+  color:#ffffff;
+  font-size:.58rem;
+  font-weight:800;
+  letter-spacing:.14em;
+  padding:.22rem .55rem;
+  border-radius:3px;
+  text-transform:uppercase;
+  margin-bottom:.55rem;
+}
+.nl-form{display:flex;flex-direction:column;gap:.48rem;position:relative}
+.nl-form label{
+  font-size:.6rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#adb5c2;
+  font-weight:700;
+}
+.nl-form label.nl-check{
+  text-transform:none;
+  letter-spacing:0;
+  font-weight:450;
+  font-size:.68rem;
+  color:#c5ccd6;
+}
+.nl-form input[type=text],.nl-form input[type=email]{
+  background:#1b1f27;
+  border:1px solid #343b48;
+  color:#ffffff;
+  border-radius:5px;
+  padding:.58rem .7rem;
+  font-size:.86rem;
+  font-family:var(--sans);
+  outline:none;
+}
+.nl-form input:focus{
+  border-color:#f2c53d;
+  box-shadow:0 0 0 2px rgba(242,197,61,.22);
+}
+.nl-box .btn-aurora{
+  background:var(--crimson);
+  color:#ffffff;
+  border-radius:6px;
+  padding:.65rem 1rem;
+  margin-top:.15rem;
+}
+.nl-box .btn-aurora:hover{background:#9f1b23;color:#ffffff}
+.nl-check{display:flex;gap:.45rem;align-items:flex-start;font-size:.66rem;color:#b8c0cc;line-height:1.42}
+.nl-msg{font-size:.72rem;min-height:1.1em;font-weight:700}
+.nl-msg.ok{color:#f2c53d}.nl-msg.err{color:#ff8a8a}
+.nl-fine{font-size:.58rem;color:#858e9d;margin-top:.3rem}
+
+/* Nordisk overblik (markedstal) */
+.market{display:flex;flex-direction:column}
+.market-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:.76rem;
+  font-weight:600;
+  padding:.4rem .1rem;
+  border-bottom:1px solid var(--line-soft);
+}
+.market-row:last-child{border-bottom:0}
+.up{color:#137347;font-weight:800}.down{color:var(--crimson);font-weight:800}.flat{color:var(--muted);font-weight:700}
+
+/* ---------- Artikelsider (.article-wrap, .article-head, .article-body) ---------- */
+.article-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:1.6rem;
+  padding:1.4rem 0 2.2rem;
+  align-items:start;
+}
+.article-head{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--crimson);
+  border-radius:8px;
+  padding:1.4rem 1.8rem 1.1rem;
+  margin-bottom:1rem;
+  box-shadow:0 2px 10px rgba(17,19,23,.04);
+}
+.article-head h1{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:clamp(1.75rem,3.4vw,2.5rem);
+  line-height:1.09;
+  letter-spacing:-.028em;
+  margin:.5rem 0 .7rem;
+  color:var(--ink);
+}
+.article-dek{
+  font-family:var(--sans);
+  font-size:1.06rem;
+  font-weight:450;
+  color:#3b424f;
+  line-height:1.5;
+  margin-bottom:.85rem;
+}
+.article-meta{
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  border-top:1px solid var(--line-soft);
+  padding:.7rem 0 0;
+  margin-bottom:0;
+  flex-wrap:wrap;
+}
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--crimson);
+  color:#ffffff;
+  display:grid;
+  place-items:center;
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:.88rem;
+  letter-spacing:.03em;
+}
+.article-meta .who{font-size:.8rem;color:var(--ink)}
+.article-meta .who small{display:block;color:var(--muted);font-size:.67rem;margin-top:.08rem}
+.share-row{margin-left:auto;display:flex;gap:.38rem;align-items:center}
+.share-btn{
+  width:2rem;
+  height:2rem;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:#ffffff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  color:var(--ink);
+  transition:border-color .14s,color .14s,background .14s;
+}
+.share-btn:hover{border-color:var(--crimson);color:var(--crimson);background:var(--crimson-soft)}
+.article-hero{
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:1.1rem;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(17,19,23,.04);
+}
+.article-hero img{width:100%;height:auto;display:block}
+.article-hero figcaption{
+  font-size:.7rem;
+  color:var(--muted);
+  background:var(--card);
+  padding:.55rem .85rem;
+  border-top:1px solid var(--line-soft);
+  line-height:1.45;
+}
+.article-body{
+  font-family:var(--serif);
+  font-size:1.07rem;
+  line-height:1.78;
+  color:var(--text);
+  max-width:76ch;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:0 2px 10px rgba(17,19,23,.04);
+  padding:1.8rem 2.2rem;
+  margin:0 auto;
+}
+.article-body p{margin-bottom:1.15rem}
+.article-body h2{
+  font-family:var(--sans);
+  font-weight:850;
+  font-size:1.38rem;
+  letter-spacing:-.02em;
+  margin:1.75rem 0 .65rem;
+  color:var(--ink);
+  line-height:1.22;
+}
+.article-body h3{
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:1.12rem;
+  letter-spacing:-.015em;
+  margin:1.35rem 0 .5rem;
+  color:var(--ink);
+}
+.article-body ul{margin:0 0 1.15rem 1.4rem}
+.article-body li{margin-bottom:.42rem}
+.article-body strong{color:var(--ink)}
+.pull-quote{
+  font-family:var(--serif);
+  font-size:1.26rem;
+  line-height:1.42;
+  color:var(--ink);
+  border-left:4px solid var(--crimson);
+  background:var(--crimson-soft);
+  padding:.75rem 1rem .75rem 1.15rem;
+  border-radius:0 6px 6px 0;
+  margin:1.5rem 0;
+  font-style:italic;
+}
+.ai-note{
+  display:flex;
+  gap:.55rem;
+  align-items:flex-start;
+  background:#f6f7f9;
+  border:1px solid var(--line);
+  border-left:3px solid var(--ink);
+  border-radius:6px;
+  padding:.65rem .85rem;
+  font-size:.75rem;
+  color:#333a45;
+  margin:1.25rem 0;
+  font-family:var(--sans);
+}
+.tags{
+  display:flex;
+  gap:.4rem;
+  flex-wrap:wrap;
+  margin:1.4rem 0 .4rem;
+  border-top:1px solid var(--line-soft);
+  padding-top:.95rem;
+}
+.tag{
+  font-family:var(--sans);
+  font-size:.68rem;
+  font-weight:600;
+  background:#f3f4f6;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.24rem .75rem;
+  color:var(--ink);
+}
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:var(--crimson);
+  width:0;
+  z-index:400;
+  transition:width .1s linear;
+}
+
+/* Reaktioner */
+.reaction-bar{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+  margin:1rem 0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:.65rem .9rem;
+  background:var(--card);
+  flex-wrap:wrap;
+}
+.reaction-btn{
+  border:1px solid var(--line);
+  background:#ffffff;
+  border-radius:999px;
+  padding:.32rem .82rem;
+  font-size:.78rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .14s,background .14s;
+}
+.reaction-btn:hover{border-color:var(--crimson);background:var(--crimson-soft)}
+
+/* BILLEDVÆRN: et redaktionelt billede bevarer ALTID sit eget format */
+.article-body figure{margin:1.5rem 0}
+.article-body figure img{border-radius:6px;box-shadow:0 2px 12px rgba(17,19,23,.08)}
+.article-body figure img,.article-hero img{
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.article-body figcaption{font-size:.7rem;color:var(--muted);padding:.4rem .1rem 0;font-family:var(--sans)}
+
+/* ---------- Undersider (.page — Om, Kontakt, Annoncér, Støt, Nyhedsbrev, Jura) ---------- */
+.page{
+  padding:1.6rem 0 2.6rem;
+  max-width:880px;
+}
+.page h1{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:clamp(1.75rem,3.2vw,2.35rem);
+  letter-spacing:-.028em;
+  line-height:1.1;
+  margin:.35rem 0 .7rem;
+  color:var(--ink);
+}
+.page h2{
+  font-family:var(--sans);
+  font-weight:850;
+  font-size:1.28rem;
+  letter-spacing:-.018em;
+  margin:1.6rem 0 .55rem;
+  color:var(--ink);
+}
+.page p{margin-bottom:.9rem;color:#2a303a}
+.page ul{margin:0 0 1rem 1.4rem}
+.callout{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--crimson);
+  border-radius:6px;
+  padding:.95rem 1.1rem;
+  margin:1.1rem 0;
+  box-shadow:0 1px 4px rgba(17,19,23,.04);
+}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1.25rem 0}
+.kpi{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--crimson);
+  border-radius:6px;
+  padding:1rem;
+  text-align:center;
+}
+.kpi b{
+  display:block;
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:1.65rem;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.kpi span{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.kpi small{display:block;margin-top:.55rem;font-size:.72rem;font-weight:400;font-style:normal;line-height:1.45;color:var(--muted)}
+.rate-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1rem 0;
+  font-size:.88rem;
+  background:var(--card);
+  border-radius:6px;
+  overflow:hidden;
+}
+.rate-table th,.rate-table td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left}
+.rate-table th{
+  background:var(--ink);
+  color:#ffffff;
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.rate-table tr:nth-child(even) td{background:#f8f9fb}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--ink-2)}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:.6rem .72rem;
+  font-size:.9rem;
+  font-family:var(--sans);
+  background:#ffffff;
+  color:var(--ink);
+  outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--crimson);
+  box-shadow:0 0 0 2px rgba(132,22,28,.16);
+}
+
+/* Fix: generic page paragraph color must not leak into the dark newsletter card */
+.page .nl-box p{color:#c5ccd6}
+.page .nl-box .nl-fine{color:#858e9d}
+.page .nl-box a{color:#f2c53d}
+
+/* ---------- Bund / Footer (Skarp Sort + Dyb Nyhedsrød topkant) ---------- */
+.footer{
+  --aurora:#f2c53d;
+  background:var(--ink);
+  color:#b6beca;
+  margin-top:2.4rem;
+  border-top:4px solid var(--crimson);
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:1.6rem;
+  padding:2.1rem 0 1.3rem;
+  font-size:.78rem;
+}
+.footer h4{
+  color:#ffffff;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:.55rem;
+}
+.footer a{color:#dce1e8;display:block;padding:.18rem 0;font-size:.78rem}
+.footer a:hover{color:#f2c53d;text-decoration:none}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:.8rem 0;
+  font-size:.67rem;
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+  color:#8690a0;
+}
+.footer-bottom a{display:inline;color:#c5ccd6;padding:0}
+.footer-bottom a:hover{color:#f2c53d}
+
+/* ---------- Søge-overlay ---------- */
+.search-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(17,19,23,.82);
+  backdrop-filter:blur(3px);
+  z-index:450;
+  display:none;
+  align-items:flex-start;
+  justify-content:center;
+  padding:11vh 1rem 2rem;
+}
+.search-overlay.open{display:flex}
+.search-box{
+  width:min(680px,100%);
+  background:var(--card);
+  border-radius:8px;
+  border-top:4px solid var(--crimson);
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.search-box input{
+  width:100%;
+  border:0;
+  outline:0;
+  padding:1.1rem 1.25rem;
+  font-size:1.08rem;
+  font-family:var(--sans);
+  font-weight:600;
+  color:var(--ink);
+}
+.search-results{max-height:52vh;overflow:auto;border-top:1px solid var(--line)}
+.search-results a{
+  display:block;
+  padding:.7rem 1.25rem;
+  border-bottom:1px solid var(--line-soft);
+  color:var(--ink);
+  font-weight:700;
+  font-size:.92rem;
+}
+.search-results a:hover{background:var(--crimson-soft);color:var(--crimson);text-decoration:none}
+.search-results a small{
+  display:block;
+  color:var(--crimson);
+  font-size:.63rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:.12rem;
+}
+
+/* ---------- Mobil-menu ---------- */
+.mobile-menu{
+  display:none;
+  background:#ffffff;
+  border-bottom:2px solid var(--crimson);
+  box-shadow:0 8px 20px rgba(17,19,23,.12);
+}
+.mobile-menu a{
+  display:block;
+  color:var(--ink);
+  padding:.8rem 1.1rem;
+  border-bottom:1px solid var(--line-soft);
+  font-weight:800;
+  font-size:.82rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.mobile-menu a:hover{background:var(--crimson-soft);color:var(--crimson);text-decoration:none}
+.mobile-menu a.menu-stoet{
+  color:var(--crimson);
+  background:var(--crimson-soft);
+}
+.mobile-menu.open{display:block}
+
+/* ---------- Sprogvælger ---------- */
+.lang-switch{display:inline-flex;gap:.26rem;align-items:center;margin-left:.35rem}
+.lang-btn{
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:4px;
+  padding:2px 3px;
+  cursor:pointer;
+  opacity:.58;
+  line-height:0;
+  transition:opacity .15s,border-color .15s;
+}
+.lang-btn:hover{opacity:1}
+.lang-btn.active{
+  opacity:1;
+  border-color:#f2c53d;
+  box-shadow:0 0 0 1px rgba(242,197,61,.45);
+}
+.lang-btn svg{width:20px;height:14px;border-radius:2px;display:block}
+
+/* ---------- Cookiedialog (lille, dansk, i bunden — Cookiebot skjules rent inkl. svævende widget) ---------- */
+#cookiebanner,#CookiebotWidget,.CookiebotWidget,#CybotCookiebotDialog,#CybotCookiebotDialogBodyUnderlay{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+#samtykke{
+  position:fixed;
+  left:.7rem;
+  right:.7rem;
+  bottom:.7rem;
+  z-index:9000;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--crimson);
+  border-radius:8px;
+  box-shadow:0 12px 34px rgba(17,19,23,.24);
+  padding:.82rem .95rem;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.65rem;
+  font-size:.78rem;
+  color:var(--text);
+}
+#samtykke p{margin:0;flex:1 1 260px;line-height:1.45;font-size:.76rem}
+#samtykke a{color:var(--crimson);font-weight:700;text-decoration:underline}
+#samtykke .samtykke-knapper{display:flex;gap:.45rem;flex:0 0 auto}
+#samtykke button{
+  cursor:pointer;
+  border:1px solid var(--line);
+  background:#ffffff;
+  color:var(--ink);
+  font:800 .72rem/1 var(--sans);
+  padding:.55rem .85rem;
+  border-radius:6px;
+}
+#samtykke button.primaer{
+  background:var(--crimson);
+  border-color:var(--crimson);
+  color:#ffffff;
+}
+#samtykke button:hover{filter:brightness(.95)}
+
+/* ---------- Responsivt design (Tablet & Mobil) ---------- */
+html,body{max-width:100%;overflow-x:clip}
+@media (max-width:1024px){
+  .front-grid,.article-wrap{grid-template-columns:minmax(0,1fr)}
+  .front-grid>*,.article-wrap>*,.story-strip,.story-strip>*{min-width:0;max-width:100%}
+  .rail{flex-direction:row;flex-wrap:wrap}
+  .rail>*{flex:1 1 280px;min-width:0}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:899px){
+  .hamburger{display:grid}
+  .section-nav{display:none}
+  .nl-grid{grid-template-columns:1fr !important}
+}
+
+@media (max-width:760px){
+  .utility .container{font-size:.62rem;flex-wrap:nowrap;gap:.5rem}
+  .utility>div>div:first-child{flex:0 0 auto}
+  .utility .container>div:last-child{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:.1rem .35rem;
+    min-width:0;
+  }
+  .utility #utc-clock,.utility .live-dot,.utility .dot{display:none}
+  .utility a{white-space:nowrap}
+  .utility .lang-switch{margin-left:.25rem}
+
+  .masthead .container{padding:.42rem 0;gap:.45rem}
+  .brand{gap:.5rem}
+  .brand-mark{width:40px !important;height:40px !important}
+  .brand-name{font-size:1.12rem}
+  .brand-tag{display:none}
+  .masthead .btn-aurora{
+    font-size:.69rem;
+    padding:.4rem .72rem;
+    white-space:nowrap;
+  }
+  .icon-btn{width:2.05rem;height:2.05rem}
+
+  /* Annoncebanner på mobil */
+  .ad-leaderboard,.ad-inline{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.5rem;
+    padding:1.4rem .95rem .8rem;
+  }
+  .ad-leaderboard .ad-cta,.ad-inline .ad-cta{align-self:flex-start}
+  .ad-print{font-size:.92rem}
+
+  /* Forsidekort på mobil — Tophistorie + Fuldbredde (4, 7) + Skarpe 60/40 Split-kort (2, 3, 5, 6, 8, 9, 10) */
+  .front-grid{padding:.65rem 0 1.6rem;gap:1.2rem}
+  .top-story-content{padding:1rem 1.05rem 1.1rem}
+  .top-story h1{font-size:1.58rem;line-height:1.08;margin:.35rem 0 .5rem}
+  .top-story p{font-size:.86rem;line-height:1.46}
+  .byline{font-size:.65rem;margin-top:.65rem;padding-top:.5rem}
+
+  .story-strip{gap:.75rem;margin-top:.75rem}
+  .story-strip > .card{
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  }
+  .story-strip > .card > .card-body{
+    padding:.78rem .82rem .72rem;
+    gap:.26rem;
+  }
+  .story-strip > .card > .card-thumb{
+    min-height:134px;
+  }
+  .story-strip > .card h3{
+    font-size:1.04rem;
+    line-height:1.12;
+    letter-spacing:-.022em;
+  }
+  .story-strip > .card p{
+    -webkit-line-clamp:2;
+    font-size:.75rem;
+    line-height:1.36;
+  }
+  .story-strip > .card .card-meta{
+    font-size:.57rem;
+    padding-top:.38rem;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .story-strip > .card .card-meta .by{display:none}
+  .story-strip > .card .kicker{font-size:.58rem;gap:.32rem}
+  .story-strip > .card .kicker::before{width:6px;height:6px}
+
+  /* Fuldbredde Feature-kort på mobil (Plads 4 og Plads 7) */
+  .story-strip > .card:nth-child(3) > .card-body,
+  .story-strip > .card:nth-child(6) > .card-body{
+    padding:.95rem 1rem 1rem;
+    gap:.34rem;
+  }
+  .story-strip > .card:nth-child(3) h3,
+  .story-strip > .card:nth-child(6) h3{
+    font-size:1.38rem;
+    line-height:1.09;
+  }
+  .story-strip > .card:nth-child(3) p,
+  .story-strip > .card:nth-child(6) p{
+    font-size:.82rem;
+    -webkit-line-clamp:2;
+  }
+
+  .list-row{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .rate-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* Artikelsider på mobil */
+  .article-head{padding:1.05rem 1.05rem .85rem}
+  .article-head h1{font-size:1.58rem}
+  .article-dek{font-size:.96rem}
+  .article-body{padding:1.25rem 1.1rem;font-size:1.02rem}
+  .article-body figure img,.article-hero img{width:100%;height:auto!important}
+  .article-body figure img{max-height:72svh;width:auto;margin-inline:auto}
+
+  .footer-top{grid-template-columns:1fr}
+}
+
+@media (max-width:640px){
+  .lang-switch{margin-left:.15rem}
+  .lang-btn svg{width:17px;height:12px}
+}
+
+@media (max-width:480px){
+  .pin-tag{font-size:.49rem;padding:.24rem .34rem}
+  .slot-num{font-size:.5rem;padding:.24rem .32rem}
+  #samtykke{left:.5rem;right:.5rem;bottom:.5rem;padding:.7rem}
+  #samtykke .samtykke-knapper{width:100%}
+  #samtykke button{flex:1}
+}
+
+@media (max-width:400px){
+  .container,.ad-leaderboard{width:calc(100% - 1.3rem)}
+  .brand-name{font-size:1rem}
+  .masthead .btn-aurora{font-size:.64rem;padding:.36rem .58rem}
+}
+
+@media (max-width:355px){
+  .masthead .btn-aurora{display:none}
+}
+
+@media print{
+  .masthead,.section-nav,.utility,.ticker,.rail,.footer,.cookie,#samtykke,.mast-actions,.progress,.reaction-bar,.share-row{display:none !important}
+  body{background:#fff}
+  .article-body{font-size:12pt;border:0;box-shadow:none;padding:0}
+}
+
+/* ============================================================
+   DEBATFORUM — forum.html
+   Hvid flade · sort typografi · dyb rød accent · AI-debatoplæg-mærke
+   ============================================================ */
+
+.ai-disclosure{
+  background:var(--crimson-soft);
+  border:1px solid var(--crimson);
+  border-left:4px solid var(--crimson);
+  color:var(--crimson-deep);
+  padding:.75rem 1rem;
+  margin-bottom:1rem;
+  border-radius:4px;
+  font-size:.875rem;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+.ai-badge{
+  background:var(--crimson);
+  color:#fff;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:.18rem .5rem;
+  border-radius:3px;
+  flex:0 0 auto;
+}
+.ai-badge-inline{
+  background:var(--crimson);
+  color:#fff;
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:.12rem .4rem;
+  border-radius:3px;
+  margin-left:.5rem;
+  vertical-align:middle;
+}
+.ai-close{
+  background:transparent;
+  border:none;
+  color:var(--crimson-deep);
+  font-size:1.1rem;
+  cursor:pointer;
+  line-height:1;
+  padding:0;
+  margin-left:auto;
+}
+.ai-close:hover{color:var(--crimson-deep);opacity:.8}
+
+.auth-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:1.25rem;
+  margin-bottom:1.25rem;
+  box-shadow:var(--shadow);
+}
+.auth-tabs{
+  display:flex;
+  gap:0;
+  margin-bottom:1rem;
+  border-bottom:1px solid var(--line-soft);
+}
+.auth-tab{
+  background:transparent;
+  border:none;
+  border-bottom:2px solid transparent;
+  padding:.6rem 1rem;
+  font-size:.875rem;
+  font-weight:600;
+  color:var(--muted);
+  cursor:pointer;
+}
+.auth-tab.active{
+  color:var(--crimson);
+  border-bottom-color:var(--crimson);
+}
+.auth-tab:hover{color:var(--ink);}
+
+.auth-form{display:none;}
+.auth-form.active{display:block;}
+
+.form-group{margin-bottom:.85rem;}
+.form-group label{
+  display:block;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--ink-3);
+  margin-bottom:.3rem;
+}
+.form-group input, .form-group select, .form-group textarea{
+  width:100%;
+  padding:.5rem .65rem;
+  font-size:.9rem;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#fff;
+  font-family:inherit;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+  outline:none;
+  border-color:var(--crimson);
+}
+.checkbox-group{display:flex;align-items:flex-start;gap:.5rem;}
+.checkbox-group input{margin-top:.18rem;width:auto;}
+.checkbox-group label{margin-bottom:0;font-weight:400;font-size:.85rem;}
+
+.form-msg{margin-top:.5rem;font-size:.82rem;display:none;}
+.form-msg.ok{color:#1e6b3a;}
+.form-msg.err{color:var(--crimson-deep);}
+
+.btn.btn-link{
+  background:transparent;
+  border:none;
+  color:var(--crimson);
+  cursor:pointer;
+  font-size:.85rem;
+  padding:.35rem 0;
+  text-decoration:underline;
+}
+.btn.btn-link:hover{color:var(--crimson-deep);}
+
+/* Admin modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;}
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:rgba(17,19,23,.45);
+  backdrop-filter:blur(2px);
+}
+.modal-backdrop.open{display:block;}
+.modal-content{
+  position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:1.5rem;
+  width:min(420px,88vw);
+  box-shadow:var(--shadow-hover);
+}
+.modal-content h3{margin-top:0;margin-bottom:.6rem;font-size:1.1rem;}
+.admin-actions{display:flex;gap:.75rem;margin-top:1rem;}
+.admin-actions .btn{flex:1;}
+
+/* Forum layout */
+.forum-layout{display:flex;gap:1.5rem;margin-top:1rem;}
+.forum-categories{
+  flex:0 0 240px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:1rem;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.forum-categories h3{margin:0 0 .75rem;font-size:1rem;}
+.category-list{list-style:none;padding:0;margin:0;}
+.category-list li{margin-bottom:.45rem;}
+.category-list a{
+  display:block;
+  padding:.45rem .6rem;
+  border-radius:4px;
+  color:var(--ink);
+  font-size:.875rem;
+}
+.category-list a:hover{background:var(--line-soft);color:var(--crimson);text-decoration:none;}
+.category-list a.active{background:var(--crimson-soft);color:var(--crimson-deep);font-weight:600;}
+
+.forum-threads{flex:1;min-width:0;}
+.view-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.6rem;}
+.view-header h2{margin:0;font-size:1.25rem;}
+
+.threads-container{display:flex;flex-direction:column;gap:.75rem;}
+.thread-card{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:.85rem 1rem;
+  background:var(--card);
+  cursor:pointer;
+  transition:box-shadow .16s,border-color .16s;
+}
+.thread-card:hover{box-shadow:var(--shadow);border-color:#c4c9d4;}
+.thread-card.ai-seed{border-left:3px solid var(--crimson);}
+.thread-card-header{display:flex;align-items:baseline;gap:.55rem;margin-bottom:.35rem;flex-wrap:wrap;}
+.thread-title{
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--ink);
+}
+.thread-title:hover{color:var(--crimson);text-decoration:underline;}
+.thread-meta{
+  font-size:.78rem;
+  color:var(--muted);
+  margin-left:auto;
+}
+.thread-excerpt{
+  font-size:.875rem;
+  color:var(--ink-3);
+  margin:0;
+  line-height:1.5;
+}
+.empty{font-size:.9rem;color:var(--muted);text-align:center;padding:2rem;}
+
+/* Tråddetalje */
+.thread-detail{border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;background:var(--card);margin-bottom:1rem;box-shadow:var(--shadow);}
+.thread-meta-line{font-size:.82rem;color:var(--muted);margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.thread-author{font-weight:600;color:var(--ink);}
+.thread-body{font-size:1rem;line-height:1.65;color:var(--ink);white-space:pre-wrap;}
+
+.comments-container{margin-top:1rem;}
+.comment{
+  border:1px solid var(--line-soft);
+  border-radius:6px;
+  padding:.75rem .9rem;
+  margin-bottom:.75rem;
+  background:#fff;
+  position:relative;
+}
+.comment.ai-seed{border-left:3px solid var(--crimson);}
+.comment.comment-reply{
+  border-left:none;
+  border-left:3px solid var(--line-dark);
+  margin-left:1.1rem;
+  padding-left:.75rem;
+}
+.comment-header{font-size:.82rem;color:var(--muted);margin-bottom:.4rem;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;}
+.comment-author{font-weight:600;color:var(--ink);}
+.comment-body{font-size:.92rem;line-height:1.55;color:var(--ink);white-space:pre-wrap;margin:0;}
+.comment-actions{margin-top:.55rem;display:flex;gap:.75rem;}
+.replies{margin-top:.75rem;margin-left:.8rem;border-left:2px solid var(--line-dark);padding-left:.8rem;}
+
+.comment-form{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:1rem;
+  background:var(--card);
+  margin-top:1.2rem;
+  box-shadow:var(--shadow);
+}
+.comment-form h3{margin:0 0 .75rem;font-size:1rem;}
+.comment-reply-to{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  font-size:.82rem;
+  color:var(--crimson-deep);
+  margin-bottom:.5rem;
+}
+
+.thread-form{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:1rem;
+  background:var(--card);
+  margin-top:1.2rem;
+  box-shadow:var(--shadow);
+}
+.thread-form h3{margin:0 0 .75rem;font-size:1rem;}
+
+@media (max-width:720px){
+  .forum-layout{flex-direction:column;}
+  .forum-categories{flex:none;width:100%;}
+}
+
+/* Debat-nav i section-nav */
+.section-nav a[data-i18n="nav-forum"]{font-weight:600;}
+
+/* ==========================================================================
+   GENVEJ TIL DEBATFORUM — knappen i den gule SENESTE-bjælke + punktet i rullemenuen
+   Bred skærm: knap yderst til højre i den gule bjælke.
+   Telefon: egen bjælke i fuld bredde lige under den gule.
+   ========================================================================== */
+.ticker{flex-wrap:wrap}
+.ticker-forum{
+  order:9;
+  flex:none;
+  align-self:stretch;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  background:#111317;
+  color:#ffffff;
+  padding:.3rem 1rem;
+  font-family:var(--sans);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .15s;
+}
+.ticker-forum:hover,
+.ticker-forum:focus-visible{background:var(--crimson);color:#ffffff;text-decoration:none}
+.ticker-forum:focus-visible{outline:2px solid #ffffff;outline-offset:-4px}
+.ticker-forum-ikon{flex:none;color:var(--ticker-bg)}
+.ticker-forum:hover .ticker-forum-ikon,
+.ticker-forum:focus-visible .ticker-forum-ikon{color:#ffffff}
+.ticker-forum-sub{
+  font-weight:600;
+  letter-spacing:.01em;
+  text-transform:none;
+  color:rgba(255,255,255,.78);
+  padding-left:.55rem;
+  border-left:1px solid rgba(255,255,255,.28);
+}
+.ticker-forum-pil{font-size:1.05rem;line-height:1;color:var(--ticker-bg);transition:transform .15s}
+.ticker-forum:hover .ticker-forum-pil{transform:translateX(3px);color:#ffffff}
+@media (max-width:1099px){
+  .ticker-forum-sub{display:none}
+}
+@media (max-width:760px){
+  .ticker-forum{
+    flex:1 0 100%;
+    justify-content:center;
+    min-height:40px;
+    padding:.5rem 1rem;
+    font-size:.74rem;
+  }
+  .ticker-forum-sub{display:inline}
+  .ticker .ticker-viewport{min-height:38px}
+}
+@media (max-width:359px){
+  .ticker-forum-sub{display:none}
+}
+
+/* Rullemenuen: forummet som fremhævet punkt */
+.mobile-menu a.menu-forum{
+  background:#111317;
+  color:#ffffff;
+  padding-left:2.75rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2c53d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.7-.8L3 21l1.9-5.1a8 8 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:1.1rem center;
+  background-size:17px 17px;
+}
+.mobile-menu a.menu-forum:hover{background-color:var(--crimson);color:#ffffff}
+
+/* ---------- Husannoncer (15.11.2026) — Nordlys & Co. viser sit eget arbejde ---------- */
+.ad-house{position:relative;background:#0f1317;color:#ffffff;overflow:hidden}
+.ad-house .ad-foto{position:absolute;inset:0;background-size:cover;background-position:center right;filter:saturate(.9)}
+.ad-house .ad-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,14,18,.96) 0%,rgba(10,14,18,.88) 46%,rgba(10,14,18,.34) 100%)}
+.ad-house .ad-tag{background:rgba(255,255,255,.16);color:#ffffff;z-index:2}
+.ad-house .hus-indhold{position:relative;z-index:2;max-width:46ch}
+.ad-house .hus-navn,.ad-house .ad-print,.ad-house .ad-sub{position:relative;z-index:2}
+.ad-house .ad-tag{position:absolute;z-index:3}
+.ad-leaderboard.ad-house,.ad-inline.ad-house{justify-content:flex-start;gap:1.6rem}
+.ad-leaderboard.ad-house .ad-cta,.ad-inline.ad-house .ad-cta{margin-left:auto}
+.ad-house .ad-print{color:#ffffff}
+.ad-house .ad-sub{color:rgba(255,255,255,.84)}
+.ad-house .ad-cta{position:relative;z-index:2;border-color:#f2c53d;color:#f2c53d}
+.ad-house .ad-cta:hover{background:#f2c53d;border-color:#f2c53d;color:#0f1317}
+.hus-navn{font-family:var(--sans);font-weight:900;font-size:1rem;letter-spacing:-.01em;text-transform:uppercase;color:#ffffff;line-height:1;margin-bottom:.4rem}
+.hus-navn em{font-style:normal;color:#f2c53d}
+.ad-rail.ad-house{align-items:flex-start;justify-content:flex-end;text-align:left;padding:1.6rem 1.15rem 1.15rem}
+.ad-rail.ad-house .ad-print{font-size:.95rem;line-height:1.2}
+.ad-rail.ad-house .ad-sub{margin-top:.3rem}
+@media (max-width:760px){
+  .ad-house .ad-print{font-size:.95rem}
+  .ad-house .hus-indhold{max-width:none}
+  .ad-leaderboard.ad-house{flex-direction:column;align-items:flex-start;gap:.7rem}
+}
+/* to-farvet navn i header og footer */
+.footer h4 em{font-style:normal;color:#f2c53d}

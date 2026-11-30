@@ -19,26 +19,26 @@
   /* ---------- Stil til den vandrette karrusel på tværs ---------- */
   var st = document.createElement("style");
   st.textContent =
-    ".nl-tvaers-wrap{max-width:1180px;margin:.85rem auto .2rem;padding:0 1.15rem}" +
-    ".nl-tvaers-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}" +
+    ".nl-tvaers-wrap{width:100%;max-width:1180px;min-width:0;box-sizing:border-box;overflow:hidden;margin:.8rem auto .2rem;padding:0}" +
+    ".nl-tvaers-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.48rem}" +
     ".nl-tvaers-title{font:800 .72rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.11em;text-transform:uppercase;color:#84161c;display:flex;align-items:center;gap:.45rem}" +
-    ".nl-tvaers-title::before{content:'';width:8px;height:8px;border-radius:50%;background:#c8102e;display:inline-block}" +
-    ".nl-tvaers-nav{display:flex;gap:.35rem}" +
+    ".nl-tvaers-title::before{content:'';width:8px;height:8px;border-radius:50%;background:#c8102e;display:inline-block;flex:0 0 8px}" +
+    ".nl-tvaers-nav{display:flex;gap:.35rem;flex:0 0 auto}" +
     ".nl-tvaers-btn{width:30px;height:30px;border-radius:999px;border:1px solid #d5d0c5;background:#fff;color:#151b22;font-weight:800;font-size:.95rem;cursor:pointer;display:grid;place-items:center}" +
     ".nl-tvaers-btn:hover{border-color:#173b63;background:#173b63;color:#fff}" +
-    ".nl-tvaers-spor{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(248px,285px);gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.35rem;scrollbar-width:thin}" +
+    ".nl-tvaers-spor{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(248px,285px);gap:.75rem;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.35rem;scrollbar-width:thin}" +
     ".nl-tvaers-spor::-webkit-scrollbar{height:5px}" +
     ".nl-tvaers-spor::-webkit-scrollbar-thumb{background:#c9c3b8;border-radius:99px}" +
-    ".nl-tvaers-kort{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid #e2ded4;border-radius:8px;overflow:hidden;text-decoration:none!important;color:#111317!important;transition:transform .15s,border-color .15s}" +
+    ".nl-tvaers-kort{scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e2ded4;border-radius:8px;overflow:hidden;text-decoration:none!important;color:#111317!important;transition:transform .15s,border-color .15s}" +
     ".nl-tvaers-kort:hover{transform:translateY(-2px);border-color:#173b63}" +
     ".nl-tvaers-img{height:132px;background:#173b63;overflow:hidden;position:relative}" +
     ".nl-tvaers-img img{width:100%;height:100%;object-fit:cover;display:block}" +
     ".nl-tvaers-nr{position:absolute;top:.45rem;left:.45rem;background:rgba(17,19,23,.84);color:#fff;font:800 .66rem/1 var(--sans,sans-serif);padding:.26rem .45rem;border-radius:4px}" +
-    ".nl-tvaers-body{padding:.68rem .78rem .78rem;display:flex;flex-direction:column;gap:.28rem;flex:1}" +
+    ".nl-tvaers-body{padding:.68rem .78rem .78rem;display:flex;flex-direction:column;gap:.28rem;flex:1;min-width:0}" +
     ".nl-tvaers-kat{font:800 .64rem/1.2 var(--sans,sans-serif);letter-spacing:.07em;text-transform:uppercase;color:#84161c}" +
-    ".nl-tvaers-body h3{font:700 .92rem/1.28 Georgia,serif;color:#111317;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".nl-tvaers-body h3{font:700 .92rem/1.28 Georgia,serif;color:#111317;margin:0;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
     ".nl-tvaers-meta{margin-top:auto;padding-top:.3rem;font:600 .68rem/1.2 var(--sans,sans-serif);color:#667080}" +
-    "@media(max-width:640px){.nl-tvaers-spor{grid-auto-columns:78vw}}";
+    "@media(max-width:640px){.nl-tvaers-wrap{margin:.55rem auto .1rem}.nl-tvaers-nav{display:none}.nl-tvaers-spor{grid-auto-columns:minmax(212px,74vw);gap:.58rem}.nl-tvaers-img{height:112px}.nl-tvaers-body{padding:.58rem .68rem .66rem}.nl-tvaers-body h3{font-size:.86rem;line-height:1.24}}";
   document.head.appendChild(st);
 
   function esc(s) {

@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Ægte mobil-browsertest i Headless Chrome via Chrome DevTools Protocol (100 % Python stdlib).
+
+Tester live https://nordlysco.dk/ (eller en angivet base-URL) på både 354×784 (Android 1080px @ 3x DPR)
+og 390×844 (iPhone) og stopper med exit 1, hvis nogen af de kendte mobilfejl vender tilbage:
+  1. Vandret overflow (documentElement.scrollWidth > window.innerWidth) på forside, artikler eller tabeller.
+  2. Header-ombrydning på mobil (.brand og .mast-actions ikke på samme vandrette række, eller masthead > 115 px).
+  3. Manglende sammenklapning af .brand-slogan ved scroll (masthead > 64 px ved scrollY = 320).
+  4. Synlig Cookiebot-svæveknap (#CookiebotWidget / #CybotCookiebotDialog height > 0).
+  5. Død mobilmenu (#hamburger åbner ikke #mobile-menu — fanger f.eks. Rocket-Loader JS-korruption).
+"""
+import base64
+import json
+import os
+import pathlib
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import time
+import urllib.request
+
+
+def find_chrome():
+    for candidate in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        p = shutil.which(candidate)
+        if p:
+            return p
+    raise RuntimeError("Ingen Chrome/Chromium-binær fundet på maskinen.")
+
+
+class CDPClient:
+    def __init__(self, ws_url):
+        rest = ws_url.split("ws://", 1)[1]
+        host_port, path = rest.split("/", 1)
+        host, port = host_port.split(":")
+        self.sock = socket.create_connection((host, int(port)), timeout=30)
+        key = base64.b64encode(os.urandom(16)).decode("ascii")
+        req = (
+            f"GET /{path} HTTP/1.1\r\n"
+            f"Host: {host_port}\r\n"
+            f"Upgrade: websocket\r\n"
+            f"Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            f"Sec-WebSocket-Version: 13\r\n\r\n"
+        )
+        self.sock.sendall(req.encode("utf-8"))
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            buf += self.sock.recv(4096)
+        self.extra = buf.split(b"\r\n\r\n", 1)[1]
+        self.seq = 0
+
+    def _recv_exact(self, n):
+        while len(self.extra) < n:
+            chunk = self.sock.recv(65536)
+            if not chunk:
+                raise RuntimeError("CDP WebSocket lukket uventet")
+            self.extra += chunk
+        out, self.extra = self.extra[:n], self.extra[n:]
+        return out
+
+    def _recv_msg(self):
+        msg = bytearray()
+        while True:
+            hdr = self._recv_exact(2)
+            fin = (hdr[0] & 0x80) != 0
+            opcode = hdr[0] & 0x0F
+            masked = (hdr[1] & 0x80) != 0
+            length = hdr[1] & 0x7F
+            if length == 126:
+                length = struct.unpack("!H", self._recv_exact(2))[0]
+            elif length == 127:
+                length = struct.unpack("!Q", self._recv_exact(8))[0]
+            mask_key = self._recv_exact(4) if masked else b""
+            payload = self._recv_exact(length)
+            if masked:
+                payload = bytes(b ^ mask_key[i % 4] for i, b in enumerate(payload))
+            if opcode == 0x8:
+                raise RuntimeError("CDP WebSocket close-frame")
+            if opcode == 0x9:
+                self.sock.sendall(bytes([0x8A, 0x80]) + os.urandom(4))
+                continue
+            msg.extend(payload)
+            if fin:
+                return json.loads(msg.decode("utf-8"))
+
+    def call(self, method, params=None):
+        self.seq += 1
+        cid = self.seq
+        data = json.dumps({"id": cid, "method": method, "params": params or {}}).encode("utf-8")
+        mask = os.urandom(4)
+        hdr = bytearray([0x81])
+        n = len(data)
+        if n < 126:
+            hdr.append(0x80 | n)
+        elif n < 65536:
+            hdr.append(0x80 | 126)
+            hdr.extend(struct.pack("!H", n))
+        else:
+            hdr.append(0x80 | 127)
+            hdr.extend(struct.pack("!Q", n))
+        hdr.extend(mask)
+        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
+        self.sock.sendall(bytes(hdr) + masked)
+        while True:
+            resp = self._recv_msg()
+            if resp.get("id") == cid:
+                if "error" in resp:
+                    raise RuntimeError(f"CDP fejl i {method}: {resp['error']}")
+                return resp.get("result", {})
+
+    def eval_js(self, expr):
+        res = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
+        if "exceptionDetails" in res:
+            raise RuntimeError(f"JS exception: {res['exceptionDetails']}")
+        return res.get("result", {}).get("value")
+
+    def close(self):
+        try:
+            self.sock.close()
+        except Exception:
+            pass
+
+
+def main():
+    base = (sys.argv[1] if len(sys.argv) > 1 else "https://nordlysco.dk").rstrip("/")
+    out_dir = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/mobil-screenshots")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    chrome = find_chrome()
+    proc = subprocess.Popen(
+        [
+            chrome,
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-dev-shm-usage",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--remote-debugging-port=9222",
+            "--window-size=390,844",
+            "about:blank",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    try:
+        ws_url = None
+        for _ in range(40):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=2) as r:
+                    tabs = json.loads(r.read().decode("utf-8"))
+                    for t in tabs:
+                        if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
+                            ws_url = t["webSocketDebuggerUrl"]
+                            break
+                if ws_url:
+                    break
+            except Exception:
+                time.sleep(0.25)
+        if not ws_url:
+            raise RuntimeError("Kunne ikke forbinde til Headless Chrome på port 9222.")
+
+        cdp = CDPClient(ws_url)
+        cdp.call("Page.enable")
+        cdp.call("Runtime.enable")
+
+        fejl = []
+
+        def navigate_and_measure(url, width, height, label, screenshot_name=None, test_scroll=False, test_menu=False):
+            cdp.call(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": width, "height": height, "deviceScaleFactor": 3, "mobile": True},
+            )
+            cdp.call(
+                "Emulation.setUserAgentOverride",
+                {
+                    "userAgent": (
+                        "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+                    )
+                },
+            )
+            cdp.call("Page.navigate", {"url": url})
+            for _ in range(40):
+                state = cdp.eval_js("document.readyState")
+                if state == "complete":
+                    break
+                time.sleep(0.25)
+            time.sleep(1.4)  # lad forside-maskine.js + billeder + evt. Cookiebot falde til ro
+
+            metrics = cdp.eval_js(
+                """(() => {
+                  const doc = document.documentElement;
+                  const mast = document.querySelector('.masthead');
+                  const brand = document.querySelector('.masthead .brand');
+                  const actions = document.querySelector('.masthead .mast-actions');
+                  const cbWidget = document.querySelector('#CookiebotWidget, .CookiebotWidget');
+                  const cbDialog = document.querySelector('#CybotCookiebotDialog');
+                  const mr = mast ? mast.getBoundingClientRect() : null;
+                  const br = brand ? brand.getBoundingClientRect() : null;
+                  const ar = actions ? actions.getBoundingClientRect() : null;
+                  const cwr = cbWidget ? cbWidget.getBoundingClientRect() : { width: 0, height: 0 };
+                  const cdr = cbDialog ? cbDialog.getBoundingClientRect() : { width: 0, height: 0 };
+                  return {
+                    innerWidth: window.innerWidth,
+                    scrollWidth: doc.scrollWidth,
+                    mastHeight: mr ? Math.round(mr.height) : 0,
+                    brandTop: br ? Math.round(br.top) : 0,
+                    brandBottom: br ? Math.round(br.bottom) : 0,
+                    actionsTop: ar ? Math.round(ar.top) : 0,
+                    actionsBottom: ar ? Math.round(ar.bottom) : 0,
+                    rowDelta: (br && ar) ? Math.abs(Math.round((br.top + br.bottom)/2 - (ar.top + ar.bottom)/2)) : 0,
+                    cookieWidgetH: Math.round(cwr.height),
+                    cookieDialogH: Math.round(cdr.height),
+                    topH1: (document.querySelector('.top-story h1, .article-head h1, .article h1') || {}).textContent?.trim()?.slice(0, 70) || ''
+                  };
+                })()"""
+            )
+            print(f"[{label}] {metrics}")
+
+            if metrics["scrollWidth"] > metrics["innerWidth"] + 1:
+                fejl.append(f"{label}: VANDRET OVERFLOW scrollWidth={metrics['scrollWidth']} > innerWidth={metrics['innerWidth']}")
+            if metrics["rowDelta"] > 18:
+                fejl.append(f"{label}: HEADER OMBRUDT PÅ 2 RÆKKER (rowDelta={metrics['rowDelta']}px, brandTop={metrics['brandTop']}, actionsTop={metrics['actionsTop']})")
+            if metrics["mastHeight"] > 118:
+                fejl.append(f"{label}: MASTHEAD FOR HØJ PÅ MOBIL ({metrics['mastHeight']}px > 118px)")
+            if metrics["cookieWidgetH"] > 0 or metrics["cookieDialogH"] > 0:
+                fejl.append(f"{label}: COOKIEBOT SYNLIG (widgetH={metrics['cookieWidgetH']}, dialogH={metrics['cookieDialogH']})")
+
+            if screenshot_name:
+                shot = cdp.call("Page.captureScreenshot", {"format": "png"})
+                (out_dir / screenshot_name).write_bytes(base64.b64decode(shot["data"]))
+
+            if test_scroll:
+                scrolled = cdp.eval_js(
+                    """(async () => {
+                      window.scrollTo(0, 340);
+                      window.dispatchEvent(new Event('scroll'));
+                      await new Promise(r => setTimeout(r, 250));
+                      const mast = document.querySelector('.masthead');
+                      return {
+                        nlScrolled: document.body.classList.contains('nl-scrolled'),
+                        mastHeightScrolled: mast ? Math.round(mast.getBoundingClientRect().height) : 0,
+                        scrollWidth: document.documentElement.scrollWidth,
+                        innerWidth: window.innerWidth
+                      };
+                    })()"""
+                )
+                print(f"[{label} · scrolled] {scrolled}")
+                if scrolled["mastHeightScrolled"] > 64:
+                    fejl.append(f"{label}: STICKY HEADER IKKE KOMPAKT VED SCROLL ({scrolled['mastHeightScrolled']}px > 64px)")
+                if screenshot_name:
+                    shot2 = cdp.call("Page.captureScreenshot", {"format": "png"})
+                    (out_dir / screenshot_name.replace(".png", "-scrolled.png")).write_bytes(base64.b64decode(shot2["data"]))
+                cdp.eval_js("window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll'));")
+                time.sleep(0.2)
+
+            if test_menu:
+                menu_h = cdp.eval_js(
+                    """(() => {
+                      const b = document.getElementById('hamburger');
+                      const m = document.getElementById('mobile-menu');
+                      if (!b || !m) return -1;
+                      b.click();
+                      const h = Math.round(m.getBoundingClientRect().height);
+                      b.click();
+                      return h;
+                    })()"""
+                )
+                print(f"[{label} · hamburger-menu højde] {menu_h}px")
+                if menu_h < 80:
+                    fejl.append(f"{label}: HAMBURGER-MENU VIRKER IKKE (height={menu_h}px)")
+
+        # 1. Forside på 354×784 (eksakt match til brugerens 1080×2352 Android-telefon!) + 390×844 (iPhone)
+        navigate_and_measure(f"{base}/?mobiltest=1", 354, 784, "forside-354x784", "mobil-forside-354x784.png", test_scroll=True, test_menu=True)
+        navigate_and_measure(f"{base}/?mobiltest=2", 390, 844, "forside-390x844", None, test_scroll=True, test_menu=False)
+
+        # 2. Ny hovedhistorie (Karachi) på 354×784
+        navigate_and_measure(
+            f"{base}/articles/54-timer-under-ruinerne-karachi-2026.html",
+            354,
+            784,
+            "karachi-354x784",
+            "mobil-karachi-354x784.png",
+            test_scroll=True,
+            test_menu=True,
+        )
+
+        # 3. Ældre .layout-artikel med bred 21-rækkers krigstabel på 354×784
+        navigate_and_measure(
+            f"{base}/articles/otte-aartier-krig-israel-1948-2026.html",
+            354,
+            784,
+            "tabel-artikel-354x784",
+            "mobil-tabel-354x784.png",
+            test_scroll=False,
+            test_menu=True,
+        )
+
+        # 4. Tidligere Rocket-Loader-ramt artikel med tabel på 354×784
+        navigate_and_measure(
+            f"{base}/articles/fra-christiansborg-til-hollywood-2026.html",
+            354,
+            784,
+            "christiansborg-354x784",
+            "mobil-christiansborg-354x784.png",
+            test_scroll=False,
+            test_menu=True,
+        )
+
+        cdp.close()
+
+        if fejl:
+            print("\n::error::MOBIL-BROWSERTEST FEJLEDE:")
+            for f in fejl:
+                print("  -", f)
+            sys.exit(1)
+
+        print("\nOK: Alle 5 mobil-visninger bestod (0 px vandret overflow, 1-rækkes header, kompakt scroll-header, 0 px Cookiebot, fungerende hamburger-menu)!")
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+
+
+if __name__ == "__main__":
+    main()

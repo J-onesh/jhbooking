@@ -35,10 +35,10 @@
   gtag('set', 'ads_data_redaction', !harSamtykke);
   gtag('set', 'url_passthrough', false);
 
-  /* Skjul Cookiebots standard-overlay (må ikke fjernes fra DOM pga. offsetHeight-animation) */
+  /* Skjul Cookiebots standard-overlay + svævende knap (må ikke fjernes fra DOM pga. offsetHeight-animation) */
   (function () {
     var st = document.createElement('style');
-    st.textContent = '#cookiebanner,#CybotCookiebotDialog{display:none!important}';
+    st.textContent = '#cookiebanner,#CookiebotWidget,.CookiebotWidget,#CybotCookiebotDialog,#CybotCookiebotDialogBodyUnderlay{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
     document.head.appendChild(st);
   })();
 

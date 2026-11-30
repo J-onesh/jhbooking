@@ -49,7 +49,7 @@ function initNordlysMain() {
     document.addEventListener("nordlys:lang", fmt);
   }
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Mobile menu + kompakt sticky-header ved scroll ---------- */
   const burger = document.getElementById("hamburger");
   const menu = document.getElementById("mobile-menu");
   if (burger && menu) {
@@ -58,6 +58,19 @@ function initNordlysMain() {
       burger.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+  let nlScrolled = false;
+  const syncMastScroll = () => {
+    const sy = window.scrollY || window.pageYOffset || 0;
+    if (!nlScrolled && sy > 76) {
+      nlScrolled = true;
+      document.body.classList.add("nl-scrolled");
+    } else if (nlScrolled && sy < 16) {
+      nlScrolled = false;
+      document.body.classList.remove("nl-scrolled");
+    }
+  };
+  syncMastScroll();
+  window.addEventListener("scroll", syncMastScroll, { passive: true });
 
   /* ---------- Search overlay (DOM-XSS-fri via createElement + textContent + Google SearchAction ?q=) ---------- */
   const overlay = document.getElementById("search-overlay");

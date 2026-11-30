@@ -26,4 +26,12 @@ Se den fulde logbog i `LOCKBOOK.md` (og `nordlysco-deploy/LOCKBOOK.md`) samt dri
 2. **To obligatoriske korrekturlæsninger før enhver publicering**:
    - Kør altid `_korrektur.py` på alle ændrede HTML-filer (**0 fund** er et ufravigeligt krav; huset bruger `»…«` og tankestreg `–` i talintervaller).
    - Gennemlæs brødtekst, rubrik, manchet, billedtekster og kildekreditering manuelt og krydstjek alle tal mod mindst to kilder hvor muligt.
-3. **Sikkerhed**: Gem aldrig adgangskoder eller FTP-hemmeligheder i git-repoet. Arbejd altid kun på den aktive session-branch, og hold repoets samlede størrelse langt under 128 MB.
+3. **Mobilversionen må ALDRIG gå i stykker igen (`tools/mobil-browsertest.py` + `deploy-nordlysco.yml`)**:
+   - `assets/css/styles.css` og `assets/css/broadsheet.css` ligger nu i `nordlysco-deploy/assets/css/` og beskyttes automatisk af pre-upload- og post-upload-tjekkene i `.github/workflows/deploy-nordlysco.yml`.
+   - Mobilregler der aldrig må fjernes eller overtrumfes:
+     1) `.masthead` på `<=760px` skal holde `[Logo + Nordlys & Co.]` og `[🔍 + ☰]` på **samme række** (`.masthead .btn-aurora` skjules på mobil; `.brand-name` nedskaleres med `!important`), og `.brand-slogan` klapper sammen ved scroll (`body.nl-scrolled`).
+     2) `.front-grid` og `.article-wrap` skal bruge `minmax(0, 1fr)` (aldrig nøgen `1fr`), `html, body` skal have `overflow-x: clip`, og alle `<table>`-elementer i artikler/sider skal have `display: block; max-width: 100%; overflow-x: auto` på mobil, så `scrollWidth <= innerWidth` gælder på alle skærme ned til `320px`.
+     3) `#CookiebotWidget`, `.CookiebotWidget`, `#CybotCookiebotDialog` og `#cookiebanner` skal være skjult med `display: none !important` i både CSS og `samtykke.js`.
+     4) Ingen HTML-fil må mangle `<meta name="viewport">` eller indeholde Cloudflare Rocket-Loader `type="...-text/javascript"`.
+   - `tools/mobil-browsertest.py` kører ægte Headless Chrome mod live `https://nordlysco.dk` ved hvert deploy på både `354×784` (Android 1080px @ 3x DPR) og `390×844` (iPhone) og fejler deployet, hvis en eneste af ovenstående regler brydes.
+4. **Sikkerhed**: Gem aldrig adgangskoder eller FTP-hemmeligheder i git-repoet. Arbejd altid kun på den aktive session-branch, og hold repoets samlede størrelse langt under 128 MB.

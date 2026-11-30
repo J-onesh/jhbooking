@@ -181,56 +181,72 @@ jobs:
     needs: revision_og_backup
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.confirm == 'JA' }}
+    permissions:
+      contents: write
     steps:
       - name: Hent repo
         uses: actions/checkout@v4
 
-      - name: "2b) Valider artikel-struktur (stopper deploy hvis article-head/article-body mangler)"
-        # Fast tilbagevendende fejl (26.-27. nov. 2026): nye artikler mangler
-        # nogle gange <div class="article-head"> og <div class="article-body">
-        # omkring indholdet. Uden dem fejler BÅDE sprogskift (oversaet-krop.js
-        # kræver "article .article-body" og returnerer stiltiende, hvis den
-        # ikke findes) OG hele den responsive layout/skrift-styling på mobil
-        # (styles.css' max-width/padding/serif-regler sidder netop på
-        # .article-body). Dette trin stopper deployet med en klar fejl, hvis
-        # et nyt eller ændret artikel-HTML-dokument mangler strukturen,
-        # fremfor at opdage det bagefter på den live side.
+      - name: "2b) Valider artikel-struktur, mobil-CSS og HTML-hygiejne (stopper deploy før upload ved fejl)"
         run: |
           python3 - << 'PYEOF'
           import re, sys, pathlib
 
-          mapper = pathlib.Path("nordlysco-deploy/articles")
-          if not mapper.is_dir():
-              print("Ingen articles/-mappe i nordlysco-deploy/ - intet at validere.")
-              sys.exit(0)
-
           fejl = []
-          for fil in sorted(mapper.glob("*.html")):
+          html_filer = sorted(
+              list(pathlib.Path("nordlysco-deploy").glob("*.html"))
+              + list(pathlib.Path("nordlysco-deploy/articles").glob("*.html"))
+          )
+          for fil in html_filer:
               html = fil.read_text(encoding="utf-8", errors="replace")
-              if "<article" not in html:
-                  continue  # ikke en artikelside i denne skabelon
               mangler = []
-              if not re.search(r'class="[^"]*\barticle-head\b[^"]*"', html):
-                  mangler.append('<div class="article-head"> (kicker/h1/dek/byline/del-knapper)')
-              if not re.search(r'class="[^"]*\barticle-body\b[^"]*"', html):
-                  mangler.append('<div class="article-body"> (selve brødteksten)')
-              if not re.search(r'class="[^"]*\barticle-hero\b[^"]*"', html):
-                  mangler.append('<figure class="article-hero"> (hovedbilledet)')
-              if re.search(r'class="hero"', html):
-                  mangler.append('class="hero" fundet - skal være "article-hero" (CSS kender ikke .hero)')
+              if not re.search(r'<meta[^>]*name=["\']viewport["\']', html, re.I):
+                  mangler.append('<meta name="viewport" content="width=device-width, initial-scale=1.0">')
+              if re.search(r'type=["\'][0-9a-f]+-text/javascript["\']', html, re.I):
+                  mangler.append('Cloudflare Rocket-Loader korrupt <script type="...-text/javascript"> (dræber mobilmenu & JS)')
+              if "/cdn-cgi/" in html:
+                  mangler.append('Cloudflare /cdn-cgi/ link fundet')
+              if fil.parent.name == "articles" and "<article" in html:
+                  if not re.search(r'class="[^"]*\barticle-head\b[^"]*"', html):
+                      mangler.append('<div class="article-head"> (kicker/h1/dek/byline/del-knapper)')
+                  if not re.search(r'class="[^"]*\barticle-body\b[^"]*"', html):
+                      mangler.append('<div class="article-body"> (selve brødteksten)')
+                  if not re.search(r'class="[^"]*\barticle-hero\b[^"]*"', html):
+                      mangler.append('<figure class="article-hero"> (hovedbilledet)')
+                  if re.search(r'class="hero"', html):
+                      mangler.append('class="hero" fundet - skal være "article-hero" (CSS kender ikke .hero)')
               if mangler:
-                  fejl.append((fil.name, mangler))
+                  fejl.append((str(fil), mangler))
+
+          bs_path = pathlib.Path("nordlysco-deploy/assets/css/broadsheet.css")
+          st_path = pathlib.Path("nordlysco-deploy/assets/css/styles.css")
+          if bs_path.is_file():
+              bs = bs_path.read_text(encoding="utf-8", errors="replace")
+              css_mangler = []
+              if "#CookiebotWidget" not in bs:
+                  css_mangler.append("broadsheet.css mangler #CookiebotWidget skjulning")
+              if "minmax(0,1fr)" not in bs:
+                  css_mangler.append("broadsheet.css mangler minmax(0,1fr) mobil-grid-sikring")
+              if ".masthead .btn-aurora" not in bs or "font-size:1.05rem !important" not in bs:
+                  css_mangler.append("broadsheet.css mangler kompakt mobil-masthead (.btn-aurora / .brand-name)")
+              if ".article-body table" not in bs:
+                  css_mangler.append("broadsheet.css mangler vandret scroll på mobiltabeller")
+              if css_mangler:
+                  fejl.append((str(bs_path), css_mangler))
+          if st_path.is_file():
+              st = st_path.read_text(encoding="utf-8", errors="replace")
+              if "#CookiebotWidget" not in st or "minmax(0,1fr)" not in st:
+                  fejl.append((str(st_path), ["styles.css mangler #CookiebotWidget eller minmax(0,1fr)"]))
 
           if fejl:
-              print("::error::Artikel-struktur mangler i " + str(len(fejl)) + " fil(er) - deploy stoppet FØR upload.")
+              print("::error::Validering fejlede i " + str(len(fejl)) + " fil(er) - deploy stoppet FØR upload.")
               for navn, liste in fejl:
                   print(f"\n--- {navn} ---")
                   for m in liste:
-                      print(f"  - MANGLER: {m}")
-              print("\nSe .github/workflows/deploy-nordlysco.yml for den fulde forklaring og en reference-artikel (f.eks. kronik-to-aartier-i-skyggen.html).")
+                      print(f"  - FEJL: {m}")
               sys.exit(1)
           else:
-              print(f"OK: alle {len(list(mapper.glob('*.html')))} artikler i nordlysco-deploy/articles/ har article-head, article-body og article-hero.")
+              print(f"OK: alle {len(html_filer)} HTML-filer + mobil-CSS bestod struktur- og mobilvalidering.")
           PYEOF
 
       - name: "3) DEPLOY: upload filer via curl/FTPS til Simply.com"
@@ -298,6 +314,10 @@ jobs:
             "https://nordlysco.dk/emne-udland.html" \
             "https://nordlysco.dk/emne-samfund.html" \
             "https://nordlysco.dk/emne-klima-energi.html" \
+            "https://nordlysco.dk/assets/css/styles.css" \
+            "https://nordlysco.dk/assets/css/broadsheet.css" \
+            "https://nordlysco.dk/assets/js/samtykke.js" \
+            "https://nordlysco.dk/assets/js/main.js" \
             "https://nordlysco.dk/assets/js/vaekst-config.js" \
             "https://nordlysco.dk/assets/js/vaekst.js" \
             "https://nordlysco.dk/assets/js/kilder.js" \
@@ -315,7 +335,9 @@ jobs:
             "https://nordlysco.dk/articles/hertil-og-ikke-laengere.html" \
             "https://nordlysco.dk/assets/img/hertil-2026/hertil-og-ikke-laengere-delekort-1200x630.jpg" \
             "https://nordlysco.dk/articles/bag-pigtraaden-gaza-whistleblowere-2026.html" \
-            "https://nordlysco.dk/assets/img/gaza-whistleblowere-2026/delekort-1200x630.jpg"; do
+            "https://nordlysco.dk/assets/img/gaza-whistleblowere-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/fra-christiansborg-til-hollywood-2026.html" \
+            "https://nordlysco.dk/articles/amoc-atlantisk-stroem-chicago-2026.html"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
             echo "$code  $url"
             if [ "$code" != "200" ]; then
@@ -340,4 +362,27 @@ jobs:
           fi
           if [ "$fail" -ne 0 ]; then
             exit 1
+          fi
+
+      - name: "4) Ægte mobil-browsertest i Headless Chrome (354×784 & 390×844) mod live nordlysco.dk"
+        run: |
+          python3 tools/mobil-browsertest.py "https://nordlysco.dk" "/tmp/mobil-screenshots"
+
+      - name: Gem live mobil-screenshots til inspektion
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -d /tmp/mobil-screenshots ]; then
+            rm -rf /tmp/mobil-shot-repo
+            git clone --depth 1 --branch ci-ftp-debug "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" /tmp/mobil-shot-repo || \
+              git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" /tmp/mobil-shot-repo
+            cd /tmp/mobil-shot-repo
+            git config user.name "nordlysco-deploy-bot"
+            git config user.email "actions@users.noreply.github.com"
+            mkdir -p mobil-screenshots
+            cp /tmp/mobil-screenshots/*.png mobil-screenshots/ 2>/dev/null || true
+            git add mobil-screenshots/
+            git commit -m "Live mobil-screenshots fra run ${{ github.run_id }}" || true
+            git push origin HEAD:ci-ftp-debug --force || true
           fi

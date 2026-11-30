@@ -1,0 +1,1366 @@
+/* ============================================================
+   NORDLYS & CO. — BROADSHEET DESIGN SYSTEM
+   A warm white paper, blue-led identity and restrained red accent.
+   Loaded last on every page so the same chrome, colour and logo apply
+   across the homepage, sections, articles and utility pages.
+   ============================================================ */
+
+:root{
+  --ink:#151b22;
+  --ink-2:#243247;
+  --ink-3:#3a4655;
+  --navy:#173b63;
+  --navy-dark:#102e4f;
+  --navy-deep:#0b2440;
+  --paper:#fbfaf6;
+  --paper-2:#f4f1e9;
+  --card:#fffefa;
+  --line:#d8d2c6;
+  --line-soft:#ebe7dd;
+  --crimson:#173b63;          /* legacy variable: now the primary editorial blue */
+  --crimson-dark:#102e4f;
+  --crimson-deep:#0b2440;
+  --crimson-soft:#edf4f9;
+  --red:#c8102e;              /* lysere, renere avisrød — valgt 23.11.2026 */
+  --aurora:#2e6a9e;
+  --aurora-deep:#173b63;
+  --gold:#a9833a;
+  --ticker-bg:#eaf2f8;
+  --ticker-label:#173b63;
+  --ticker-ink:#172337;
+  --text:#1d2632;
+  --muted:#667080;
+  --accent:#173b63;          /* variables used by legacy standalone research pages */
+  --dark:#173b63;
+  --bg:#fbfaf6;
+  --rule:#d8d2c6;
+  --serif:Georgia,"Iowan Old Style","Charter","Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 3px 16px rgba(24,42,66,.07);
+}
+
+html{color-scheme:light}
+body{
+  background-color:var(--paper) !important;
+  background-image:url('../img/watercolor-paper-wash.jpg') !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+  background-attachment:fixed !important;
+  color:var(--text) !important;
+}
+a{color:var(--navy) !important}
+a:hover{color:var(--red) !important}
+
+/* ---------- Shared top banner and menu ---------- */
+.utility{
+  background:#f7f4ec !important;
+  color:#536071 !important;
+  border-bottom:1px solid #d8d2c6 !important;
+}
+.utility a{color:#314760 !important}
+.utility a:hover{color:var(--red) !important}
+.utility .dot{color:#9d9a91 !important}
+.utility .live-dot{background:var(--red) !important}
+
+.masthead{
+  background:rgba(255,254,249,.97) !important;
+  color:var(--ink) !important;
+  border-bottom:2px solid var(--navy) !important;
+  box-shadow:0 2px 12px rgba(23,59,99,.08) !important;
+  backdrop-filter:blur(10px);
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-5px;
+  height:3px;
+  background:linear-gradient(90deg,var(--navy) 0 72%,var(--red) 72% 100%);
+  opacity:.9;
+  pointer-events:none;
+}
+.brand{color:var(--ink) !important}
+.brand-mark{
+  width:48px !important;
+  height:48px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border-radius:50% !important;
+}
+.brand-name{
+  font-family:var(--serif) !important;
+  font-weight:700 !important;
+  font-size:clamp(1.42rem,2.2vw,1.86rem) !important;
+  letter-spacing:-.045em !important;
+  line-height:1 !important;
+  color:var(--navy) !important;
+  text-transform:none !important;
+}
+.brand-name em{font-style:italic !important;color:var(--red) !important}
+.brand-tag{
+  color:#5f6b7a !important;
+  letter-spacing:.17em !important;
+}
+.brand-slogan{
+  font-family:var(--serif) !important;
+  color:#526173 !important;
+  text-shadow:none !important;
+  border-left-color:#d9d2c4 !important;
+}
+.mast-actions .icon-btn{
+  background:#fffefa !important;
+  border:1px solid #cbd5df !important;
+  color:var(--navy) !important;
+}
+.mast-actions .icon-btn:hover{
+  background:var(--crimson-soft) !important;
+  border-color:var(--navy) !important;
+  color:var(--navy) !important;
+}
+.masthead .btn-aurora{
+  background:var(--red) !important;
+  color:#fff !important;
+  box-shadow:0 2px 8px rgba(200,16,46,.18) !important;
+}
+.masthead .btn-aurora:hover{background:var(--navy) !important;color:#fff !important}
+
+.section-nav{
+  background:rgba(255,254,249,.97) !important;
+  border-bottom:1px solid #cdd7e1 !important;
+}
+.section-nav a{color:#2c3b4d !important}
+.section-nav a:hover,.section-nav a.active{
+  color:var(--navy) !important;
+  border-bottom-color:var(--navy) !important;
+}
+.section-nav a.nav-stoet{color:var(--red) !important}
+.section-nav a.nav-stoet::before{background:var(--red) !important}
+.section-nav a.nav-edition{
+  color:var(--navy) !important;
+  border-bottom-color:var(--navy) !important;
+}
+@media (min-width:941px){
+  .section-nav{position:sticky;top:72px;z-index:190}
+}
+
+/* The old yellow ticker becomes a quiet blue news strip. Inline !important
+   rules in legacy pages are defeated by the higher-specificity selectors. */
+body .ticker{
+  background:#eaf2f8 !important;
+  color:#172337 !important;
+  border-bottom:1px solid #cbd8e3 !important;
+}
+body .ticker .ticker-label{
+  background:var(--navy) !important;
+  color:#fff !important;
+}
+body .ticker .ticker-track a{color:#172337 !important}
+.ticker-forum,.ticker-forum:hover,.ticker-forum:focus-visible{
+  background:var(--navy) !important;
+  color:#fff !important;
+}
+.ticker-forum-ikon,.ticker-forum:hover .ticker-forum-ikon,.ticker-forum-pil{color:#d9eaf4 !important}
+.ticker-forum-sub{color:rgba(255,255,255,.78) !important;border-left-color:rgba(255,255,255,.28) !important}
+
+.mobile-menu{
+  background:#fffefa !important;
+  border-bottom:1px solid #d8d2c6 !important;
+  box-shadow:0 8px 18px rgba(24,42,66,.09) !important;
+}
+.mobile-menu a{color:var(--ink) !important;border-bottom-color:#ece8df !important}
+.mobile-menu a:hover{background:var(--crimson-soft) !important;color:var(--navy) !important}
+.mobile-menu a.menu-forum,.mobile-menu a.menu-forum:hover{
+  background:var(--navy) !important;
+  color:#fff !important;
+  background-image:none !important;
+  padding-left:1rem !important;
+}
+
+/* ---------- "Read the newspaper" launch control ---------- */
+.edition-launch{
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:.38rem;
+  padding:.48rem .82rem !important;
+  border:1px solid #c7d2dd !important;
+  border-radius:999px !important;
+  background:#fffefa !important;
+  color:var(--navy) !important;
+  font-family:var(--sans) !important;
+  font-size:.73rem !important;
+  font-weight:800 !important;
+  letter-spacing:.06em !important;
+  text-transform:uppercase !important;
+  white-space:nowrap;
+  text-decoration:none !important;
+  box-shadow:none !important;
+}
+.edition-launch::before{content:"▤";font-size:.9rem;line-height:1}
+.edition-launch:hover{background:var(--crimson-soft) !important;color:var(--navy) !important;border-color:var(--navy) !important;transform:none !important}
+.section-nav a.nav-edition{font-weight:900 !important}
+
+/* ---------- Content surfaces: paper, fine rules, serif hierarchy ---------- */
+.container{max-width:1240px}
+.top-story,.card,.list-row .list-item,.panel,.article-head,.article-hero,.article-body,.page,.callout,.kpi{
+  background:rgba(255,254,250,.94) !important;
+  border-color:#ddd7cc !important;
+  box-shadow:var(--shadow) !important;
+}
+.top-story,.article-head,.panel{border-top-color:var(--navy) !important}
+.top-story h1,.top-story h1 a,.card h3,.article-head h1,.section-header h2,.page h1,.page h2{
+  font-family:var(--serif) !important;
+  font-weight:700 !important;
+  letter-spacing:-.028em !important;
+  color:var(--ink) !important;
+}
+.top-story h1 a:hover,.card:hover h3{color:var(--navy) !important}
+.card h3,.list-item h4{color:var(--ink) !important}
+.card p,.list-item span,.card-meta,.byline,.article-dek,.article-meta .who small{color:#596575 !important}
+.kicker,.kicker.red{color:var(--navy) !important}
+.kicker::before,.kicker.red::before,.section-header h2::before{background:var(--navy) !important}
+.kicker.gold{color:#8a6c28 !important}
+.kicker.gold::before{background:var(--gold) !important}
+.section-header{border-top-color:var(--navy) !important;border-bottom-color:#d8d2c6 !important}
+.section-header a{color:var(--navy) !important}
+.list-num{color:var(--red) !important}
+.card-thumb,.top-story-media{background:#e9e6de !important}
+.article-body{font-family:var(--serif) !important}
+.article-body h2,.article-body h3{font-family:var(--sans) !important;color:var(--ink) !important}
+.pull-quote,.ai-note,.faktaboks,.guide,.status-nu,.graense,.status-nu{
+  background:#f7f4ec !important;
+  border-left-color:var(--navy) !important;
+  color:#334155 !important;
+}
+.progress{background:var(--navy) !important}
+.avatar{background:var(--navy) !important}
+.share-btn{background:#fffefa !important;border-color:#d8d2c6 !important;color:var(--navy) !important}
+.share-btn:hover{background:var(--crimson-soft) !important;border-color:var(--navy) !important;color:var(--navy) !important}
+.btn-aurora{background:var(--navy) !important;color:#fff !important;box-shadow:0 2px 8px rgba(23,59,99,.16) !important}
+.btn-aurora:hover{background:var(--navy-dark) !important;color:#fff !important}
+.btn-dark{background:var(--navy) !important}
+
+/* Convert the dark newsletter and house-ad blocks to quiet paper. */
+.nl-box,.nl-box h3,.nl-box p,.nl-box label,.nl-check,.nl-fine,.page .nl-box p,.page .nl-box .nl-fine{
+  background:#fffefa !important;
+  color:#314155 !important;
+}
+.nl-box{border:1px solid #d8d2c6 !important;border-top:4px solid var(--navy) !important}
+.nl-box h3{color:var(--ink) !important}
+.nl-badge{background:var(--navy) !important;color:#fff !important}
+.nl-form input[type=text],.nl-form input[type=email]{
+  background:#fff !important;
+  border:1px solid #cfd7e0 !important;
+  color:var(--ink) !important;
+}
+.nl-form input:focus{border-color:var(--navy) !important;box-shadow:0 0 0 2px rgba(23,59,99,.13) !important}
+.nl-box .btn-aurora,.nl-box .btn-aurora:hover{background:var(--navy) !important;color:#fff !important}
+.nl-msg.ok{color:#1f6b46 !important}.nl-msg.err{color:var(--red) !important}
+.page .nl-box a{color:var(--navy) !important}
+
+.ad-house,.ad-house .hus-navn,.ad-house .ad-print,.ad-house .ad-sub,.ad-house .ad-cta{
+  color:var(--ink) !important;
+}
+.ad-house{background:#f7f3e9 !important;border:1px solid #d8d2c6 !important;border-top:3px solid var(--navy) !important}
+.ad-house .ad-foto::after{
+  background:linear-gradient(100deg,rgba(251,250,246,.97) 0%,rgba(251,250,246,.86) 48%,rgba(251,250,246,.28) 100%) !important;
+}
+.ad-house .ad-tag{background:rgba(23,59,99,.09) !important;color:var(--navy) !important}
+.ad-house .hus-navn em,.footer h4 em{color:var(--red) !important}
+.ad-house .ad-cta,.ad-house .ad-cta:hover{
+  background:#fffefa !important;
+  border-color:var(--navy) !important;
+  color:var(--navy) !important;
+}
+
+.footer{
+  background:#f7f4ec !important;
+  color:#4d5a69 !important;
+  border-top:3px solid var(--navy) !important;
+}
+.footer h4{color:var(--navy) !important}
+.footer a,.footer-bottom,.footer-bottom a{color:#4d5a69 !important}
+.footer a:hover,.footer-bottom a:hover{color:var(--red) !important}
+.footer-bottom{border-top-color:#d8d2c6 !important}
+
+/* ---------- Legacy standalone research-note pages ---------- */
+.top,.top .brand,.top .tagline{color:var(--ink) !important}
+.top{
+  background:#fffefa !important;
+  border-bottom:2px solid var(--navy) !important;
+}
+.top .brand em{color:var(--red) !important}
+.tagline{color:#526173 !important;border-left-color:#d8d2c6 !important}
+.bar,.bar span{
+  background:#eaf2f8 !important;
+  color:#172337 !important;
+  border-bottom:1px solid #cbd8e3 !important;
+}
+.article,.sheet{
+  background:rgba(255,254,250,.97) !important;
+  border-color:#d8d2c6 !important;
+}
+.article{border-top-color:var(--navy) !important;border-radius:3px !important}
+.sheet h1,.article h1,.sheet h2,.article .body h2{
+  font-family:var(--serif) !important;
+  color:var(--ink) !important;
+}
+.sheet h3,.sheet a,.article .kicker,.article .body a{color:var(--navy) !important}
+.article .kicker:before{color:var(--navy) !important}
+.graphic{background:#f2efe6 !important}
+.sidebar{
+  background:#fffefa !important;
+  color:var(--ink) !important;
+  border:1px solid #d8d2c6 !important;
+  border-top:4px solid var(--navy) !important;
+  border-radius:3px !important;
+}
+.sidebar .label{color:var(--navy) !important}
+.sidebar h2{font-family:var(--serif) !important;color:var(--ink) !important}
+.sidebar p{color:#4d5a69 !important}
+.sheet th{background:var(--navy) !important;color:#fff !important}
+.sheet blockquote{background:#f7f4ec !important;border-left-color:var(--red) !important;color:#334155 !important}
+.credit,.fact,.ai{background:#f7f4ec !important;border-left-color:var(--navy) !important}
+.credit strong,.fact strong,.ai strong{color:var(--navy) !important}
+.credit p,.fact p,.ai p,.sources li{color:#334155 !important}
+
+/* ---------- Edition reader (avis.html) ---------- */
+.edition-shell{padding:1.2rem 0 2.2rem}
+.edition-intro{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1.4rem;
+  padding:.4rem 0 1.1rem;
+  border-bottom:3px double var(--navy);
+}
+.edition-intro h1{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,6vw,5.2rem);
+  line-height:.95;
+  letter-spacing:-.055em;
+  color:var(--navy);
+  margin:0;
+}
+.edition-intro h1 em{font-style:italic;color:var(--red)}
+.edition-kicker{
+  font:800 .68rem/1.2 var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:.45rem;
+}
+.edition-intro p{
+  max-width:44ch;
+  font:400 .88rem/1.55 var(--sans);
+  color:#536071;
+  margin:0;
+  text-align:right;
+}
+.edition-controls{
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  flex-wrap:wrap;
+  padding:.75rem 0;
+  border-bottom:1px solid #cdd7e1;
+  margin-bottom:.85rem;
+}
+.edition-controls button,.edition-controls select{
+  font:700 .76rem/1.2 var(--sans);
+  color:var(--navy);
+  background:#fffefa;
+  border:1px solid #c7d2dd;
+  border-radius:999px;
+  padding:.5rem .85rem;
+}
+.edition-controls button{cursor:pointer;min-width:2.5rem}
+.edition-controls button:hover{background:var(--crimson-soft)}
+.edition-controls button:disabled{opacity:.4;cursor:not-allowed}
+.edition-controls select{border-radius:.35rem;max-width:min(360px,100%);padding-right:1.8rem}
+.edition-counter{
+  font:800 .75rem/1 var(--sans);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin-left:auto;
+  white-space:nowrap;
+}
+.edition-hint{
+  font:600 .69rem/1.4 var(--sans);
+  color:#7a8290;
+  margin:0 0 .55rem;
+  text-align:right;
+}
+.edition-viewport{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+  background:#fffefa;
+  border:1px solid #d8d2c6;
+  border-radius:3px;
+  box-shadow:0 12px 34px rgba(24,42,66,.1);
+  perspective:1600px;
+  -webkit-overflow-scrolling:touch;
+}
+.edition-viewport.dragging{scroll-behavior:auto;cursor:grabbing}
+.edition-viewport.dragging *{pointer-events:none}
+.edition-viewport.page-turning .edition-page.is-current{animation:pageSettle .4s ease-out both}
+@keyframes pageSettle{from{transform:rotateY(-2.2deg) scale(.992);filter:brightness(.98)}to{transform:none;filter:none}}
+.edition-page{
+  position:relative;
+  flex:0 0 100%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  min-height:min(76vh,760px);
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(250px,.72fr);
+  grid-template-rows:auto 1fr;
+  gap:1rem 1.6rem;
+  padding:1.35rem clamp(1.1rem,3vw,2.6rem) 1.7rem;
+  background-color:#fffefa;
+  background-image:url('../img/watercolor-paper-wash.jpg');
+  background-size:cover;
+  border-right:1px solid #d8d2c6;
+  transform-origin:left center;
+  transition:transform .35s ease,filter .35s ease;
+}
+.edition-page:not(.is-current){transform:scale(.986) rotateY(.6deg);filter:saturate(.82)}
+.edition-page::after{
+  content:"";
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:42px;
+  background:linear-gradient(90deg,rgba(24,42,66,0),rgba(24,42,66,.09));
+  opacity:.75;
+  pointer-events:none;
+}
+.edition-page-head{
+  grid-column:1/-1;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  padding-bottom:.55rem;
+  border-bottom:2px solid var(--navy);
+  font:800 .65rem/1.2 var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#566476;
+}
+.edition-page-head .edition-folio{color:var(--red);white-space:nowrap}
+.edition-main{min-width:0}
+.edition-category{
+  display:block;
+  font:800 .66rem/1.2 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin:.2rem 0 .7rem;
+}
+.edition-headline{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4.6vw,4.15rem);
+  font-weight:700;
+  line-height:1.02;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  margin:0 0 .8rem;
+}
+.edition-figure{margin:0 0 1rem;border:1px solid #d8d2c6;background:#eeeae1}
+.edition-figure img{
+  width:100%;
+  height:clamp(210px,34vh,390px);
+  object-fit:cover;
+  display:block;
+  filter:saturate(.9) contrast(1.02);
+}
+.edition-deck{
+  font:400 clamp(1.02rem,1.6vw,1.28rem)/1.55 var(--serif);
+  color:#344155;
+  max-width:70ch;
+  margin:0 0 1rem;
+}
+.edition-byline{
+  font:700 .68rem/1.4 var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#7a8290;
+  margin:0 0 1.15rem;
+}
+.edition-direct{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.68rem 1.1rem;
+  background:var(--navy);
+  color:#fff !important;
+  border:1px solid var(--navy);
+  border-radius:2px;
+  font:800 .75rem/1 var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none !important;
+}
+.edition-direct:hover{background:var(--red) !important;border-color:var(--red) !important;color:#fff !important}
+.edition-rail{
+  border-left:1px solid #d8d2c6;
+  padding-left:1.25rem;
+  min-width:0;
+}
+.edition-rail h3{
+  font:800 .66rem/1.2 var(--sans);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--navy);
+  border-bottom:1px solid #d8d2c6;
+  padding-bottom:.5rem;
+  margin:0 0 .75rem;
+}
+.edition-mini-list{list-style:none;margin:0;padding:0}
+.edition-mini-list li{border-bottom:1px solid #e5e0d6;padding:.7rem 0}
+.edition-mini-list li:last-child{border-bottom:0}
+.edition-mini-list a{
+  display:block;
+  font:700 1rem/1.25 var(--serif);
+  color:var(--ink) !important;
+  text-decoration:none;
+}
+.edition-mini-list a:hover{color:var(--navy) !important;text-decoration:underline}
+.edition-mini-list small{
+  display:block;
+  margin-top:.28rem;
+  font:700 .58rem/1.2 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#89909a;
+}
+.edition-quote{
+  margin-top:1.3rem;
+  padding:1rem;
+  border-top:3px solid var(--red);
+  background:rgba(255,255,255,.72);
+  font:italic 1.02rem/1.5 var(--serif);
+  color:#405066;
+}
+.edition-quote span{display:block;margin-top:.5rem;font:700 .62rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-style:normal}
+
+/* ---------- Article-to-article swipe navigation ---------- */
+.edition-article-pager{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.8rem;
+  margin:2rem 0 .6rem;
+  padding-top:1rem;
+  border-top:3px double var(--navy);
+}
+.edition-article-pager a{
+  display:block;
+  padding:.9rem 1rem;
+  background:rgba(255,254,250,.92);
+  border:1px solid #d8d2c6;
+  color:var(--ink) !important;
+  text-decoration:none !important;
+}
+.edition-article-pager a:hover{border-color:var(--navy);background:#fff}
+.edition-article-pager small{
+  display:block;
+  font:800 .6rem/1.2 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin-bottom:.3rem;
+}
+.edition-article-pager strong{font:700 1rem/1.25 var(--serif);display:block}
+.edition-swipe-hint{
+  text-align:center;
+  font:600 .68rem/1.5 var(--sans);
+  color:#7a8290;
+  margin:.35rem 0 1rem;
+}
+.page-turn-curtain{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  background:#fffefa url('../img/watercolor-paper-wash.jpg') center/cover;
+  border-left:1px solid #d8d2c6;
+  box-shadow:-18px 0 45px rgba(24,42,66,.18);
+  transform-origin:right center;
+  opacity:0;
+}
+.page-turn-curtain::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(24,42,66,0) 35%,rgba(24,42,66,.12) 100%);
+}
+.page-turn-curtain.next{animation:turnPageNext .52s cubic-bezier(.55,.05,.35,1) forwards}
+.page-turn-curtain.prev{animation:turnPagePrev .52s cubic-bezier(.55,.05,.35,1) forwards}
+@keyframes turnPageNext{0%{opacity:0;transform:rotateY(0deg)}12%{opacity:1}100%{opacity:1;transform:rotateY(-112deg)}}
+@keyframes turnPagePrev{0%{opacity:0;transform:rotateY(0deg)}12%{opacity:1}100%{opacity:1;transform:rotateY(112deg)}}
+body.edition-arriving main{animation:editionArrive .45s ease-out both}
+@keyframes editionArrive{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  body{background-attachment:scroll !important}
+  .edition-page{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    min-height:auto;
+  }
+  .edition-page-head{grid-column:1}
+  .edition-rail{border-left:0;border-top:1px solid #d8d2c6;padding:1rem 0 0}
+  .edition-figure img{height:clamp(220px,44vw,340px)}
+  .edition-intro{align-items:flex-start;flex-direction:column}
+  .edition-intro p{text-align:left}
+  .edition-counter{margin-left:0}
+}
+@media (max-width:640px){
+  .masthead .container{padding:.42rem 0}
+  .brand-mark{width:42px !important;height:42px !important}
+  .brand-name{font-size:1.28rem !important}
+  .brand-tag{font-size:.5rem !important}
+  .edition-launch{padding:.42rem .62rem !important;font-size:.66rem !important}
+  .masthead .btn-aurora{font-size:.68rem !important;padding:.45rem .7rem !important}
+  .edition-controls{gap:.45rem}
+  .edition-controls select{flex:1 0 100%;max-width:none;order:5}
+  .edition-counter{order:4}
+  .edition-hint{text-align:left}
+  .edition-article-pager{grid-template-columns:1fr}
+  .edition-page{padding:1rem 1rem 1.35rem}
+  .edition-headline{font-size:clamp(1.8rem,9vw,2.7rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .edition-viewport{scroll-behavior:auto}
+  .edition-page,.page-turn-curtain,body.edition-arriving main{animation:none !important;transition:none !important}
+}
+
+
+/* ============================================================
+   FOLLOW-UP 2026-11-17 — wordmark, restrained caps and article boxes
+   ============================================================ */
+:root{
+  --brand-green:#1d5a3f;
+  --brand-blue:#102e4f;
+}
+
+/* Dark-green Nordlys, dark-blue & Co. / Co. — masthead, footer, house ads,
+   bylines, credits, body prose and info boxes. The small spans are injected
+   by brand-wordmark.js into ordinary text nodes across every page. */
+.brand-name,.brand-name .brand-word,.brand-word,.brand-wordmark .brand-word,
+.hus-navn,.footer h4,.top .brand{color:var(--brand-green) !important}
+.brand-name em,.hus-navn em,.footer h4 em,.top .brand em,
+.ad-house .hus-navn em,.footer h4 em,
+.brand-tail,.brand-wordmark .brand-tail{color:var(--brand-blue) !important;font-style:normal !important}
+.brand-wordmark{font:inherit !important;font-weight:inherit !important;letter-spacing:inherit !important;line-height:inherit !important;white-space:nowrap}
+.brand-word,.brand-tail{font:inherit !important;font-weight:inherit !important;letter-spacing:inherit !important;line-height:inherit !important}
+
+/* WaPo-restrained caps: only small labels, kickers and info-box headings.
+   No large/shouting caps on headlines. */
+.kicker,.kicker.red,.section-header a,.panel h3,.ad-tag,.brand-tag,.pin-tag,
+.box-kicker,.section-label,.article-body .eyebrow,.tags-label,
+.credit-box h4,.kilde-note h4,.faktaboks h4,.status-nu h4,.guide h4,
+.callout h4,.vurdering-box h4,.rate-table th,.status,.ai-note strong{
+  text-transform:uppercase !important;
+  letter-spacing:.14em !important;
+  font-size:.66rem !important;
+  font-weight:800 !important;
+  line-height:1.3 !important;
+}
+.section-header h2{
+  font-family:var(--sans) !important;
+  font-size:.74rem !important;
+  font-weight:800 !important;
+  letter-spacing:.14em !important;
+  text-transform:uppercase !important;
+  color:var(--navy) !important;
+}
+.section-header h2::before{width:7px !important;height:7px !important;border-radius:1px !important}
+.article-body h2,.article-body h3,.top-story h1,.card h3,.page h1,.page h2{
+  text-transform:none !important;
+  letter-spacing:-.028em !important;
+}
+.section-label,.article-body .eyebrow,.tags-label{
+  display:block;
+  color:var(--navy) !important;
+  font-family:var(--sans) !important;
+  margin:0 0 .55rem;
+}
+
+/* Editorial boxes / source notes / status pills. !important keeps the shared
+   broadsheet voice ahead of article-local legacy <style> blocks. */
+.credit-box,.kilde-note,.vurdering-box{
+  background:#f7f4ec !important;
+  border:1px solid #d8d2c6 !important;
+  border-left:4px solid var(--navy) !important;
+  border-radius:.45rem;
+  color:#334155 !important;
+  font-family:var(--sans) !important;
+  font-size:.8rem !important;
+  line-height:1.58;
+  padding:.85rem 1rem !important;
+  margin:1.25rem 0 1.4rem;
+}
+.credit-box p,.kilde-note p,.vurdering-box p{font-family:var(--sans) !important;font-size:.8rem !important;line-height:1.6;margin:0 0 .55rem}
+.credit-box p:last-child,.kilde-note p:last-child,.vurdering-box p:last-child{margin-bottom:0}
+.credit-box h4,.kilde-note h4,.faktaboks h4,.status-nu h4,.guide h4,.callout h4,.vurdering-box h4{
+  color:var(--navy) !important;
+  font-family:var(--sans) !important;
+  margin:0 0 .55rem;
+}
+.credit-box a,.kilde-note a,.vurdering-box a{color:var(--navy) !important;font-weight:700}
+.kilde-note ol{margin:0 0 .7rem 1.1rem;padding:0;font-size:.76rem;line-height:1.55}
+.kilde-note li{margin-bottom:.35rem}
+.callout{border-left-color:var(--navy) !important}
+.callout strong,.callout .label{font-family:var(--sans) !important;font-size:.66rem !important;font-weight:800 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--navy) !important}
+.pull-quote p,.pull-quote blockquote{margin:0;font-style:italic}
+.pull-quote small{display:block;font-family:var(--sans) !important;font-size:.66rem !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--muted) !important;margin-top:.6rem}
+.ai-note{font-family:var(--sans) !important;font-size:.75rem !important;line-height:1.55}
+.tags{border-top:1px solid #ebe7dd !important;padding-top:.95rem !important;margin:1.4rem 0 .4rem !important}
+.tag{font-family:var(--sans) !important;font-size:.68rem !important;letter-spacing:.02em !important;text-transform:none !important}
+.osint-tags .tag{background:rgba(23,59,99,.07) !important;border-color:rgba(23,59,99,.25) !important;color:var(--navy) !important;font-weight:700 !important}
+.status{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:.35rem !important;
+  padding:.3rem .6rem !important;
+  border-radius:.2rem !important;
+  margin:.15rem .35rem .45rem 0 !important;
+  font-family:var(--sans) !important;
+}
+.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}
+.s-no{background:#f8e9e8 !important;color:#8a312f !important}
+.s-mixed{background:#edf2f8 !important;color:var(--navy) !important}
+.s-true{background:#e4f0e9 !important;color:#1c6b4a !important}
+.status-row{display:flex;flex-wrap:wrap;gap:0;margin:.2rem 0 .8rem}
+.rate-table{
+  width:100%;border-collapse:collapse;margin:.9rem 0 .2rem;
+  background:#fffefa !important;border:1px solid #d8d2c6 !important;
+  font-family:var(--sans) !important;font-size:.78rem !important;
+}
+.rate-table th,.rate-table td{border:1px solid #d8d2c6 !important;padding:.55rem .7rem !important;text-align:left;vertical-align:top}
+.rate-table th{background:var(--navy) !important;color:#fff !important}
+.rate-table tr:nth-child(even) td{background:#f7f4ec !important}
+.rate-table .status{margin:0 !important;font-size:.58rem !important;letter-spacing:.1em !important}
+.key-list{list-style:none;margin:.5rem 0 0;padding:0}
+.key-list li{
+  position:relative;padding:.55rem 0 .55rem 1.1rem;border-top:1px solid #e2ddd2;
+  font-family:var(--sans) !important;font-size:.86rem !important;line-height:1.55;
+}
+.key-list li:first-child{border-top:0;padding-top:.15rem}
+.key-list li::before{content:"";position:absolute;left:0;top:.92rem;width:6px;height:6px;background:var(--navy);border-radius:1px}
+.key-list strong{color:var(--ink) !important}
+.article-body .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:.7rem !important;margin:1.5rem 0 !important}
+.article-body .kpi{border-top-color:var(--navy) !important;background:#fffefa !important;border-radius:.4rem;padding:.7rem .8rem !important;overflow-wrap:anywhere}
+.article-body .kpi b{font-family:var(--serif) !important;font-size:1.35rem !important;color:var(--ink) !important}
+.article-body .kpi span{font-family:var(--sans) !important;font-size:.72rem !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#4d5a69 !important}
+.article-body .kpi small{font-family:var(--sans) !important;font-size:.64rem !important;color:var(--muted) !important;text-transform:none !important;letter-spacing:0 !important}
+.article-body .faktaboks,.article-body .status-nu,.article-body .vurdering-box{
+  background:#f7f4ec !important;border-left-color:var(--navy) !important;color:#334155 !important;
+}
+.article-body figure,.article-hero{margin:1.6rem 0 !important}
+.article-body figure img,.article-hero img{width:100% !important;height:auto !important;max-width:100% !important;display:block;border-radius:.35rem}
+.article-body figure figcaption,.article-hero figcaption{font-family:var(--sans) !important;font-size:.72rem !important;line-height:1.5 !important;color:var(--muted) !important;margin-top:.45rem}
+.article-body figure.portrait-fig{max-width:440px;margin:1.6rem auto !important}
+@media(max-width:760px){.article-body .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:359px){.article-body .kpi-grid{grid-template-columns:1fr !important}}
+/* ============================================================
+   VISUAL V3 2026-11-17 — matte burgundy accents + boxed wordmark
+   Reference: the dark #A33A37 "Abonnér — Gratis" button in the user's mobile
+   screenshot. The bright #EF5350 hand-drawn circle is annotation only and is
+   deliberately NOT used as a site colour.
+   ============================================================ */
+:root{
+  --brand-burgundy:#c8102e;
+  --brand-burgundy-dark:#a30d24;
+  --brand-burgundy-paper:#fdf1f2;
+  --brand-burgundy-soft:rgba(200,16,46,.09);
+}
+
+/* Inline wordmark: Nordlys stays dark green; the Co. tail is now burgundy. */
+.brand-tail,.brand-wordmark .brand-tail{
+  color:var(--brand-burgundy) !important;
+  font-style:normal !important;
+}
+
+/* Prominent wordmark placements become a matte two-colour box with white
+   letters. The round logo itself is intentionally left unboxed. */
+.brand-name,
+.footer-top > div:first-child > h4,
+.hus-navn,
+.top .brand{
+  display:inline-block !important;
+  width:max-content;
+  max-width:100%;
+  padding:.16rem 0 .19rem .5rem !important;
+  border-radius:.22rem;
+  background-color:var(--brand-green) !important;
+  background-image:none !important;
+  color:#fff !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+  line-height:1.08 !important;
+  white-space:nowrap;
+  overflow:hidden;
+}
+.brand-name em,
+.brand-name .brand-tail,
+.footer-top > div:first-child > h4 em,
+.footer-top > div:first-child > h4 .brand-tail,
+.hus-navn em,
+.hus-navn .brand-tail,
+.top .brand em,
+.top .brand .brand-tail{
+  display:inline-block;
+  margin-left:.16rem;
+  margin-right:0;
+  padding:.16rem .5rem .19rem .42rem;
+  border-radius:0 .22rem .22rem 0;
+  background-color:var(--brand-burgundy) !important;
+  background-image:none !important;
+  color:#fff !important;
+  font-style:normal !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+}
+.brand-name .brand-word,
+.brand-name .brand-wordmark .brand-word,
+.footer-top > div:first-child > h4 .brand-word,
+.footer-top > div:first-child > h4 .brand-wordmark .brand-word,
+.hus-navn .brand-word,
+.hus-navn .brand-wordmark .brand-word,
+.top .brand .brand-word,
+.top .brand .brand-wordmark .brand-word{
+  background:transparent !important;
+  color:#fff !important;
+  text-shadow:none !important;
+}
+.brand-name .brand-wordmark,
+.footer-top > div:first-child > h4 .brand-wordmark,
+.hus-navn .brand-wordmark,
+.top .brand .brand-wordmark{
+  background:transparent !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+/* Matte burgundy becomes the secondary editorial accent. Navy remains the
+   structural colour; dark green remains the primary brand colour. */
+.masthead::after{
+  background:linear-gradient(90deg,var(--navy) 0 68%,var(--brand-burgundy) 68% 100%) !important;
+  opacity:1 !important;
+}
+.brand-slogan{border-left-color:var(--brand-burgundy) !important}
+.article-dek,.edition-deck,.top-story .dek{
+  border-left:3px solid var(--brand-burgundy) !important;
+  padding:.25rem .85rem !important;
+  background-color:rgba(200,16,46,.035) !important;
+  color:#5d4543 !important;
+}
+.section-header h2{color:var(--brand-burgundy) !important}
+.section-header h2::before{background:var(--brand-burgundy) !important}
+.kicker,.kicker.red{color:var(--brand-burgundy) !important}
+.kicker::before,.kicker.red::before{background:var(--brand-burgundy) !important}
+.panel h3,.ad-tag,.brand-tag,.pin-tag,.box-kicker,.section-label,
+.article-body .eyebrow,.tags-label,
+.credit-box h4,.kilde-note h4,.faktaboks h4,.status-nu h4,.guide h4,
+.callout h4,.vurdering-box h4,.ai-note strong,
+.callout strong,.callout .label,.pull-quote small{
+  color:var(--brand-burgundy) !important;
+}
+.rate-table th{background:var(--brand-burgundy) !important}
+.key-list li::before{background:var(--brand-burgundy) !important}
+.credit-box,.kilde-note,.vurdering-box{
+  background:var(--brand-burgundy-paper) !important;
+  border-left-color:var(--brand-burgundy) !important;
+}
+.callout,
+.pull-quote,.ai-note,.faktaboks,.guide,.status-nu,.graense{
+  border-left-color:var(--brand-burgundy) !important;
+}
+.article-body .faktaboks,.article-body .status-nu,.article-body .vurdering-box{
+  border-left-color:var(--brand-burgundy) !important;
+}
+.article-body .kpi{border-top-color:var(--brand-burgundy) !important}
+.tag,.osint-tags .tag{
+  background:rgba(200,16,46,.075) !important;
+  border-color:rgba(200,16,46,.28) !important;
+  color:#7b302e !important;
+  font-weight:700 !important;
+}
+.nl-box{border-top-color:var(--brand-burgundy) !important}
+.nl-badge{background:var(--brand-burgundy) !important}
+.btn-aurora,
+.nl-box .btn-aurora,
+.nl-box .btn-aurora:hover,
+.masthead .btn-aurora,
+.masthead .btn-aurora:hover{
+  background:var(--brand-burgundy) !important;
+  color:#fff !important;
+  box-shadow:none !important;
+}
+.btn-aurora:hover,.masthead .btn-aurora:hover{background:var(--brand-burgundy-dark) !important}
+.edition-launch{color:var(--brand-burgundy) !important;border-color:rgba(200,16,46,.42) !important}
+.edition-launch:hover{background:var(--brand-burgundy-paper) !important;color:var(--brand-burgundy) !important;border-color:var(--brand-burgundy) !important}
+body .ticker .ticker-label,
+.ticker-forum,.ticker-forum:hover,.ticker-forum:focus-visible,
+.mobile-menu a.menu-forum,.mobile-menu a.menu-forum:hover{
+  background:var(--brand-burgundy) !important;
+  color:#fff !important;
+}
+.footer-bottom{border-top-color:rgba(200,16,46,.35) !important}
+.ad-house .ad-cta{color:var(--brand-burgundy) !important}
+
+/* A soft, matte burgundy glow that grows toward the end of every article.
+   No shiny highlight, no bright annotation red, no text rewrite. */
+.article-body,.article .body,.sheet .body{
+  position:relative !important;
+  background-color:rgba(255,254,250,.94) !important;
+  background-image:radial-gradient(ellipse 82% 24% at 50% 100%,
+      rgba(200,16,46,.10) 0%,
+      rgba(200,16,46,.035) 45%,
+      rgba(200,16,46,0) 76%) !important;
+  background-repeat:no-repeat !important;
+  background-position:bottom center !important;
+}
+.article-body::after,.article .body::after,.sheet .body::after{
+  content:"";
+  display:block;
+  height:2.6rem;
+  margin:1.1rem -1rem -1rem !important;
+  border-top:1px solid rgba(200,16,46,.18) !important;
+  border-radius:0 0 .35rem .35rem;
+  background:radial-gradient(ellipse 62% 100% at 50% 100%,
+      rgba(200,16,46,.12) 0%,
+      rgba(200,16,46,0) 72%) !important;
+  pointer-events:none;
+}
+
+@media(max-width:760px){
+  .brand-name,
+  .footer-top > div:first-child > h4,
+  .hus-navn,
+  .top .brand{padding:.14rem 0 .16rem .42rem !important}
+  .brand-name em,
+  .brand-name .brand-tail,
+  .footer-top > div:first-child > h4 em,
+  .footer-top > div:first-child > h4 .brand-tail,
+  .hus-navn em,
+  .hus-navn .brand-tail,
+  .top .brand em,
+  .top .brand .brand-tail{
+    margin-right:0;
+    padding:.14rem .42rem .16rem .36rem;
+  }
+}
+
+
+/* ============================================================
+   BRAND V4 2026-11-17 — supplied Gemini wave logo
+   The supplied Gemini artwork is used as-is with its dark canvas removed.
+   The old circular roundel is replaced by the glowing wave tile; the existing
+   green/burgundy boxed name lettering remains beside it.
+   ============================================================ */
+.brand-mark{
+  width:52px !important;
+  height:52px !important;
+  padding:0 !important;
+  border-radius:.28rem !important;
+  object-fit:contain;
+  background:transparent !important;
+  box-shadow:0 2px 10px rgba(16,46,79,.18) !important;
+}
+.avatar img[src*="nordlys-logo-2026.png"]{
+  border-radius:.28rem !important;
+  object-fit:contain !important;
+}
+@media (max-width:640px){
+  .brand-mark{width:44px !important;height:44px !important;border-radius:.24rem !important}
+}
+
+/* --- Faktaboks, swipe-bladr & fjernelse af gammel Avis-knap (2026-11-18) --- */
+.edition-launch, .nav-edition { display: none !important; }
+.nl-badge .brand-word, .nl-badge .brand-tail { color: #fff !important; background: transparent !important; padding: 0 !important; }
+.factbox {
+  background: #f7f4ec;
+  border: 1px solid #ddd7cc;
+  border-left: 4px solid var(--navy, #182a42);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.35rem 0;
+  color: #263244;
+}
+.factbox h3 {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink, #141920);
+  margin: 0 0 .55rem;
+  line-height: 1.3;
+}
+.factbox ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.factbox li {
+  margin: .38rem 0;
+  font-size: .93rem;
+  line-height: 1.55;
+}
+.edition-article-pager {
+  max-width: 1180px;
+  margin: 2rem auto .6rem !important;
+  padding: 1rem 1.25rem 0;
+  box-sizing: border-box;
+}
+.edition-article-pager a {
+  border-radius: 4px;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.edition-article-pager a:hover {
+  transform: translateY(-1px);
+}
+.edition-article-pager a.pager-next {
+  text-align: right;
+}
+.edition-swipe-hint {
+  max-width: 1180px;
+  margin: .35rem auto 1.2rem !important;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+}
+.front-swipe-hint {
+  margin: .75rem 0 .25rem !important;
+  padding: .45rem .75rem;
+  border-top: 1px solid #e4dfd4;
+  font-size: .7rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .front-swipe-hint { display: none; }
+}
+@media (max-width: 640px) {
+  .edition-article-pager {
+    grid-template-columns: 1fr !important;
+    gap: .6rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .edition-article-pager a.pager-next {
+    text-align: left;
+  }
+}
+
+
+/* ============================================================
+   HEADER 2026-11-23 — «Lys masthead» (forslag D, valgt af ejer)
+   Hovedbjælken er lys, ordmærket står i blek-sort med rød »Co.«,
+   topstriben er mørk, og den eneste farve i headeren er den nye
+   avisrøde #c8102e. Blokken ligger sidst og overtrumfer de ældre
+   grøn/blå ordmærkeregler og den blå-røde gradient under bjælken.
+   Alt kan rulles tilbage ved at fjerne denne blok.
+   ============================================================ */
+.utility{
+  background:#111317 !important;
+  color:rgba(255,255,255,.80) !important;
+  border-bottom:1px solid #111317 !important;
+}
+.utility a{color:#ffffff !important}
+.utility a:hover{color:#f2c53d !important}
+.utility .dot{color:rgba(255,255,255,.40) !important}
+.utility .live-dot{background:#c8102e !important}
+
+.masthead{
+  background:linear-gradient(180deg,#ffffff 0%,#fdfcf8 100%) !important;
+  border-bottom:1px solid #e2ddd2 !important;
+  box-shadow:0 2px 10px rgba(17,19,23,.07) !important;
+}
+/* den blå-røde gradient under bjælken bliver en enkel rød linje */
+.masthead::after{
+  content:"" !important;
+  position:absolute !important;
+  left:0;right:0;bottom:-4px !important;
+  height:3px !important;
+  background:#c8102e !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+}
+
+/* ordmærket: den grønne »Nordlys«-boks bliver blek-sort,
+   den mørkerøde »& Co.«-boks bliver den nye avisrøde — hvid tekst i begge */
+.masthead .brand-name{
+  background-color:#111317 !important;
+  color:#ffffff !important;
+}
+.masthead .brand-name .brand-word,
+.masthead .brand-name .brand-wordmark .brand-word{color:#ffffff !important}
+.masthead .brand-name em,
+.masthead .brand-tail,
+.masthead .brand-wordmark .brand-tail{
+  background-color:#c8102e !important;
+  color:#ffffff !important;
+  font-style:normal !important;
+}
+.masthead .brand-tag{color:#6b7383 !important}
+
+.masthead .brand-slogan{
+  color:#3f4753 !important;
+  border-left-color:rgba(200,16,46,.45) !important;
+  text-shadow:none !important;
+}
+@media (max-width:940px){
+  .masthead .brand-slogan{border-top-color:rgba(17,19,23,.12) !important}
+}
+
+.mast-actions .icon-btn{
+  background:#fffefa !important;
+  border:1px solid #d8d3c8 !important;
+  color:#111317 !important;
+}
+.mast-actions .icon-btn:hover{
+  background:#fdf1f2 !important;
+  border-color:#c8102e !important;
+  color:#c8102e !important;
+}
+.masthead .btn-aurora,
+.masthead .btn-aurora:hover{
+  background:#c8102e !important;
+  color:#ffffff !important;
+}
+.masthead .btn-aurora:hover{background:#a30d24 !important}
+.masthead .edition-launch{color:#c8102e !important;border-color:rgba(200,16,46,.42) !important}
+.masthead .edition-launch:hover{background:#fdf1f2 !important;border-color:#c8102e !important}
+
+/* samme behandling af ordmærket i annoncebokse, sidefod og 「top」-brand,
+   så det ikke står grønt det ene sted og sort det andet */
+.hus-navn,
+.footer-top > div:first-child > h4,
+.top .brand{background-color:#111317 !important}
+
+/* AI-spotboksen har sine egne inline-farver i HTML — de løftes også */
+.ai-spot-inner{border-left-color:#c8102e !important}
+.ai-spot-btn{background:#c8102e !important}
+.ai-spot-btn:hover{background:#a30d24 !important}
+.ai-spot-kicker::before{background:#c8102e !important}
+
+
+/* ============================================================
+   MOBIL-OPTIMERING & OVERFLOW-SIKRING 2026-11-30
+   Sikrer kompakt 1-rækkes top-header på alle telefoner (320–760 px),
+   nul vandret scroll (minmax(0,1fr) + overflow-x:clip + tabeller),
+   fuld skjulning af Cookiebots svævende knap (#CookiebotWidget)
+   og glidende 60fps-scroll uden fixed-baggrund på mobil.
+   ============================================================ */
+#cookiebanner,
+#CookiebotWidget,
+.CookiebotWidget,
+#CybotCookiebotDialog,
+#CybotCookiebotDialogBodyUnderlay{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  width:0 !important;
+  height:0 !important;
+  overflow:hidden !important;
+}
+
+html,body{
+  max-width:100%;
+  overflow-x:clip;
+}
+
+@media (max-width:1024px){
+  .front-grid,
+  .article-wrap{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .front-grid > *,
+  .article-wrap > *,
+  .story-strip,
+  .story-strip > *{
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+}
+
+@media (max-width:900px){
+  body{
+    background-attachment:scroll !important;
+  }
+}
+
+@media (max-width:800px){
+  .layout{
+    max-width:100% !important;
+    padding:0 .65rem !important;
+    box-sizing:border-box !important;
+  }
+  .article .head,
+  .article .body,
+  .article .article-body{
+    padding-left:1.05rem !important;
+    padding-right:1.05rem !important;
+  }
+}
+
+@media (max-width:760px){
+  /* Kompakt 1-linjes topstribe (Kontakt & RSS ligger i mobilmenu + footer) */
+  .utility .container{
+    padding:.28rem 0 !important;
+    font-size:.62rem !important;
+    flex-wrap:nowrap !important;
+    justify-content:space-between !important;
+  }
+  .utility .container > div:last-child{
+    flex-wrap:nowrap !important;
+    justify-content:space-between !important;
+    width:100%;
+    gap:.35rem !important;
+  }
+  .utility a[href*="contact"],
+  .utility a[href*="rss"]{
+    display:none !important;
+  }
+  .utility .lang-switch{
+    margin-left:auto !important;
+    flex-shrink:0 !important;
+  }
+
+  /* Kompakt masthead: [Logo + Nordlys & Co.] til venstre, [🔍 + ☰] til højre på SAMME række */
+  .masthead .container{
+    padding:.36rem 0 .34rem !important;
+    gap:.22rem .4rem !important;
+    align-items:center !important;
+  }
+  .masthead .btn-aurora{
+    display:none !important;
+  }
+  .masthead .brand{
+    gap:.42rem !important;
+    min-width:0 !important;
+    flex:0 1 auto !important;
+  }
+  .masthead .brand-mark{
+    width:34px !important;
+    height:34px !important;
+    border-radius:.22rem !important;
+    flex:0 0 34px !important;
+  }
+  .masthead .brand-name{
+    font-size:1.05rem !important;
+    line-height:1.04 !important;
+    padding:.13rem 0 .15rem .4rem !important;
+    white-space:nowrap !important;
+    width:auto !important;
+    max-width:100% !important;
+  }
+  .masthead .brand-name em,
+  .masthead .brand-name .brand-tail,
+  .masthead .brand-wordmark .brand-tail{
+    margin-left:.22em !important;
+    margin-right:0 !important;
+    padding:.13rem .4rem .15rem .34rem !important;
+  }
+  .masthead .mast-actions{
+    margin-left:auto !important;
+    gap:.36rem !important;
+    flex:0 0 auto !important;
+  }
+  .masthead .icon-btn{
+    width:2rem !important;
+    height:2rem !important;
+  }
+  .masthead .brand-slogan{
+    font-size:.76rem !important;
+    line-height:1.25 !important;
+    padding:.22rem 0 .04rem !important;
+    margin:0 !important;
+  }
+  /* Når læseren scroller ned på mobil, klapper sloganet sammen så sticky-baren kun er ~46px høj */
+  body.nl-scrolled .masthead .brand-slogan{
+    display:none !important;
+  }
+
+  /* Kompakt husannonce på mobil */
+  .ad-leaderboard.ad-house{
+    padding:1.2rem .9rem .75rem !important;
+    gap:.42rem !important;
+  }
+
+  /* Harmoniske mobiloverskrifter og ordombrydning på lange danske sammensætninger */
+  .top-story h1,
+  .article-head h1,
+  .article h1{
+    font-size:clamp(1.36rem,5.8vw,1.64rem) !important;
+    line-height:1.12 !important;
+    overflow-wrap:break-word;
+    hyphens:auto;
+  }
+  .story-strip > .card{
+    grid-template-columns:minmax(0,1.35fr) minmax(106px,.92fr);
+  }
+  .story-strip > .card h3{
+    font-size:.98rem !important;
+    line-height:1.16 !important;
+    overflow-wrap:break-word;
+    hyphens:auto;
+  }
+  .story-strip > .card:nth-child(3),
+  .story-strip > .card:nth-child(6){
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .story-strip > .card:nth-child(3) h3,
+  .story-strip > .card:nth-child(6) h3{
+    font-size:1.26rem !important;
+    line-height:1.12 !important;
+  }
+
+  /* Alle tabeller scroller vandret inde i artiklen i stedet for at sprænge mobilbredden */
+  .article-body table,
+  .article table,
+  .page table,
+  .sheet table,
+  .rate-table{
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    overflow-x:auto !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .article-body table[style*="table-layout:fixed"]{
+    table-layout:auto !important;
+  }
+  .kpi-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media (max-width:380px){
+  .masthead .brand-mark{
+    width:30px !important;
+    height:30px !important;
+    flex:0 0 30px !important;
+  }
+  .masthead .brand-name{
+    font-size:.95rem !important;
+    padding:.12rem 0 .14rem .34rem !important;
+  }
+  .masthead .brand-name em,
+  .masthead .brand-name .brand-tail,
+  .masthead .brand-wordmark .brand-tail{
+    padding:.12rem .34rem .14rem .28rem !important;
+  }
+  .story-strip > .card{
+    grid-template-columns:minmax(0,1.4fr) 102px;
+  }
+  .story-strip > .card > .card-body{
+    padding:.68rem .72rem .66rem;
+  }
+}
+
