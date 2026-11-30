@@ -1,28 +1,41 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
-    "title": "54 timer under ruinerne: Hvordan et spinkelt råb reddede en 28-årig arbejder i Karachi",
+    "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
     "category": "Udland & Mirakler · Reportage",
     "date": "2026-11-30",
     "author": "Jonas Håkansson",
-    "minutes": 10,
+    "minutes": 5,
     "image": "karachi-redning-2026/shahrah-e-faisal-karachi.jpg",
     "alt": "Trafik og etageejendomme langs hovedfærdselsåren Shahrah-e-Faisal i Karachi nær Baloch Colony",
-    "deck": "I over to døgn lå marmorarbejderen Muhammad Adil fastklemt i mørket under et sammenstyrtet seks-etagers nybyggeri nær Shahrah-e-Faisal i Karachi. Da redningsmandskabet hørte en dæmpet stemme under betonen, standsede de gravemaskinerne og arbejdede sig ind med håndkraft.",
+    "deck": "I over to døgn lå Muhammad Adil fastklemt i mørket under et sammenstyrtet seks-etagers nybyggeri nær Shahrah-e-Faisal. Da redningsfolk hørte en svag stemme i betonen, slukkede de gravemaskinerne og gravede med hænderne. Redningen udløste straks en omfattende korruptionssag.",
     "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
-    "time": "15:30"
+    "time": "16:30"
   },
   {
-    "title": "Ni døgn i totalt mørke: Miraklet dybt inde i Nepals sammenstyrtede kraftværkstunnel",
+    "title": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+    "category": "Kultur & Samfund · Solstrålehistorien",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 2,
+    "solstraale": true,
+    "image": "bill-burr-2026/bill-burr-mikrofon.jpg",
+    "alt": "Komikeren Bill Burr smilende med mikrofon i hånden",
+    "deck": "Standupstjernen har lagt tre årtiers raseri bag sig i terapi og føler sig befriet. Men midt i sin nyfundne ro rammer amerikaneren plet på kontorernes største frygt for kunstig intelligens. Hvorfor er det altid lønmodtagerne, maskinerne skal spare væk?",
+    "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+    "time": "16:15"
+  },
+  {
+    "title": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
     "category": "Udland & Mirakler · Baggrund",
     "date": "2026-11-30",
     "author": "Jonas Håkansson",
-    "minutes": 11,
+    "minutes": 5,
     "image": "nepal-tunnel-2026/vandkrafttunnel-rasuwa-nepal.jpg",
     "alt": "Indgang til et underjordisk vandkraftværk hugget ind i klippevæggen i Rasuwa-distriktet i Nepal",
-    "deck": "Da en »Himalaya-tsunami« af is, smeltevand og klippemasser skyllede ned gennem Rasuwa-dalen den 26. august 2026, blev vandkrafttunnelen ved Upper Trishuli-3A forseglet af 50–60 meter mudder og kampesten. Ni døgn senere svarede en hviskende stemme med ét ord: »hunchha«.",
+    "deck": "En lavine af gletsjeris, smeltevand og kampesten forseglede den 26. august 2026 vandkrafttunnelen ved Upper Trishuli-3A med en 50–60 meter tyk mudderprop. På tiende døgn svarede en hvisken pludselig inde fra fjeldet. Redningen chokerede selv erfarne bjergredningsfolk.",
     "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
-    "time": "14:45"
+    "time": "15:45"
   },
   {
     "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",

@@ -1,16 +1,22 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
-    "title": "54 timer under ruinerne: Hvordan et spinkelt råb reddede en 28-årig arbejder i Karachi",
+    "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
     "cat": "Udland & Mirakler · Reportage",
     "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
-    "tags": "54 timer under ruinerne karachi pakistan muhammad adil baloch colony kaechs shahrah-e-faisal rescue 1122 jpmc irfan siddiqui sbca bygningskollaps mirakel overlevelse ulovligt byggeri udland reportage"
+    "tags": "karachi kollaps 54 timer under ruinerne pakistan muhammad adil baloch colony kaechs shahrah-e-faisal rescue 1122 jpmc irfan siddiqui sbca bygningskollaps mirakel overlevelse ulovligt byggeri udland reportage"
   },
   {
-    "title": "Ni døgn i totalt mørke: Miraklet dybt inde i Nepals sammenstyrtede kraftværkstunnel",
+    "title": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+    "cat": "Kultur & Samfund · Solstrålehistorien",
+    "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+    "tags": "bill burr ai kunstig intelligens topchef ceo standup komiker rolling stone boston globe comedy cellar new york terapi solstrålehistorien kultur samfund tech humor satire"
+  },
+  {
+    "title": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
     "cat": "Udland & Mirakler · Baggrund",
     "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
-    "tags": "ni døgn i totalt mørke nepal tunnel redning upper trishuli-3a rasuwa sanjay sah kabir maharjan hunchha arnold dix himalaya tsunami gletsjer vandkraft mirakel overlevelse udland klima energi baggrund"
+    "tags": "nepal skred ni døgn i mørket tunnel redning upper trishuli-3a rasuwa sanjay sah kabir maharjan hunchha arnold dix himalaya tsunami gletsjer vandkraft mirakel overlevelse udland klima energi baggrund"
   },
   {
     "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",

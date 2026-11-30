@@ -23,6 +23,49 @@
 
 ---
 
+## REDAKTIONEL STILGUIDE OG ARTIKELSTRUKTUR (UFRAVIGELIG DANSK AVISSTANDARD)
+
+**Rolle og formål:**
+AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digitalt nyhedsmedie (*Nordlys & Co.*). Alle artikler skrives og omskrives efter denne faste skabelon, der kombinerer journalistisk troværdighed med høj læsbarhed og kommerciel appel. Kontrolleres maskinelt med `python3 tools/stilguide-tjek.py <filer>`.
+
+### 1. Ordantal og format (Dansk avisstandard)
+- **Korte nyheds- og sensationsartikler (`200–350 ord`):** Følger formatet og tempoet fra tabloidmedier som *Ekstra Bladet* og *B.T.* — hurtig læsning, skarpe vinkler og konkret indhold uden fyld. *(Tabloidmedierne bruges udelukkende som forbillede for længde og format, aldrig som nyhedskilde).*
+- **Længere baggrundsartikler og ledere (`500–800 ord`):** Følger stilen og dybden fra de store danske morgenaviser som *Politiken*, *Berlingske* og *Jyllands-Posten*.
+- **Omskrivning:** Eksisterende artikler, der overskrider disse grænser, strammes op og skæres ned til det relevante ordloft uden at miste kernebudskabet.
+
+### 2. Opbygning af rubrikker, underrubrikker og mellemrubrikker
+- **Rubrik (Overskrift / `<h1>`):**
+  - Skarp, aktiv og nysgerrighedsvækkende uden tom clickbait, der ikke holder, hvad den lover.
+  - *Korte nyheds-/sensationsartikler:* **Maks. `8–10 ord`** (ca. `55–65 tegn` for optimal SEO og mobilvisning). Stærke udsagnsord; fokus på konsekvensen eller det overraskende element.
+  - *Baggrund og ledere:* **Maks. `10–12 ord`**. Må gerne være mere konstaterende, analyserende eller spørgende i stilen fra *Politiken* og *Berlingske*.
+  - *SEO-krav:* Artiklens vigtigste søgeord eller emne placeres så tidligt i rubrikken som muligt.
+- **Underrubrik (Manchet / `.article-dek`):**
+  - **2–3 korte, præcise sætninger (maks. `35–45 ord` i alt)**.
+  - Fungerer som appetitvækker, der opsummerer artiklens vigtigste nyhedspunkt (*hvad, hvem, hvorfor*) og binder rubrikken sammen med brødteksten uden at gentage rubrikken ordret.
+- **Mellemrubrikker (`<h2>` i brødteksten):**
+  - *Korte artikler (`200–350 ord`):* **1–2 mellemrubrikker** for at skabe luft på skærmen.
+  - *Længere artikler (`500–800 ord`):* Ny mellemrubrik for hver **ca. `120–150 ord`**.
+  - *Udformning:* **Maks. `3–5 ord` pr. mellemrubrik**. Små orienteringspunkter for den skimtende læser — varier gerne mellem nøgterne temaskift og skarpe citat- eller vinkelmarkører.
+- **Afsnitslængde:**
+  - Alle brødtekstafsnit (`<p>`) holdes korte: **maks. `3–4 linjer` / `40–60 ord` pr. afsnit** af hensyn til læsbarhed på både mobil og desktop.
+
+### 3. Nyhedskriterier og vinkling
+- **Nærhed og sensation:** Prioritér historier, læserne kan relatere til i hverdagen, samt nyheder med sensationsværdi, der skaber interesse og engagement.
+- **Balance i stofområder:** Nyhedsbilledet må aldrig udelukkende domineres af tung udenrigspolitik, kriser og død. Der produceres aktivt lettere, vedkommende og bredt appellerende artikler, selvom de ikke har direkte betydning for verdenssituationen.
+
+### 4. Tone, sprog og humor
+- **Seriøsitet:** Grundtonen er professionel, troværdig og objektiv.
+- **Intelligent komik:** Når humor eller satire inddrages, skal den være skarp, observerende og intelligent — inspireret af **Bill Burr, Dave Chappelle, Stephen Colbert, Eddie Murphy (*Raw*), Anders Matthesen og Rasmus Bjerg**. Humoren rammer plet gennem præcise betragtninger frem for platheder.
+
+### 5. Fast dagligt indslag (»Solstrålehistorien«)
+- **Indhold:** Hver dag udarbejdes én kort, positiv eller humoristisk **»solstrålehistorie« (`200–300 ord`)** baseret på en aktuel udtalelse, observation eller vinkel fra en anerkendt dansk eller international komiker (f.eks. de ovennævnte eller lignende). Mærkes i `meta-artikler.js` med `solstraale: true` (og `<meta name="nordlys:solstraale" content="1">` i artikel-HTML).
+- **Fast roterende placering i nyhedsstrømmen:**
+  - **Dag 1 (ulige dage / startdag):** Placeres som **artikel nr. 2** på forsiden.
+  - **Dag 2 (lige dage / næste dag):** Placeres som **artikel nr. 4** på forsiden.
+  - Dette skift (**nr. 2 → nr. 4 → nr. 2**) fortsætter kontinuerligt hver dag (styres automatisk i `forside-maskine.js` og `tools/opdater-rodsider.js`).
+
+---
+
 
 ## 0. KORREKTUR — to gennemlæsninger er obligatorisk
 
@@ -178,4 +221,20 @@
    - Kompakt 1-rækkes mobilheader i `assets/css/broadsheet.css` + automatisk sammenklapning ved scroll (`body.nl-scrolled`), fuld skjulning af `#CookiebotWidget`, `minmax(0,1fr)` + tabel-scroll mod vandret overflow samt Rocket-Loader-rens på ramte artikler.
    - Popper-pil i nederste venstre hjørne (`#nl-top-pil`) kører siden blødt op til headeren, og et diskret swipe-banner (`#nl-swipe-banner`, `opacity: 0.84`) vises i ~1,5 sek. ved nedad-scroll på forside og artikler.
    - `tools/mobil-browsertest.py` kører automatisk i `.github/workflows/deploy-nordlysco.yml` efter hvert FTPS-deploy og tester live `https://nordlysco.dk/` i Headless Chrome på `354×784` (mobil), `390×844` (mobil) og `1440×900` (desktop) samt fuld 4-sprogs rundtur (`da -> sv -> en -> no -> da`).
+
+---
+
+## 10. Logbogsopdatering 30.11.2026 (del 2) — Redaktionel stilguide, automatisk Solstrålehistorie-rotation (`nr. 2 <-> nr. 4`) & Bill Burr-solstrålehistorie
+
+1. **Permanent indarbejdelse af dansk avisstandard og redaktionel stilguide:**
+   - Indskrevet i `LOCKBOOK.md` (`nordlysco-deploy/LOCKBOOK.md`) og `AGENTS.md` samt mekanisk håndhævet via `tools/stilguide-tjek.py`:
+     - Korte nyheds-/sensationsartikler: `200–350 ord`, rubrik `<=10 ord` (`ca. 55–65 tegn`), `1–2` mellemrubrikker (`<=5 ord`).
+     - Baggrundsartikler og ledere: `500–800 ord`, rubrik `<=12 ord`, ny mellemrubrik pr. ca. `120–150 ord` (`<=5 ord`).
+     - Underrubrik (manchet): `2–3` sætninger (`<=45 ord`). Brødtekstafsnit: maks. `40–60 ord` (`3–4` linjer). Tabloidmedier bruges aldrig som nyhedskilde.
+2. **Dagens første »Solstrålehistorie« (`200–300 ord`) + automatisk daglig `nr. 2 <-> nr. 4`-rotation:**
+   - Ny artikel: `articles/bill-burr-ai-topchef-solstraale-2026.html` (`249 ord`, rubrik `9 ord / 56 tegn`, manchet `39 ord / 3 sætninger`, `2` mellemrubrikker a `3–4 ord`, maks. afsnit `44 ord`, 3 gennemsete Wikimedia Commons-fotos + `1200×630` OG-delekort + fuld kurateret 4-sprogs pakke i `sprog-mirakler-2026.js`).
+   - Daglig rotation implementeret ensartet i `api/forside-maskine.php`, `assets/js/forside-maskine.js`, `assets/js/forside-prioritering.js` og `tools/opdater-rodsider.js`: Dag 1 (`2026-11-30`, `Europe/Copenhagen`) placerer seneste `solstraale`-artikel som **nr. 2**; Dag 2 (`2026-12-01`) rykker den automatisk til **nr. 4**; og skiftet `nr. 2 -> nr. 4 -> nr. 2` fortsætter kontinuerligt døgn for døgn.
+3. **Opstramning af dagens to nye baggrundsartikler til `500–800 ord`:**
+   - `articles/54-timer-under-ruinerne-karachi-2026.html` strammet til `564 ord` (`rubrik=11 ord`, `manchet=38 ord`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `51 ord`) og `articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html` til `573 ord` (`rubrik=11 ord`, `manchet=37 ord`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `50 ord`) — inkl. opdaterede 4-sprogede oversættelser (`da`/`sv`/`en`/`no`) og uændret arkiv i øvrigt (`?v=20261130g`).
+
 

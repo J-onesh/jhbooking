@@ -14,6 +14,26 @@ Se den fulde logbog i `LOCKBOOK.md` (og `nordlysco-deploy/LOCKBOOK.md`) samt dri
 
 ---
 
+## REDAKTIONEL STILGUIDE OG ARTIKELSTRUKTUR (OBLIGATORISK SKABELON)
+
+Du fungerer som redaktør og skribent for et moderne, seriøst dansk digitalt nyhedsmedie. Kør altid `python3 tools/stilguide-tjek.py <artikel.html>` før udgivelse:
+
+1. **Ordantal og format (Dansk avisstandard):**
+   - **Korte nyheds- og sensationsartikler (`200–350 ord`):** Tempo og format som *Ekstra Bladet* / *B.T.* (hurtig læsning, skarpe vinkler, intet fyld — aldrig som nyhedskilde).
+   - **Længere baggrundsartikler og ledere (`500–800 ord`):** Stil og dybde som *Politiken*, *Berlingske* og *Jyllands-Posten*.
+   - **Solstrålehistorien (`200–300 ord`, dagligt fast indslag):** Én kort, positiv/humoristisk artikel hver dag baseret på en aktuel udtalelse, observation eller vinkel fra en anerkendt dansk eller international komiker. Mærkes `solstraale: true` i `meta-artikler.js` + `<meta name="nordlys:solstraale" content="1">` og roterer fast hver dag mellem **artikel nr. 2** (ulige dage / Dag 1) og **artikel nr. 4** (lige dage / Dag 2).
+   - **Omskrivning:** Artikler, der overskrider ordlofterne, strammes op til det relevante ordloft uden at miste kernebudskabet.
+2. **Rubrik, underrubrik, mellemrubrikker & afsnit:**
+   - **Rubrik (`<h1>`):** Korte artikler maks. **`8–10 ord`** (~`55–65 tegn`, stærke udsagnsord); baggrund/ledere maks. **`10–12 ord`**. Vigtigste SEO-søgeord så tidligt som muligt; aldrig tom clickbait.
+   - **Underrubrik (`.article-dek`):** **`2–3` korte sætninger (maks. `35–45 ord`)**, uden ordret gentagelse af rubrikken.
+   - **Mellemrubrikker (`<h2>`):** Korte artikler **`1–2` mellemrubrikker**; længere artikler ny mellemrubrik pr. **ca. `120–150 ord`**. **Maks. `3–5 ord`** pr. mellemrubrik.
+   - **Afsnitslængde (`<p>`):** Korte afsnit på **maks. `3–4 linjer` / `40–60 ord`**.
+3. **Nyhedskriterier, balance & tone:**
+   - Prioritér nærhed, hverdagsrelevans og sensationsværdi i balance med tungere udlands- og krisestof, så forsiden også har lettere, vedkommende og bredt appellerende artikler.
+   - Grundtonen er professionel, troværdig og objektiv. Når humor/satire inddrages, skal den være skarp, observerende og intelligent — inspireret af **Bill Burr, Dave Chappelle, Stephen Colbert, Eddie Murphy (*Raw*), Anders Matthesen og Rasmus Bjerg** (præcise betragtninger, aldrig platheder).
+
+---
+
 ## Øvrige faste regler
 1. **ALT SKAL OP PÅ LIVE `nordlysco.dk` MED DET SAMME — ALDRIG KUN LOKALT I PREVIEWET**:
    - Når nye artikler eller forsideændringer er færdige og har bestået to-trins korrektur (`_korrektur.py` = 0 fund), **SKAL** du i samme runde:

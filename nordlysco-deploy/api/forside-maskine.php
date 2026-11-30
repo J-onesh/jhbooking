@@ -76,6 +76,8 @@ if (is_dir($articlesDir)) {
             $min = (int)$m[1];
         }
 
+        $solstraale = (bool)preg_match('/name=["\']nordlys:solstraale["\'][^>]*content=["\'](?:1|true|ja)["\']/i', $head);
+
         $items[] = [
             'url' => 'articles/' . $slug,
             'titel' => $titel,
@@ -86,7 +88,8 @@ if (is_dir($articlesDir)) {
             'forfatter' => 'Jonas Håkansson',
             'billede' => $billede,
             'alt' => $alt,
-            'manchet' => $manchet
+            'manchet' => $manchet,
+            'solstraale' => $solstraale
         ];
     }
 }

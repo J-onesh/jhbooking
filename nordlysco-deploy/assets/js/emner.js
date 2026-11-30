@@ -43,10 +43,17 @@ window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
       "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
-      "titel": "54 timer under ruinerne: Hvordan et spinkelt råb reddede en 28-årig arbejder i Karachi",
+      "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
       "dato": "2026-11-30",
-      "min": "10",
+      "min": "5",
       "kategori": "Udland & Mirakler · Reportage"
+    },
+    {
+      "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+      "titel": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+      "dato": "2026-11-30",
+      "min": "2",
+      "kategori": "Kultur & Samfund · Solstrålehistorien"
     },
     {
       "url": "articles/gaeldssanering-i-danmark-2026.html",
@@ -122,16 +129,16 @@ window.NORDLYS_EMNE_STOF = {
   "udland": [
     {
       "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
-      "titel": "54 timer under ruinerne: Hvordan et spinkelt råb reddede en 28-årig arbejder i Karachi",
+      "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
       "dato": "2026-11-30",
-      "min": "10",
+      "min": "5",
       "kategori": "Udland & Mirakler · Reportage"
     },
     {
       "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
-      "titel": "Ni døgn i totalt mørke: Miraklet dybt inde i Nepals sammenstyrtede kraftværkstunnel",
+      "titel": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
       "dato": "2026-11-30",
-      "min": "11",
+      "min": "5",
       "kategori": "Udland & Mirakler · Baggrund"
     },
     {
@@ -224,9 +231,9 @@ window.NORDLYS_EMNE_STOF = {
   "klima-energi": [
     {
       "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
-      "titel": "Ni døgn i totalt mørke: Miraklet dybt inde i Nepals sammenstyrtede kraftværkstunnel",
+      "titel": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
       "dato": "2026-11-30",
-      "min": "11",
+      "min": "5",
       "kategori": "Udland & Mirakler · Baggrund"
     },
     {
@@ -303,6 +310,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "tech-ai": [
+    {
+      "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+      "titel": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+      "dato": "2026-11-30",
+      "min": "2",
+      "kategori": "Kultur & Samfund · Solstrålehistorien"
+    },
     {
       "url": "articles/peter-thiel-og-palantir.html",
       "titel": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",

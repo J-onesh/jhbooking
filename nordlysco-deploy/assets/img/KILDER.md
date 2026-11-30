@@ -119,3 +119,27 @@ Alle fotografier anvendt i artiklerne er hentet fra Wikimedia Commons med verifi
    - **Licens:** Government Open Data License – India (`GODL-India`) — https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
 4. **`delekort-1200x630.jpg`** (1200×630 Open Graph / SoMe-delekort)
    - Indeholder højrebeskåret udsnit af `vandkrafttunnel-rasuwa-nepal.jpg` med indlejret fotograf- og licenskredit (`Foto: Nirmal Dulal / Wikimedia Commons, CC BY-SA 3.0, beskåret`) direkte på kortet.
+
+## `assets/img/bill-burr-2026/` (`articles/bill-burr-ai-topchef-solstraale-2026.html` — Solstrålehistorien)
+
+1. **`bill-burr-mikrofon.jpg`** (1280×719, 16:9 top-vægtet beskæring uden strækning)
+   - **Originalfil:** `File:Bill_Burr_(42698437685).jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Bill_Burr_(42698437685).jpg
+   - **Fotograf:** Gage Skidmore
+   - **Optagedato:** 19. juli 2018
+   - **Licens:** Creative Commons Attribution-ShareAlike 2.0 Generic (`CC BY-SA 2.0`) — https://creativecommons.org/licenses/by-sa/2.0/
+2. **`comedy-cellar-new-york.jpg`** (960×720, uforvrænget)
+   - **Originalfil:** `File:The_Comedy_Cellar_(48072765427).jpg` (Greenwich Village, NYC)
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:The_Comedy_Cellar_(48072765427).jpg
+   - **Fotograf:** Ajay Suresh
+   - **Optagedato:** 15. juni 2019
+   - **Licens:** Creative Commons Attribution 2.0 Generic (`CC BY 2.0`) — https://creativecommons.org/licenses/by/2.0/
+3. **`bill-burr-standup-scene.jpg`** (960×827, uforvrænget)
+   - **Originalfil:** `File:Bill_Burr_Traveling_Virus_Worcester_2006.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Bill_Burr_Traveling_Virus_Worcester_2006.jpg
+   - **Fotograf:** Galatz
+   - **Optagedato:** 5. august 2006
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`) — https://creativecommons.org/licenses/by-sa/4.0/
+4. **`delekort-1200x630.jpg`** (1200×630 Open Graph / SoMe-delekort)
+   - Indeholder beskåret udsnit af `bill-burr-mikrofon.jpg` med indlejret fotograf- og licenskredit (`Foto: Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)`) direkte på kortet.
+

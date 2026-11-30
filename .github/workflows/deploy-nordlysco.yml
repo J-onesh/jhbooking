@@ -248,6 +248,18 @@ jobs:
           else:
               print(f"OK: alle {len(html_filer)} HTML-filer + mobil-CSS bestod struktur- og mobilvalidering.")
           PYEOF
+          node - << 'JSEOF'
+          const fs = require("fs"), vm = require("vm"), cp = require("child_process");
+          const sb = { window: {} };
+          vm.runInNewContext(fs.readFileSync("nordlysco-deploy/assets/js/meta-artikler.js", "utf8"), sb);
+          const nye = (sb.window.NORDLYS_META || [])
+            .filter(a => String(a.dato || "") >= "2026-11-30")
+            .map(a => "nordlysco-deploy/" + String(a.url || "").replace(/^\/+/, ""))
+            .filter(p => fs.existsSync(p));
+          if (nye.length) {
+            cp.execFileSync("python3", ["tools/stilguide-tjek.py", ...nye], { stdio: "inherit" });
+          }
+          JSEOF
 
       - name: "3) DEPLOY: upload filer via curl/FTPS til Simply.com"
         # Simply.coms FTP er en FTP-proxy ("FTP proxy ready (passive mode

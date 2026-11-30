@@ -258,6 +258,32 @@
       return (x._idx || 0) - (y._idx || 0);
     });
 
+    /* Fast daglig Solstrålehistorie-rotation (LOCKBOOK):
+       Dag 1 (startdag 2026-11-30 og hver anden dag derefter): artikel nr. 2 (indeks 1).
+       Dag 2 (næste dag og hver anden dag derefter): artikel nr. 4 (indeks 3).
+       Skiftet (nr. 2 -> nr. 4 -> nr. 2) kører kontinuerligt uanset månedslængder. */
+    var solIdx = -1;
+    for (var si = 0; si < samlet.length; si++) {
+      if (samlet[si] && samlet[si].solstraale) {
+        solIdx = si;
+        break;
+      }
+    }
+    if (solIdx >= 0 && samlet.length >= 2) {
+      var solArt = samlet.splice(solIdx, 1)[0];
+      var cphParts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Copenhagen",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date()).split("-");
+      var idagUtc = Date.UTC(Number(cphParts[0]), Number(cphParts[1]) - 1, Number(cphParts[2]));
+      var startUtc = Date.UTC(2026, 10, 30); /* Dag 1 = 30. nov. 2026 */
+      var dageSidenStart = Math.max(0, Math.round((idagUtc - startUtc) / 86400000));
+      var maalIndeks = dageSidenStart % 2 === 0 ? 1 : 3; /* 1 = artikel nr. 2, 3 = artikel nr. 4 */
+      samlet.splice(Math.min(maalIndeks, samlet.length), 0, solArt);
+    }
+
     return samlet;
   }
 

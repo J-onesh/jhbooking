@@ -414,7 +414,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     ['sprog-2026-11-30.js', 'sprog-mirakler-2026.js'].forEach(function (fil) {
       if (document.querySelector('script[src*="' + fil + '"]')) return;
       var sc = document.createElement('script');
-      sc.src = base + 'assets/js/' + fil + '?v=20261130f';
+      sc.src = base + 'assets/js/' + fil + '?v=20261130g';
       sc.setAttribute('data-cookieconsent', 'ignore');
       sc.onload = function () {
         if (window.nordlysLang && window.nordlysLang !== 'da' && typeof window.nordlysApplyIndhold === 'function') {

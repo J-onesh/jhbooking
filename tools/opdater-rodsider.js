@@ -56,13 +56,29 @@ function datoKortPunktum(iso) {
   return isNaN(d) ? "" : `${d.getDate()}. ${m[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-/* Sortér og vælg de 10 nyeste unikke historier (samme logik som forside-prioritering.js) */
+/* Sortér og vælg de 10 nyeste unikke historier + fast daglig Solstråle-rotation (nr. 2 <-> nr. 4) */
 const sorted = META.map((a, idx) => Object.assign({ _idx: idx }, a)).sort((x, y) => {
   const dx = String(x.dato || "") + "T" + String(x.tid || "00:00");
   const dy = String(y.dato || "") + "T" + String(y.tid || "00:00");
   if (dx !== dy) return dy < dx ? -1 : 1;
   return x._idx - y._idx;
 });
+
+const solIdx = sorted.findIndex(a => a && a.solstraale);
+if (solIdx >= 0 && sorted.length >= 2) {
+  const [solArt] = sorted.splice(solIdx, 1);
+  const cphParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Copenhagen",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date()).split("-");
+  const idagUtc = Date.UTC(Number(cphParts[0]), Number(cphParts[1]) - 1, Number(cphParts[2]));
+  const startUtc = Date.UTC(2026, 10, 30);
+  const dageSidenStart = Math.max(0, Math.round((idagUtc - startUtc) / 86400000));
+  const maalIndeks = dageSidenStart % 2 === 0 ? 1 : 3;
+  sorted.splice(Math.min(maalIndeks, sorted.length), 0, solArt);
+}
 
 const top10 = [];
 const usedUrl = new Set();

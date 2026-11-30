@@ -305,13 +305,22 @@ def main():
         navigate_and_measure(f"{base}/?mobiltest=1", 354, 784, "forside-354x784", "mobil-forside-354x784.png", test_scroll=True, test_menu=True)
         navigate_and_measure(f"{base}/?mobiltest=2", 390, 844, "forside-390x844", None, test_scroll=True, test_menu=False)
 
-        # 2. Ny hovedhistorie (Karachi) på 354×784
+        # 2. Ny hovedhistorie (Karachi) + Dagens Solstrålehistorie (Bill Burr) på 354×784
         navigate_and_measure(
             f"{base}/articles/54-timer-under-ruinerne-karachi-2026.html",
             354,
             784,
             "karachi-354x784",
             "mobil-karachi-354x784.png",
+            test_scroll=True,
+            test_menu=True,
+        )
+        navigate_and_measure(
+            f"{base}/articles/bill-burr-ai-topchef-solstraale-2026.html",
+            354,
+            784,
+            "solstraale-354x784",
+            "mobil-solstraale-354x784.png",
             test_scroll=True,
             test_menu=True,
         )
@@ -351,11 +360,21 @@ def main():
         time.sleep(1.2)
         desk = cdp.eval_js(
             """(async () => {
+              const allSlots = [
+                document.querySelector('.top-story h1 a, .top-story a'),
+                ...Array.from(document.querySelectorAll('.story-strip > .card'))
+              ].filter(Boolean).map(el => el.getAttribute('href') || '');
+              const cph = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+              const [yy, mm, dd] = cph.split('-').map(Number);
+              const expectedSolIdx = (((Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 10, 30)) / 86400000) % 2) + 2) % 2 === 0) ? 1 : 3;
               const out = {
                 innerWidth: window.innerWidth,
                 scrollWidth: document.documentElement.scrollWidth,
                 cards: document.querySelectorAll('.top-story, .story-strip > .card').length,
                 tvaersCards: document.querySelectorAll('.nl-tvaers-kort').length,
+                top4Slots: allSlots.slice(0, 4),
+                expectedSolIdx,
+                actualSolIdx: allSlots.findIndex(h => h.includes('solstraale')),
                 langs: {}
               };
               const daOrig = (document.querySelector('.top-story h1') || {}).textContent?.trim() || '';
@@ -366,6 +385,7 @@ def main():
                 await new Promise(r => setTimeout(r, 140));
                 out.langs[l] = {
                   topH1: (document.querySelector('.top-story h1') || {}).textContent?.trim() || '',
+                  solCardH3: (document.querySelector('.story-strip > .card[href*="solstraale"] h3') || {}).textContent?.trim() || '',
                   tvaersTitle: (document.querySelector('.nl-tvaers-title') || {}).textContent?.trim() || '',
                   tvaersFirst: (document.querySelector('.nl-tvaers-kort h3') || {}).textContent?.trim() || ''
                 };
@@ -378,44 +398,50 @@ def main():
             fejl.append(f"desktop-1440x900: VANDRET OVERFLOW ({desk['scrollWidth']} > {desk['innerWidth']})")
         if desk["cards"] < 10 or desk["tvaersCards"] < 10:
             fejl.append(f"desktop-1440x900: FOR FÅ FORSIDEKORT (cards={desk['cards']}, tvaers={desk['tvaersCards']})")
-        if "54 hours" not in desk["langs"]["en"]["topH1"] or "54 hours" not in desk["langs"]["en"]["tvaersFirst"]:
-            fejl.append(f"4-sprog EN mangler på forside/tværskarrusel: {desk['langs']['en']}")
-        if "54 timmar" not in desk["langs"]["sv"]["topH1"]:
-            fejl.append(f"4-sprog SV mangler på forside: {desk['langs']['sv']}")
+        if desk["actualSolIdx"] != desk["expectedSolIdx"]:
+            fejl.append(f"Solstrålehistorien står på indeks {desk['actualSolIdx']} (forventede indeks {desk['expectedSolIdx']} -> plads nr. {desk['expectedSolIdx'] + 1}): {desk['top4Slots']}")
+        if "54 hours" not in desk["langs"]["en"]["topH1"] or "artificial CEO" not in desk["langs"]["en"]["solCardH3"]:
+            fejl.append(f"4-sprog EN mangler på forside/solstrålekort: {desk['langs']['en']}")
+        if "54 timmar" not in desk["langs"]["sv"]["topH1"] or "konstgjord vd" not in desk["langs"]["sv"]["solCardH3"]:
+            fejl.append(f"4-sprog SV mangler på forside/solstrålekort: {desk['langs']['sv']}")
         if desk["langs"]["da"]["topH1"] != desk["daOrig"]:
             fejl.append(f"Retur til DA gav ikke identisk dansk titel: {desk['langs']['da']['topH1']} != {desk['daOrig']}")
 
-        # 6. Artikel 4-sprogs kurateret brødtekst-rundtur (da -> sv -> en -> no -> da) på Karachi-artiklen
-        cdp.call("Page.navigate", {"url": f"{base}/articles/54-timer-under-ruinerne-karachi-2026.html"})
-        for _ in range(40):
-            if cdp.eval_js("document.readyState") == "complete":
-                break
-            time.sleep(0.25)
-        time.sleep(1.0)
-        art_i18n = cdp.eval_js(
-            """(async () => {
-              const body = document.querySelector('article .article-body');
-              const daLen = body ? body.innerHTML.length : 0;
-              const daH1 = (document.querySelector('.article-head h1') || {}).textContent?.trim() || '';
-              const res = { daLen, daH1, langs: {} };
-              for (const l of ['sv', 'en', 'no', 'da']) {
-                const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
-                if (btn) btn.click();
-                await new Promise(r => setTimeout(r, 150));
-                res.langs[l] = {
-                  h1: (document.querySelector('.article-head h1') || {}).textContent?.trim() || '',
-                  bodyLen: body ? body.innerHTML.length : 0,
-                  figs: body ? body.querySelectorAll('figure img').length : 0
-                };
-              }
-              return res;
-            })()"""
-        )
-        print(f"[artikel 4-sprog kurateret rundtur] {art_i18n}")
-        if "54 hours" not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < 2:
-            fejl.append(f"Artikel EN kurateret fejl: {art_i18n['langs']['en']}")
-        if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
-            fejl.append(f"Artikel retur til DA ikke byte-identisk: {art_i18n}")
+        # 6. Artikel 4-sprogs kurateret brødtekst-rundtur (da -> sv -> en -> no -> da) på Karachi + Solstrålehistorien
+        for slug, en_needle in [
+            ("54-timer-under-ruinerne-karachi-2026.html", "54 hours"),
+            ("bill-burr-ai-topchef-solstraale-2026.html", "artificial CEO"),
+        ]:
+            cdp.call("Page.navigate", {"url": f"{base}/articles/{slug}"})
+            for _ in range(40):
+                if cdp.eval_js("document.readyState") == "complete":
+                    break
+                time.sleep(0.25)
+            time.sleep(1.0)
+            art_i18n = cdp.eval_js(
+                """(async () => {
+                  const body = document.querySelector('article .article-body');
+                  const daLen = body ? body.innerHTML.length : 0;
+                  const daH1 = (document.querySelector('.article-head h1') || {}).textContent?.trim() || '';
+                  const res = { daLen, daH1, langs: {} };
+                  for (const l of ['sv', 'en', 'no', 'da']) {
+                    const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
+                    if (btn) btn.click();
+                    await new Promise(r => setTimeout(r, 150));
+                    res.langs[l] = {
+                      h1: (document.querySelector('.article-head h1') || {}).textContent?.trim() || '',
+                      bodyLen: body ? body.innerHTML.length : 0,
+                      figs: body ? body.querySelectorAll('figure img').length : 0
+                    };
+                  }
+                  return res;
+                })()"""
+            )
+            print(f"[artikel 4-sprog kurateret rundtur · {slug}] {art_i18n}")
+            if en_needle not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < 2:
+                fejl.append(f"Artikel EN kurateret fejl ({slug}): {art_i18n['langs']['en']}")
+            if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
+                fejl.append(f"Artikel retur til DA ikke byte-identisk ({slug}): {art_i18n}")
 
         cdp.close()
 
