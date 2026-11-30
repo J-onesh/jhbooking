@@ -170,6 +170,7 @@ const server = http.createServer((req, res) => {
         const kicker = ((raw.match(/class=["'][^"']*kicker[^"']*["'][^>]*>([\s\S]*?)<\/span>/i) || [])[1] || "Nyhed").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
         const pub = raw.match(/article:published_time["'][^>]*content=["'](\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/i);
         const minM = raw.match(/(\d{1,2})\s*min\s*l(?:æ|ae)sning/i);
+        const erSol = /name=["']nordlys:solstraale["'][^>]*content=["'](?:1|true|ja)["']/i.test(raw) || /solstr[åa]lehistorie/i.test(kicker);
         items.push({
           url: "articles/" + fn,
           titel,
@@ -177,6 +178,7 @@ const server = http.createServer((req, res) => {
           dato: pub ? pub[1] : "2026-11-30",
           tid: pub && pub[2] ? pub[2] : "12:00",
           min: minM ? Number(minM[1]) : 8,
+          solstraale: erSol,
           forfatter: "Jonas Håkansson",
           billede: heroImg,
           alt: titel,
@@ -184,6 +186,16 @@ const server = http.createServer((req, res) => {
         });
       }
       items.sort((a, b) => (b.dato + "T" + b.tid).localeCompare(a.dato + "T" + a.tid));
+      const solIdx = items.findIndex(a => a.solstraale);
+      if (solIdx !== -1) {
+        const cph = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        const [yy, mm, dd] = cph.split("-").map(Number);
+        const maal = (((Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 10, 30)) / 86400000) % 2) + 2) % 2 === 0) ? 1 : 3;
+        if (items.length > maal && solIdx !== maal) {
+          const [sol] = items.splice(solIdx, 1);
+          items.splice(maal, 0, sol);
+        }
+      }
     }
     return sendPayload(req, res, 200, "application/json; charset=utf-8", JSON.stringify({ ok: true, count: items.length, articles: items }));
   }
