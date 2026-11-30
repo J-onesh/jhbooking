@@ -15,9 +15,14 @@ Se den fulde logbog i `LOCKBOOK.md` (og `nordlysco-deploy/LOCKBOOK.md`) samt dri
 ---
 
 ## Øvrige faste regler
-1. **Forsiden er sin egen minimaskine (`forside-maskine.js` + `api/forside-maskine.php` + `forside-annoncer.js`)**:
-   - Artikler er simple HTML-filer i `nordlysco-deploy/articles/*.html`. Forsidemaskinen opdager dem automatisk og opdaterer begge forsidekarruseller (**1: på tværs** og **2: nedadgående**).
-   - Forsidens annoncer styres separat i `nordlysco-deploy/assets/js/forside-annoncer.js` (og Google AdSense i `vaekst-config.js`) — aldrig ved manuelt pillearbejde i `index.html`.
+1. **ALT SKAL OP PÅ LIVE `nordlysco.dk` MED DET SAMME — ALDRIG KUN LOKALT I PREVIEWET**:
+   - Når nye artikler eller forsideændringer er færdige og har bestået to-trins korrektur (`_korrektur.py` = 0 fund), **SKAL** du i samme runde:
+     1) Opdatere `meta-artikler.js`, `articles-index.js`, `edition-data.js`, `emner.js`, `kilder.js`, `assets/img/KILDER.md`, feeds (`node tools/byg-seo-feeds.js`) samt `index.html` og de berørte `emne-*.html` med nyt `?v=`-cachestempel (`node tools/opdater-rodsider.js`).
+     2) Committe og pushe til den aktive session-branch og køre `gh workflow run deploy-nordlysco.yml --ref <aktiv-branch> -f confirm=JA` (medmindre brugeren udtrykkeligt har bedt om kun kladde).
+     3) Afvente at både `revision_og_backup` og `deploy` bliver grønne, og verificere byte-identitet mod live `nordlysco.dk`.
+2. **Forsiden er sin egen minimaskine (`forside-maskine.js` + `api/forside-maskine.php` + `forside-annoncer.js`) + statisk HTML-synk**:
+   - Artikler er simple HTML-filer i `nordlysco-deploy/articles/*.html`. `api/.htaccess` tillader både `forum.php` og `forside-maskine.php`, så forsidemaskinen opdager dem automatisk og opdaterer begge forsidekarruseller (**1: på tværs** og **2: nedadgående**), mens `tools/opdater-rodsider.js` samtidig opdaterer den statiske HTML i `index.html` og `emne-*.html` samt skifter `?v=`-cachetoken på alle JS-filer.
+   - Forsidens annoncer styres separat i `nordlysco-deploy/assets/js/forside-annoncer.js` (og Google AdSense i `vaekst-config.js`).
 2. **To obligatoriske korrekturlæsninger før enhver publicering**:
    - Kør altid `_korrektur.py` på alle ændrede HTML-filer (**0 fund** er et ufravigeligt krav; huset bruger `»…«` og tankestreg `–` i talintervaller).
    - Gennemlæs brødtekst, rubrik, manchet, billedtekster og kildekreditering manuelt og krydstjek alle tal mod mindst to kilder hvor muligt.
