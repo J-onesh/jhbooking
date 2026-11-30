@@ -383,7 +383,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
 
 /* ---------- Nordlys & Co.: Popper-pil + 1,5 sek. swipe-banner + rød dansk "TIP OS"-postkasse ---------- */
 (function () {
-  var ASSET_V = '20261130h';
+  var ASSET_V = '20261130i';
   var rawPath = (location.pathname || '').replace(/\/+$/, '') || '/';
   var deep = /\/articles(?:\/|$)/i.test(location.pathname || '');
   var base = deep ? '../' : '';
@@ -793,14 +793,17 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
       if (harAabenModal()) return;
       var mast = document.querySelector('.masthead');
-      if (mast) {
-        var mr = mast.getBoundingClientRect();
-        if (mr.bottom > 0 && mr.bottom < 220) {
-          banner.style.setProperty('--nl-swipe-top', Math.round(mr.bottom + 10) + 'px');
-        } else {
-          banner.style.setProperty('--nl-swipe-top', '1rem');
-        }
+      var ticker = document.querySelector('.ticker');
+      var topPx = 0;
+      if (ticker) {
+        var tr = ticker.getBoundingClientRect();
+        if (tr.bottom > 0 && tr.bottom < 250) topPx = Math.round(tr.bottom + 8);
       }
+      if (!topPx && mast) {
+        var mr = mast.getBoundingClientRect();
+        if (mr.bottom > 0 && mr.bottom < 220) topPx = Math.round(mr.bottom + 10);
+      }
+      banner.style.setProperty('--nl-swipe-top', (topPx || 16) + 'px');
       banner.classList.add('synlig');
       banner.setAttribute('aria-hidden', 'false');
       vistPaaSiden = true;

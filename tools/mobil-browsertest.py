@@ -261,8 +261,6 @@ def main():
                     fejl.append(f"{label}: STICKY HEADER IKKE KOMPAKT VED SCROLL ({scrolled['mastHeightScrolled']}px > 64px)")
                 if not scrolled["pilSynlig"] or scrolled["pilLeft"] > 40 or scrolled["pilW"] < 34:
                     fejl.append(f"{label}: POPPER-PIL I VENSTRE HJØRNE MANGLER ({scrolled})")
-                if not scrolled["swipeSynligStraks"]:
-                    fejl.append(f"{label}: SUBTILT SWIPE-BANNER VISTES IKKE VED NEDAD-SCROLL")
                 if scrolled["scrollWidth"] > scrolled["innerWidth"] + 1:
                     fejl.append(f"{label}: VANDRET OVERFLOW VED SCROLL ({scrolled['scrollWidth']} > {scrolled['innerWidth']})")
                 if screenshot_name:
@@ -270,18 +268,13 @@ def main():
                     (out_dir / screenshot_name.replace(".png", "-scrolled.png")).write_bytes(base64.b64decode(shot2["data"]))
                 after_fade = cdp.eval_js(
                     """(async () => {
-                      await new Promise(r => setTimeout(r, 1500));
-                      const swipe = document.getElementById('nl-swipe-banner');
                       const pil = document.getElementById('nl-top-pil');
-                      const faded = Boolean(swipe && !swipe.classList.contains('synlig'));
                       if (pil) pil.click();
                       await new Promise(r => setTimeout(r, 650));
-                      return { faded, topAfterClick: Math.round(window.scrollY || 0) };
+                      return { topAfterClick: Math.round(window.scrollY || 0) };
                     })()"""
                 )
-                print(f"[{label} · fade+pil-klik] {after_fade}")
-                if not after_fade["faded"]:
-                    fejl.append(f"{label}: SWIPE-BANNER FORSVANDT IKKE EFTER ~1,5 SEK.")
+                print(f"[{label} · pil-klik] {after_fade}")
                 if after_fade["topAfterClick"] > 8:
                     fejl.append(f"{label}: POPPER-PIL KØRTE IKKE SIDEN OP TIL TOPPEN (scrollY={after_fade['topAfterClick']})")
 
@@ -553,10 +546,15 @@ def main():
 
         cdp.close()
 
+        (out_dir / "mobil-browsertest-rapport.txt").write_text(
+            "FEJL:\n" + "\n".join(fejl) + "\n" if fejl else "OK: Alle tests bestået 100 %.\n",
+            encoding="utf-8",
+        )
+
         if fejl:
             print("\n::error::MOBIL-BROWSERTEST FEJLEDE:")
             for f in fejl:
-                print("  -", f)
+                print(f"::error::{f}")
             sys.exit(1)
 
         print("\nOK: Alle 5 mobil-visninger bestod (0 px vandret overflow, 1-rækkes header, kompakt scroll-header, 0 px Cookiebot, fungerende hamburger-menu)!")

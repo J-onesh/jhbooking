@@ -42,7 +42,7 @@ $TEKSTER = [
     ],
 ];
 
-function svar(int $kode, array $data): never {
+function svar(int $kode, array $data): void {
     http_response_code($kode);
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
@@ -134,7 +134,9 @@ foreach ($rateData as $k => $liste) {
         unset($rateData[$k]);
         continue;
     }
-    $rateData[$k] = array_values(array_filter($liste, static fn($x) => is_int($x) && ($nu - $x) < $vindue));
+    $rateData[$k] = array_values(array_filter($liste, static function ($x) use ($nu, $vindue): bool {
+        return is_int($x) && ($nu - $x) < $vindue;
+    }));
     if (!$rateData[$k]) {
         unset($rateData[$k]);
     }
