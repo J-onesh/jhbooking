@@ -72,8 +72,11 @@
 | 17.11.2026 | artikel + notat | 9 citater i `”…”` blandet med husets `»…«` | alle ensrettet til `»…«` (21 par) | gennemlæsning 1 |
 | 17.11.2026 | artikel + notat | `4-8 pct.`, `62-63 mio.`, `2021-22`, `50-59 år`, `30-32`, `2025-2026` | tankestreg: `4–8`, `62–63`, `2021–22` osv. | gennemlæsning 1 |
 | 16.11.2026 | `styles.css` (hele sitet) | kicker-ikon vist som affaldstegn (`'\u0015A0'`) | `'\u25A0'` | teknisk test |
+| 30.11.2026 | `karachi-redning-2026` + `nepal-tunnel-2026` | Første kandidatfoto (`Trishuli_River_bridge_at_Malekhu.jpg`) havde indbrændt orange kameradatostempel (`2016/10/18`); Urdu-skrift på Karachi-delekort blev vist usammenhængende i Pillow | Udskiftet med rene Wikimedia Commons-fotos fra Chilime/Rasuwa; kredit på selve delekortet sat til `srsly (Karachi)` og fuld navnekreditering bevaret i `<figcaption>` + `KILDER.md` | visuel gennemlæsning 2 |
+| 30.11.2026 | `emne-klima-energi.html`, `amoc-atlantisk-stroem-chicago-2026.html`, `fra-christiansborg-til-hollywood-2026.html` | Gammel Cloudflare Rocket-Loader (`type="...-text/javascript"`, `/cdn-cgi/`, `&#x27;`) blokerede JS og mobilmenu på Simply.com | Renset til standard `<script>` og rigtig dansk typografi (`’`) + fast pre-upload-spærre i `deploy-nordlysco.yml` | teknisk korrektur + CI |
+| 30.11.2026 | `broadsheet.css`, `styles.css`, `samtykke.js`, `forside-maskine.js` | `broadsheet.css` overtrumfede mobil-skriftstørrelse på `.brand-name` (3–4-rækkers 215 px sticky-header på 354–360 px telefoner), `#CookiebotWidget` var synlig nederst til venstre, `1fr`-grid + tabeller gav vandret overflow, og `#nl-karrusel-tvaers` manglede 4-sprogs oversættelse | Kompakt 1-rækkes mobilheader (klapper til ~46 px ved scroll), fuld skjulning af `#CookiebotWidget`, `minmax(0,1fr)` + `overflow-x:auto` på tabeller, 4-sprogs karrusel (`da`/`sv`/`en`/`no`), popper-pil til toppen (`#nl-top-pil`) og 1,5 sek. swipe-banner (`#nl-swipe-banner`) | brugeren + Headless Chrome |
 
-**Status nu:** `_korrektur.py` giver **0 fund** på artikel, notat (.md/.html) og alle 8 offentlige HTML-sider + `rss.xml`. HTML-validering: 0 fejl, 0 uafsluttede tags.
+**Status nu (30.11.2026):** `_korrektur.py` giver **0 fund** på samtlige nye og opdaterede HTML-artikler og rodsider. HTML-, CSS-, 4-sprogs- og Headless Chrome-mobil/desktop-validering (`354×784`, `390×844` og `1440×900`): **0 fejl, 0 px vandret overflow, 0 synlige Cookiebot-overlays**.
 
 ---
 
@@ -159,3 +162,20 @@
 **Google Drive / Dropbox** (`Alles Lægehus - research-notat 16.11.2026`): `deploy-live-2026-11-17.zip`, `LOCKBOOK.md`, `publiceringsnoter.md`, `research-notat-alles-laegehus.md/.html`, `articles/…html`. Kun **én gyldig version** af hver fil; ældre kopier er i papirkurven.
 
 **Arbejdsområde:** `deploy/` (de 13 live-filer), `nordlys-alles-laegehus/` (sagspakken), `_korrektur.py` (korrekturkontrollen), `_deploy.py` (FTP-upload), `live-check/` (backup + screenshots).
+
+---
+
+## 9. Logbogsopdatering 30.11.2026 — To mirakelartikler, forsidemaskine, SEO/AdSense/SoMe, mobilreparation & swipe/top-navigation
+
+1. **Nye broadsheet-artikler (Kategori #4 — Mirakler & overlevelse mod alle odds):**
+   - `articles/54-timer-under-ruinerne-karachi-2026.html` + 3 gennemsete Wikimedia Commons-fotos (`assets/img/karachi-redning-2026/`) + `1200×630` OG-delekort.
+   - `articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html` + 3 gennemsete Wikimedia Commons-fotos (`assets/img/nepal-tunnel-2026/`) + `1200×630` OG-delekort.
+   - Fulde kuraterede 4-sprogs udgaver (`da`, `sv`, `en`, `no`) med 1:1 figur- og strukturparitet i `assets/js/sprog-mirakler-2026.js` samt billedkreditering i billedtekster, `assets/img/KILDER.md` og `assets/js/kilder.js`.
+2. **Forsidens separate minimaskine + fuld statisk & feed-synkronisering:**
+   - `api/forside-maskine.php` (tilladt i `api/.htaccess`) + `assets/js/forside-maskine.js` + `assets/js/forside-annoncer.js` styrer både vandret karrusel på tværs (`#nl-karrusel-tvaers`) og nedadgående artikelstrøm samt forsidens tre annoncepladser.
+   - Alle 42 live-artikler er bevaret og synkroniseret i `meta-artikler.js`, `articles-index.js`, `edition-data.js`, `emner.js`, `index.html`, `emne-*.html`, `sitemap.xml`, `news-sitemap.xml` og `rss.xml` (`?v=20261130f`).
+3. **Mobilversion, popper-pil & subtilt swipe-banner + permanent CI-beskyttelse:**
+   - Kompakt 1-rækkes mobilheader i `assets/css/broadsheet.css` + automatisk sammenklapning ved scroll (`body.nl-scrolled`), fuld skjulning af `#CookiebotWidget`, `minmax(0,1fr)` + tabel-scroll mod vandret overflow samt Rocket-Loader-rens på ramte artikler.
+   - Popper-pil i nederste venstre hjørne (`#nl-top-pil`) kører siden blødt op til headeren, og et diskret swipe-banner (`#nl-swipe-banner`, `opacity: 0.84`) vises i ~1,5 sek. ved nedad-scroll på forside og artikler.
+   - `tools/mobil-browsertest.py` kører automatisk i `.github/workflows/deploy-nordlysco.yml` efter hvert FTPS-deploy og tester live `https://nordlysco.dk/` i Headless Chrome på `354×784` (mobil), `390×844` (mobil) og `1440×900` (desktop) samt fuld 4-sprogs rundtur (`da -> sv -> en -> no -> da`).
+

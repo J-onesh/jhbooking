@@ -133,20 +133,60 @@
     });
   }
 
+  var TVAERS_TEKST = {
+    da: { titel: "Seneste udgivelser — bladr på tværs", aria: "Seneste artikler på tværs", v: "Rul mod venstre", h: "Rul mod højre" },
+    sv: { titel: "Senaste publiceringar — bläddra i sidled", aria: "Senaste artiklar i sidled", v: "Rulla åt vänster", h: "Rulla åt höger" },
+    en: { titel: "Latest dispatches — swipe across", aria: "Latest articles across", v: "Scroll left", h: "Scroll right" },
+    no: { titel: "Siste utgivelser — bla på tvers", aria: "Siste artikler på tvers", v: "Rull mot venstre", h: "Rull mot høyre" }
+  };
+  function aktivtSprog() {
+    var l = String(window.nordlysLang || document.documentElement.lang || "da").slice(0, 2).toLowerCase();
+    return TVAERS_TEKST[l] ? l : "da";
+  }
+  function slugFraUrl(u) {
+    return normUrl(u).replace(/^articles\//, "").replace(/\.html.*$/, "");
+  }
+  function oversatFelt(a, felt, lang) {
+    if (lang === "da") return felt === "t" ? a.titel : (felt === "d" ? a.manchet : a.kategori);
+    var sl = slugFraUrl(a.url);
+    var pakke = window.NORDLYS_INDHOLD && window.NORDLYS_INDHOLD[lang] && window.NORDLYS_INDHOLD[lang][sl];
+    if (pakke && pakke[felt]) return pakke[felt];
+    if (felt === "t" && typeof window.nordlysArtTitel === "function") {
+      var ot = window.nordlysArtTitel(sl);
+      if (ot) return ot;
+    }
+    if (felt === "k" && a.kategori && window.NORDLYS_KAT) {
+      var idx = lang === "sv" ? 0 : (lang === "en" ? 1 : 2);
+      var dele = String(a.kategori).split(/\s*·\s*/);
+      var ovDele = dele.map(function (d) {
+        return (window.NORDLYS_KAT[d] && window.NORDLYS_KAT[d][idx]) || d;
+      });
+      return ovDele.join(" · ");
+    }
+    return felt === "t" ? a.titel : (felt === "d" ? a.manchet : a.kategori);
+  }
+
   /* ---------- 2. Byg vandret karrusel PÅ TVÆRS + nedadgående karrusel ---------- */
   function sikrTvaersContainer() {
     var eks = document.getElementById("nl-karrusel-tvaers");
-    if (eks) return eks;
+    var tx = TVAERS_TEKST[aktivtSprog()];
+    if (eks) {
+      eks.setAttribute("aria-label", tx.aria);
+      var tEl = eks.querySelector(".nl-tvaers-title");
+      if (tEl) tEl.textContent = tx.titel;
+      return eks;
+    }
     var wrap = document.createElement("section");
     wrap.id = "nl-karrusel-tvaers";
     wrap.className = "nl-tvaers-wrap";
-    wrap.setAttribute("aria-label", "Seneste artikler på tværs");
+    wrap.setAttribute("data-no-i18n", "1");
+    wrap.setAttribute("aria-label", tx.aria);
     wrap.innerHTML =
       '<div class="nl-tvaers-head">' +
-        '<div class="nl-tvaers-title">Seneste udgivelser — bladr på tværs</div>' +
+        '<div class="nl-tvaers-title">' + esc(tx.titel) + "</div>" +
         '<div class="nl-tvaers-nav">' +
-          '<button type="button" class="nl-tvaers-btn" data-dir="-1" aria-label="Rul mod venstre">‹</button>' +
-          '<button type="button" class="nl-tvaers-btn" data-dir="1" aria-label="Rul mod højre">›</button>' +
+          '<button type="button" class="nl-tvaers-btn" data-dir="-1" aria-label="' + esc(tx.v) + '">‹</button>' +
+          '<button type="button" class="nl-tvaers-btn" data-dir="1" aria-label="' + esc(tx.h) + '">›</button>' +
         "</div>" +
       "</div>" +
       '<div class="nl-tvaers-spor" id="nl-tvaers-spor"></div>';
@@ -221,29 +261,44 @@
     return samlet;
   }
 
+  var senesteAlle = [];
+
+  function opdaterTvaersSprog() {
+    var wrap = document.getElementById("nl-karrusel-tvaers");
+    if (!wrap || !senesteAlle.length) return;
+    var lang = aktivtSprog();
+    var tx = TVAERS_TEKST[lang];
+    wrap.setAttribute("aria-label", tx.aria);
+    var tEl = wrap.querySelector(".nl-tvaers-title");
+    if (tEl) tEl.textContent = tx.titel;
+    var spor = wrap.querySelector("#nl-tvaers-spor");
+    if (!spor) return;
+    spor.innerHTML = senesteAlle.slice(0, 12).map(function (a, i) {
+      var oKat = oversatFelt(a, "k", lang) || "Nyhed";
+      var oTit = oversatFelt(a, "t", lang) || a.titel;
+      return (
+        '<a class="nl-tvaers-kort" href="' + esc(a.url) + '">' +
+          '<div class="nl-tvaers-img">' +
+            '<span class="nl-tvaers-nr">#' + (i + 1) + "</span>" +
+            '<img src="' + esc(imgSrc(a)) + '" alt="' + esc(a.alt || oTit) + '" loading="lazy">' +
+          "</div>" +
+          '<div class="nl-tvaers-body">' +
+            '<span class="nl-tvaers-kat">' + esc(oKat) + "</span>" +
+            "<h3>" + esc(oTit) + "</h3>" +
+            '<div class="nl-tvaers-meta">' + esc(datoKort(a.dato)) + (a.min ? " · " + esc(a.min) + " min" : "") + "</div>" +
+          "</div>" +
+        "</a>"
+      );
+    }).join("");
+  }
+
   function tegnForsideMaskine(alle) {
     if (!alle || !alle.length) return;
+    senesteAlle = alle;
 
-    /* A) KARRUSEL 1 — PÅ TVÆRS (top 12 seneste artikler vandret med billeder) */
-    var wrap = sikrTvaersContainer();
-    var spor = wrap.querySelector("#nl-tvaers-spor");
-    if (spor) {
-      spor.innerHTML = alle.slice(0, 12).map(function (a, i) {
-        return (
-          '<a class="nl-tvaers-kort" href="' + esc(a.url) + '">' +
-            '<div class="nl-tvaers-img">' +
-              '<span class="nl-tvaers-nr">#' + (i + 1) + "</span>" +
-              '<img src="' + esc(imgSrc(a)) + '" alt="' + esc(a.alt || a.titel) + '" loading="lazy">' +
-            "</div>" +
-            '<div class="nl-tvaers-body">' +
-              '<span class="nl-tvaers-kat">' + esc(a.kategori || "Nyhed") + "</span>" +
-              "<h3>" + esc(a.titel) + "</h3>" +
-              '<div class="nl-tvaers-meta">' + esc(datoKort(a.dato)) + (a.min ? " · " + esc(a.min) + " min" : "") + "</div>" +
-            "</div>" +
-          "</a>"
-        );
-      }).join("");
-    }
+    /* A) KARRUSEL 1 — PÅ TVÆRS (top 12 seneste artikler vandret med billeder + 4-sprog) */
+    sikrTvaersContainer();
+    opdaterTvaersSprog();
 
     /* B) KARRUSEL 2 — NEDADGÅENDE (Plads 1 hovedhistorie + Plads 2..12 nedadgående strøm) */
     var uniktBillede = Object.create(null);
@@ -301,6 +356,14 @@
       try { window.nordlysApplyIndhold(window.nordlysLang); } catch (_) {}
     }
   }
+
+  document.addEventListener("nordlys:lang", function () {
+    opdaterTvaersSprog();
+  });
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".lang-btn[data-lang]") : null;
+    if (btn) setTimeout(opdaterTvaersSprog, 35);
+  });
 
   /* Start straks med lokale metadata og opdatér derefter live fra api/forside-maskine.php */
   opdaterForsideAnnoncer();

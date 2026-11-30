@@ -409,6 +409,22 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     }
   }
 
+  /* 1b. Sørg for at 30.11.2026-sprogmodulerne også er indlæst på ældre sider (til ticker, menu og bladr-kort) */
+  if (!document.querySelector('script[src*="sprog-mirakler-2026.js"]')) {
+    ['sprog-2026-11-30.js', 'sprog-mirakler-2026.js'].forEach(function (fil) {
+      if (document.querySelector('script[src*="' + fil + '"]')) return;
+      var sc = document.createElement('script');
+      sc.src = base + 'assets/js/' + fil + '?v=20261130f';
+      sc.setAttribute('data-cookieconsent', 'ignore');
+      sc.onload = function () {
+        if (window.nordlysLang && window.nordlysLang !== 'da' && typeof window.nordlysApplyIndhold === 'function') {
+          try { window.nordlysApplyIndhold(window.nordlysLang); } catch (_) {}
+        }
+      };
+      document.head.appendChild(sc);
+    });
+  }
+
   /* 2. Fallback-CSS hvis en side skulle mangle nyeste broadsheet.css i cache */
   if (!document.getElementById('nl-flyder-stil')) {
     var st = document.createElement('style');

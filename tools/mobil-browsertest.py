@@ -338,6 +338,85 @@ def main():
             test_menu=True,
         )
 
+        # 5. Desktop 1440×900 + fuld 4-sprogs rundtur (da -> sv -> en -> no -> da) jf. LOCKBOOK / LOGBOG
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+        )
+        cdp.call("Page.navigate", {"url": f"{base}/?desktop=1"})
+        for _ in range(40):
+            if cdp.eval_js("document.readyState") == "complete":
+                break
+            time.sleep(0.25)
+        time.sleep(1.2)
+        desk = cdp.eval_js(
+            """(async () => {
+              const out = {
+                innerWidth: window.innerWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                cards: document.querySelectorAll('.top-story, .story-strip > .card').length,
+                tvaersCards: document.querySelectorAll('.nl-tvaers-kort').length,
+                langs: {}
+              };
+              const daOrig = (document.querySelector('.top-story h1') || {}).textContent?.trim() || '';
+              out.daOrig = daOrig;
+              for (const l of ['sv', 'en', 'no', 'da']) {
+                const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
+                if (btn) btn.click();
+                await new Promise(r => setTimeout(r, 140));
+                out.langs[l] = {
+                  topH1: (document.querySelector('.top-story h1') || {}).textContent?.trim() || '',
+                  tvaersTitle: (document.querySelector('.nl-tvaers-title') || {}).textContent?.trim() || '',
+                  tvaersFirst: (document.querySelector('.nl-tvaers-kort h3') || {}).textContent?.trim() || ''
+                };
+              }
+              return out;
+            })()"""
+        )
+        print(f"[desktop-1440x900 + 4-sprog forside] {desk}")
+        if desk["scrollWidth"] > desk["innerWidth"] + 1:
+            fejl.append(f"desktop-1440x900: VANDRET OVERFLOW ({desk['scrollWidth']} > {desk['innerWidth']})")
+        if desk["cards"] < 10 or desk["tvaersCards"] < 10:
+            fejl.append(f"desktop-1440x900: FOR FÅ FORSIDEKORT (cards={desk['cards']}, tvaers={desk['tvaersCards']})")
+        if "54 hours" not in desk["langs"]["en"]["topH1"] or "54 hours" not in desk["langs"]["en"]["tvaersFirst"]:
+            fejl.append(f"4-sprog EN mangler på forside/tværskarrusel: {desk['langs']['en']}")
+        if "54 timmar" not in desk["langs"]["sv"]["topH1"]:
+            fejl.append(f"4-sprog SV mangler på forside: {desk['langs']['sv']}")
+        if desk["langs"]["da"]["topH1"] != desk["daOrig"]:
+            fejl.append(f"Retur til DA gav ikke identisk dansk titel: {desk['langs']['da']['topH1']} != {desk['daOrig']}")
+
+        # 6. Artikel 4-sprogs kurateret brødtekst-rundtur (da -> sv -> en -> no -> da) på Karachi-artiklen
+        cdp.call("Page.navigate", {"url": f"{base}/articles/54-timer-under-ruinerne-karachi-2026.html"})
+        for _ in range(40):
+            if cdp.eval_js("document.readyState") == "complete":
+                break
+            time.sleep(0.25)
+        time.sleep(1.0)
+        art_i18n = cdp.eval_js(
+            """(async () => {
+              const body = document.querySelector('article .article-body');
+              const daLen = body ? body.innerHTML.length : 0;
+              const daH1 = (document.querySelector('.article-head h1') || {}).textContent?.trim() || '';
+              const res = { daLen, daH1, langs: {} };
+              for (const l of ['sv', 'en', 'no', 'da']) {
+                const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
+                if (btn) btn.click();
+                await new Promise(r => setTimeout(r, 150));
+                res.langs[l] = {
+                  h1: (document.querySelector('.article-head h1') || {}).textContent?.trim() || '',
+                  bodyLen: body ? body.innerHTML.length : 0,
+                  figs: body ? body.querySelectorAll('figure img').length : 0
+                };
+              }
+              return res;
+            })()"""
+        )
+        print(f"[artikel 4-sprog kurateret rundtur] {art_i18n}")
+        if "54 hours" not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < 2:
+            fejl.append(f"Artikel EN kurateret fejl: {art_i18n['langs']['en']}")
+        if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
+            fejl.append(f"Artikel retur til DA ikke byte-identisk: {art_i18n}")
+
         cdp.close()
 
         if fejl:
