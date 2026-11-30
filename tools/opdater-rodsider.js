@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEPLOY = path.join(ROOT, "nordlysco-deploy");
-const V = "20261130f";
+const V = "20261130h";
 
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DEPLOY, "assets/js/meta-artikler.js"), "utf8"), sandbox);
@@ -142,7 +142,16 @@ function upgradeScriptsAndTicker(html) {
     /<div class="ticker-track" id="ticker-track">[\s\S]*?<\/div><\/div>/,
     `<div class="ticker-track" id="ticker-track">\n${tickerItems}\n  </div></div>`
   );
-  html = html.replace(/src="assets\/js\/(kilder|samtykke|main|meta-artikler|articles-index|edition-data|emner)\.js\?v=[^"]*"/g, `src="assets/js/$1.js?v=${V}"`);
+  html = html.replace(/href="assets\/css\/(styles|broadsheet)\.css(?:\?v=[^"]*)?"/g, `href="assets/css/$1.css?v=${V}"`);
+  html = html.replace(
+    /src="assets\/js\/(kilder|samtykke|main|meta-artikler|articles-index|edition-data|edition-nav|emner|forside-prioritering|vaekst-config|vaekst)\.js(?:\?v=[^"]*)?"/g,
+    `src="assets/js/$1.js?v=${V}"`
+  );
+  /* Sørg for at edition-nav.js altid har data-cookieconsent="ignore", så swipe virker før cookie-valg */
+  html = html.replace(
+    /<script(?![^>]*data-cookieconsent)([^>]*src="assets\/js\/edition-nav\.js[^"]*"><\/script>)/g,
+    `<script data-cookieconsent="ignore"$1`
+  );
 
   /* Indsæt sprog-2026-11-30.js og sprog-mirakler-2026.js efter fraser-i18n.js og før i18n.js */
   html = html.replace(/\n?<script[^>]*src="assets\/js\/sprog-(?:2026-11-30|mirakler-2026)\.js\?v=[^"]*"><\/script>/g, "");
@@ -239,49 +248,55 @@ indexHtml = indexHtml.replace(
 fs.writeFileSync(path.join(DEPLOY, "index.html"), indexHtml, "utf8");
 
 /* ---------- 2. privacy.html ---------- */
-let privHtml = gitShow("origin/site-snapshot:privacy.html");
+let privHtml = fs.readFileSync(path.join(DEPLOY, "privacy.html"), "utf8");
 privHtml = upgradeCommonHeadAndScripts(privHtml, {
   ogTitle: "Privatliv, Cookies & GDPR — Nordlys & Co.",
   ogDesc: "Sådan behandler Nordlys & Co. personoplysninger, nyhedsbrevstilmeldinger, Google Consent Mode v2 og annoncer.",
   ogUrl: "https://nordlysco.dk/privacy.html"
 });
 privHtml = privHtml.replace("Senest opdateret 9. november 2026.", "Senest opdateret 30. november 2026.");
-privHtml = privHtml.replace(
-  "  <h2>Cookies</h2>\n  <p>Strengt nødvendige: samtykkehukommelse. Funktionelle (kun med samtykke): indlejrede visninger/medier. Statistik: cookiefri eller samtykkebaseret. Annoncering: ingen sporing på tværs af sites uden udtrykkeligt samtykke.</p>",
-  "  <h2>Cookies, Google AdSense &amp; samtykke (Consent Mode v2)</h2>\n" +
-  "  <p>Strengt nødvendige: samtykkehukommelse. Funktionelle (kun med samtykke): indlejrede visninger/medier. Statistik: cookiefri eller samtykkebaseret. Annoncering: ingen sporing på tværs af sites uden udtrykkeligt samtykke.</p>\n" +
-  "  <p>Vi benytter Google AdSense til at vise tydeligt mærkede annoncer. Via Google Consent Mode v2 er lagring til annoncering og statistik som udgangspunkt afvist, indtil du aktivt vælger at acceptere alle cookies. Siger du nej tak (kun nødvendige), anmodes der kun om kontekstuelle, ikke-personaliserede annoncer uden profilering. Læs mere om, hvordan Google behandler data på partnersider: <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener noreferrer\">Googles partnerpolitik</a>.</p>\n" +
-  "  <p><button type=\"button\" class=\"btn btn-aurora\" onclick=\"if(window.nordlysAabnSamtykke)window.nordlysAabnSamtykke()\">Ændr dit cookievalg</button></p>"
-);
-privHtml = privHtml.replace('src="assets/js/fraser/privacy.js?v=20261123g"', `src="assets/js/fraser/privacy.js?v=${V}"`);
+if (!privHtml.includes("Google Consent Mode v2")) {
+  privHtml = privHtml.replace(
+    "  <h2>Cookies</h2>\n  <p>Strengt nødvendige: samtykkehukommelse. Funktionelle (kun med samtykke): indlejrede visninger/medier. Statistik: cookiefri eller samtykkebaseret. Annoncering: ingen sporing på tværs af sites uden udtrykkeligt samtykke.</p>",
+    "  <h2>Cookies, Google AdSense &amp; samtykke (Consent Mode v2)</h2>\n" +
+    "  <p>Strengt nødvendige: samtykkehukommelse. Funktionelle (kun med samtykke): indlejrede visninger/medier. Statistik: cookiefri eller samtykkebaseret. Annoncering: ingen sporing på tværs af sites uden udtrykkeligt samtykke.</p>\n" +
+    "  <p>Vi benytter Google AdSense til at vise tydeligt mærkede annoncer. Via Google Consent Mode v2 er lagring til annoncering og statistik som udgangspunkt afvist, indtil du aktivt vælger at acceptere alle cookies. Siger du nej tak (kun nødvendige), anmodes der kun om kontekstuelle, ikke-personaliserede annoncer uden profilering. Læs mere om, hvordan Google behandler data på partnersider: <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener noreferrer\">Googles partnerpolitik</a>.</p>\n" +
+    "  <p><button type=\"button\" class=\"btn btn-aurora\" onclick=\"if(window.nordlysAabnSamtykke)window.nordlysAabnSamtykke()\">Ændr dit cookievalg</button></p>"
+  );
+}
+privHtml = privHtml.replace(/src="assets\/js\/fraser\/privacy\.js\?v=[^"]*"/, `src="assets/js/fraser/privacy.js?v=${V}"`);
 fs.writeFileSync(path.join(DEPLOY, "privacy.html"), privHtml, "utf8");
 
 /* ---------- 3. about.html ---------- */
-let aboutHtml = gitShow("origin/site-snapshot:about.html");
+let aboutHtml = fs.readFileSync(path.join(DEPLOY, "about.html"), "utf8");
 aboutHtml = upgradeCommonHeadAndScripts(aboutHtml, {
   ogTitle: "Om Nordlys & Co. — redaktion, mission og uafhængighed",
   ogDesc: "Hvem står bag Nordlys & Co.: mission, redaktion, redaktionel uafhængighed og finansieringsmodel.",
   ogUrl: "https://nordlysco.dk/about.html"
 });
-aboutHtml = aboutHtml.replace(
-  "Nyhedstips, rettelser og genmæle: <a href=\"mailto:news@nordlysco.dk\">news@nordlysco.dk</a> (viderestilles til redaktøren) · <a href=\"contact.html\">Kontaktsiden</a>",
-  "Nyhedstips, rettelser og genmæle: <a href=\"mailto:news@nordlysco.dk\">news@nordlysco.dk</a> (viderestilles til redaktøren) · <a href=\"contact.html\">Kontaktsiden</a> · <a href=\"https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449\" target=\"_blank\" rel=\"noopener noreferrer\">Jonas Håkansson på LinkedIn</a>"
-);
-aboutHtml = aboutHtml.replace('src="assets/js/fraser/about.js?v=20261123g"', `src="assets/js/fraser/about.js?v=${V}"`);
+if (!aboutHtml.includes("Jonas Håkansson på LinkedIn")) {
+  aboutHtml = aboutHtml.replace(
+    "Nyhedstips, rettelser og genmæle: <a href=\"mailto:news@nordlysco.dk\">news@nordlysco.dk</a> (viderestilles til redaktøren) · <a href=\"contact.html\">Kontaktsiden</a>",
+    "Nyhedstips, rettelser og genmæle: <a href=\"mailto:news@nordlysco.dk\">news@nordlysco.dk</a> (viderestilles til redaktøren) · <a href=\"contact.html\">Kontaktsiden</a> · <a href=\"https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449\" target=\"_blank\" rel=\"noopener noreferrer\">Jonas Håkansson på LinkedIn</a>"
+  );
+}
+aboutHtml = aboutHtml.replace(/src="assets\/js\/fraser\/about\.js\?v=[^"]*"/, `src="assets/js/fraser/about.js?v=${V}"`);
 fs.writeFileSync(path.join(DEPLOY, "about.html"), aboutHtml, "utf8");
 
 /* ---------- 4. contact.html ---------- */
-let contactHtml = gitShow("origin/site-snapshot-2:contact.html");
+let contactHtml = fs.readFileSync(path.join(DEPLOY, "contact.html"), "utf8");
 contactHtml = upgradeCommonHeadAndScripts(contactHtml, {
   ogTitle: "Kontakt Nordlys & Co. — redaktion, tips og annoncering",
   ogDesc: "Kontakt Nordlys & Co. i København med nyhedstips, rettelser, samarbejde eller annonceforespørgsler.",
   ogUrl: "https://nordlysco.dk/contact.html"
 });
-contactHtml = contactHtml.replace(
-  "<p class=\"nl-fine\" style=\"color:#8a8577\">CVR: 39115131 · Jonas Håkansson — Nordlys &amp; Co.</p>",
-  "<p style=\"font-size:.86rem;margin-top:.45rem\"><a href=\"https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449\" target=\"_blank\" rel=\"noopener noreferrer\">Følg Jonas Håkansson på LinkedIn →</a> · <a href=\"bio.html\">Alle genveje (/bio)</a></p>\n      <p class=\"nl-fine\" style=\"color:#8a8577\">CVR: 39115131 · Jonas Håkansson — Nordlys &amp; Co.</p>"
-);
-contactHtml = contactHtml.replace('src="assets/js/fraser/contact.js?v=20261123g"', `src="assets/js/fraser/contact.js?v=${V}"`);
+if (!contactHtml.includes("Alle genveje (/bio)")) {
+  contactHtml = contactHtml.replace(
+    "<p class=\"nl-fine\" style=\"color:#8a8577\">CVR: 39115131 · Jonas Håkansson — Nordlys &amp; Co.</p>",
+    "<p style=\"font-size:.86rem;margin-top:.45rem\"><a href=\"https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449\" target=\"_blank\" rel=\"noopener noreferrer\">Følg Jonas Håkansson på LinkedIn →</a> · <a href=\"bio.html\">Alle genveje (/bio)</a></p>\n      <p class=\"nl-fine\" style=\"color:#8a8577\">CVR: 39115131 · Jonas Håkansson — Nordlys &amp; Co.</p>"
+  );
+}
+contactHtml = contactHtml.replace(/src="assets\/js\/fraser\/contact\.js\?v=[^"]*"/, `src="assets/js/fraser/contact.js?v=${V}"`);
 fs.writeFileSync(path.join(DEPLOY, "contact.html"), contactHtml, "utf8");
 
 /* ---------- 5. Statiske emnesider (emne-udland, emne-samfund, emne-klima-energi) ---------- */

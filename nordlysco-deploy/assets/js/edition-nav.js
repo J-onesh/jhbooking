@@ -88,9 +88,9 @@
     return art.title;
   }
 
-  var path = location.pathname || '';
-  var inArticles = /\/articles\/[^/]+$/.test(path);
-  var isFront = !inArticles && (/\/$/.test(path) || /\/index\.html$/.test(path));
+  var path = (location.pathname || '').replace(/\/+$/, '') || '/';
+  var inArticles = /\/articles\/[^/]+$/i.test(path);
+  var isFront = !inArticles && (path === '/' || /\/index(?:\.html)?$/i.test(path));
   var prefix = inArticles ? '../' : '';
 
   function tilHref(url) {
@@ -172,7 +172,7 @@
     var node = el.nodeType === 1 ? el : el.parentElement;
     if (!node || !node.closest) return false;
     if (erFormFelt(node)) return true;
-    if (node.closest('button, summary, audio, video, iframe, pre, code, table, .ticker, .share-row, .lang-switch, .section-nav, .mobile-menu, .search-overlay, .nl-tvaers-wrap')) {
+    if (node.closest('button, summary, audio, video, iframe, pre, code, table, .ticker, .share-row, .lang-switch, .section-nav, .mobile-menu, .search-overlay, .nl-tvaers-wrap, .nl-tipos-sektion')) {
       return true;
     }
     if (kanScrolleVandret(node)) return true;
@@ -194,7 +194,8 @@
 
     try {
       sessionStorage.setItem('nordlys:turned', retning);
-      sessionStorage.setItem('nordlys:swiped-known', '1');
+      sessionStorage.removeItem('nordlys:swiped-known');
+      document.dispatchEvent(new CustomEvent('nordlys:swiped'));
     } catch (_) {}
 
     if (reduceretBevaegelse()) {
@@ -384,12 +385,21 @@
   }
 
   function monterForsideSwipe(artikler) {
-    if (!isFront || !artikler.length) return;
-    var foersteHref = tilHref(artikler[0].url);
-    var andenHref = tilHref((artikler[1] || artikler[0]).url);
+    if (!isFront) return;
+
+    function aktuelForsideDest(retning) {
+      var topLink = document.querySelector('.top-story h1 a[href*="articles/"], .top-story a[href*="articles/"]');
+      var stripLink = document.querySelector('.story-strip a.card[href*="articles/"], .story-strip a[href*="articles/"]');
+      var opdateret = hentArtikler();
+      var kilde = opdateret.length ? opdateret : artikler;
+      var foerste = (topLink && topLink.getAttribute('href')) || (kilde[0] && tilHref(kilde[0].url)) || '';
+      var anden = (stripLink && stripLink.getAttribute('href')) || (kilde[1] && tilHref(kilde[1].url)) || foerste;
+      return retning === 'next' ? foerste : anden;
+    }
 
     bindTouchSwipe(function (retning) {
-      bladrTil(retning === 'next' ? foersteHref : andenHref, retning);
+      var dest = aktuelForsideDest(retning);
+      if (dest) bladrTil(dest, retning);
     });
 
     var strip = document.querySelector('.story-strip');

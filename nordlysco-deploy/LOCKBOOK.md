@@ -237,4 +237,22 @@ AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digita
 3. **Opstramning af dagens to nye baggrundsartikler til `500–800 ord`:**
    - `articles/54-timer-under-ruinerne-karachi-2026.html` strammet til `564 ord` (`rubrik=11 ord`, `manchet=38 ord`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `51 ord`) og `articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html` til `573 ord` (`rubrik=11 ord`, `manchet=37 ord`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `50 ord`) — inkl. opdaterede 4-sprogede oversættelser (`da`/`sv`/`en`/`no`) og uændret arkiv i øvrigt (`?v=20261130g`).
 
+---
+
+## 11. Logbogsopdatering 30.11.2026 (del 3) — Fast 1,5-sek. swipe-banner (rettet & 3× testet), rød dansk »TIP OS«-postkasse & København-relief med nordlys i alle logofarver
+
+1. **Pålideligt 1,5-sek. swipe-banner (`#nl-swipe-banner`) — fejlårsager udbedret og 3× testet:**
+   - Fjernet permanent `sessionStorage['nordlys:swiped-known']`-spærring i `main.js` og `edition-nav.js`, som stoppede banneret efter første bladr/swipe (og ved efterfølgende artikeluploads).
+   - Tilføjet fast automatisk `1500 ms` timer ved sideåbning (`planlaegSwipeEfter15Sek()`) + genaktivering ved `pageshow` (`bfcache`) + dynamisk aflæsning af nyeste forsidekort i `edition-nav.js` samt ensartet cache-buster (`?v=20261130h`) i `tools/opdater-rodsider.js` og alle HTML-filer.
+   - Verificeret i 3 selvstændige gennemløb (både lokalt og i Headless Chrome i `tools/mobil-browsertest.py`).
+2. **Klassisk rød dansk »TIP OS«-postkasse nederst på hjemmesiden (`#tip-os` + `api/tip-os.php`):**
+   - Baseret på Wikimedia Commons Quality Image `File:Postbox_in_Viborg_Danemark.jpg` (fotograf: Jebulon, **CC0 1.0 Public Domain**), redigeret så »POST« er skiftet ud med »TIP OS« (`assets/img/tip-os/dansk-postkasse-tip-os.{webp,jpg}` samt sømløs 3-delt låge-opsætning `postkasse-{top,midte,bund}.{webp,jpg}`).
+   - Interaktiv 4-sproget (`da`/`sv`/`en`/`no`) tipformular monteret direkte på selve postkasselågen nederst på hjemmesiden før `<footer class="footer">`.
+   - Backend `api/tip-os.php` tilladt i `api/.htaccess`, med honeypot, dags-saltet SHA-256 flood-værn, sikker lagring i `api/_tips_lager/indkomne-tips.jsonl` (beskyttet bag HTTP `403`) og mail-notifikation til `news@nordlysco.dk`.
+3. **Fast baggrundsrelief af København oplyst af nordlys i samtlige farver fra Nordlys & Co.-logoet:**
+   - Udtrukket alle farver fra `assets/img/nordlys-logo-2026.png` (`#081b32`, `#123056`, `#0e269b`, `#1160d3`, `#17a2e6`, `#20c9ee`, `#5ed6ed`, `#97e1ed`, `#572797`, `#631a64`, `#99134f`, `#d3204e`, `#da0936`).
+   - Genereret i `1:1` til mobiler (`kbh-relief-mobil-1x1.{webp,jpg}`, `1080×1080`), `4:3` til tablets (`kbh-relief-tablet-4x3.{webp,jpg}`, `1440×1080`), `16:9` til computere (`kbh-relief-computer-16x9.{webp,jpg}`, `1920×1080`) og `16:9` UHD/QHD til store skærme og TV (`kbh-relief-tv-16x9.{webp,jpg}`, `2560×1440`).
+   - Implementeret GPU-stabilt via `body::before` / `body::after` (`position: fixed`) og kalibreret `rgba(255,254,250,.84)` gennemsigtighed på artikel- og kortflader i `assets/css/broadsheet.css`, så København-relieffet og nordlyset svagt skinner igennem under læsning og scroll uden at svække kontrasten.
+
+
 

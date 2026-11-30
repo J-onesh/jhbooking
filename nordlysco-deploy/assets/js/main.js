@@ -369,31 +369,46 @@ else window.addEventListener("load", initNordlysMain, { once: true });
   function indlaesVaekst() {
     if (window.__nordlysVaekstReady) return;
     var v = document.createElement('script');
-    v.src = base + 'assets/js/vaekst.js?v=20261130a';
+    v.src = base + 'assets/js/vaekst.js?v=20261130h';
     v.setAttribute('data-cookieconsent', 'ignore');
     document.head.appendChild(v);
   }
   if (window.NORDLYS_VAEKST) { indlaesVaekst(); return; }
   var c = document.createElement('script');
-  c.src = base + 'assets/js/vaekst-config.js?v=20261130e';
+  c.src = base + 'assets/js/vaekst-config.js?v=20261130h';
   c.setAttribute('data-cookieconsent', 'ignore');
   c.onload = indlaesVaekst;
   document.head.appendChild(c);
 })();
 
-/* ---------- Nordlys & Co.: Popper-pil (op til toppen) + subtilt swipe-banner + swipe-loader ---------- */
+/* ---------- Nordlys & Co.: Popper-pil + 1,5 sek. swipe-banner + rød dansk "TIP OS"-postkasse ---------- */
 (function () {
-  var deep = /\/articles\//.test(location.pathname);
+  var ASSET_V = '20261130h';
+  var rawPath = (location.pathname || '').replace(/\/+$/, '') || '/';
+  var deep = /\/articles(?:\/|$)/i.test(location.pathname || '');
   var base = deep ? '../' : '';
-  var path = location.pathname || '';
-  var inArticles = /\/articles\/[^/]+$/.test(path);
-  var isFront = !inArticles && (/\/$/.test(path) || /\/index\.html$/.test(path));
+  var inArticles = /\/articles\/[^/]+$/i.test(rawPath);
+  var isFront = !inArticles && (rawPath === '/' || /\/index(?:\.html)?$/i.test(rawPath));
 
-  /* 1. Sørg for at edition-data.js + edition-nav.js altid kører (også før cookie-accept og på ældre artikler) */
+  /* 0. Sørg for at ældre artikler i browser-cache altid henter nyeste broadsheet.css (København-relief + TIP OS) */
+  (function opdaterBroadsheetCss() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (href.indexOf('broadsheet.css') !== -1 && href.indexOf('v=' + ASSET_V) === -1) {
+        links[i].setAttribute('href', href.split('?')[0] + '?v=' + ASSET_V);
+      }
+    }
+  })();
+
+  /* Ryd evt. gammelt sessionStorage-flag fra tidligere version, der blokerede swipe-banneret permanent */
+  try { sessionStorage.removeItem('nordlys:swiped-known'); } catch (_) {}
+
+  /* 1. Sørg for at edition-data.js + edition-nav.js altid kører (også før cookie-accept og efter artikel-upload) */
   function indlaesSwipeNav() {
     if (window.__nordlysSwipeNav) return;
     var nav = document.createElement('script');
-    nav.src = base + 'assets/js/edition-nav.js?v=20261130e';
+    nav.src = base + 'assets/js/edition-nav.js?v=' + ASSET_V;
     nav.setAttribute('data-cookieconsent', 'ignore');
     document.head.appendChild(nav);
   }
@@ -402,9 +417,10 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       indlaesSwipeNav();
     } else {
       var ed = document.createElement('script');
-      ed.src = base + 'assets/js/edition-data.js?v=20261130e';
+      ed.src = base + 'assets/js/edition-data.js?v=' + ASSET_V;
       ed.setAttribute('data-cookieconsent', 'ignore');
       ed.onload = indlaesSwipeNav;
+      ed.onerror = indlaesSwipeNav;
       document.head.appendChild(ed);
     }
   }
@@ -414,7 +430,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     ['sprog-2026-11-30.js', 'sprog-mirakler-2026.js'].forEach(function (fil) {
       if (document.querySelector('script[src*="' + fil + '"]')) return;
       var sc = document.createElement('script');
-      sc.src = base + 'assets/js/' + fil + '?v=20261130g';
+      sc.src = base + 'assets/js/' + fil + '?v=' + ASSET_V;
       sc.setAttribute('data-cookieconsent', 'ignore');
       sc.onload = function () {
         if (window.nordlysLang && window.nordlysLang !== 'da' && typeof window.nordlysApplyIndhold === 'function') {
@@ -425,7 +441,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     });
   }
 
-  /* 2. Fallback-CSS hvis en side skulle mangle nyeste broadsheet.css i cache */
+  /* 2. Fallback-CSS så flydere, København-baggrund og TIP OS-postkasse står skarpt selv før stylesheet-opdatering */
   if (!document.getElementById('nl-flyder-stil')) {
     var st = document.createElement('style');
     st.id = 'nl-flyder-stil';
@@ -434,8 +450,8 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       '.nl-top-pil.synlig{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);pointer-events:auto}' +
       '.nl-top-pil:hover{background:#c8102e;border-color:#c8102e}' +
       '.nl-top-pil svg{width:19px;height:19px;display:block}' +
-      '.nl-swipe-banner{position:fixed;top:var(--nl-swipe-top,4.1rem);left:50%;z-index:8840;width:max-content;max-width:calc(100vw - 1.4rem);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.4rem .82rem;border-radius:999px;background:rgba(17,19,23,.76);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(17,19,23,.18);color:rgba(255,254,250,.96);font:600 .72rem/1.28 var(--sans,system-ui,sans-serif);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate3d(-50%,-8px,0);transition:opacity .3s ease,visibility .3s ease,transform .3s ease}' +
-      '.nl-swipe-banner.synlig{opacity:.84;visibility:visible;transform:translate3d(-50%,0,0)}' +
+      '.nl-swipe-banner{position:fixed;top:var(--nl-swipe-top,4.1rem);left:50%;z-index:8840;width:max-content;max-width:calc(100vw - 1.4rem);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.42rem .86rem;border-radius:999px;background:rgba(17,19,23,.82);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 20px rgba(17,19,23,.22);color:rgba(255,254,250,.98);font:600 .73rem/1.28 var(--sans,system-ui,sans-serif);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate3d(-50%,-8px,0);transition:opacity .3s ease,visibility .3s ease,transform .3s ease}' +
+      '.nl-swipe-banner.synlig{opacity:.92;visibility:visible;transform:translate3d(-50%,0,0)}' +
       '.nl-swipe-banner .nl-swipe-pil{color:#ff6b81;font-weight:900;font-size:.82rem;line-height:1;flex:0 0 auto}';
     document.head.appendChild(st);
   }
@@ -443,24 +459,253 @@ else window.addEventListener("load", initNordlysMain, { once: true });
   var SPROG = {
     da: {
       opAria: 'Op til toppen',
-      swipeTekst: 'Stryg til højre eller venstre for at skifte mellem artikler'
+      swipeTekst: 'Stryg til højre eller venstre for at skifte mellem artikler',
+      tipKicker: 'Tip redaktionen',
+      tipOverskrift: 'Har du kendskab til en historie, vi bør skrive?',
+      tipUndertekst: 'Læg dit tip direkte i Nordlys & Co.s røde postkasse herunder — gerne anonymt.',
+      tipSeddelTitel: 'Redaktionens postkasse',
+      tipStempel: 'Fortroligt',
+      tipEmneLabel: 'Hvad handler historien om?',
+      tipEmnePh: 'Kort overskrift eller emne…',
+      tipTekstLabel: 'Dit tip til en potentiel artikel *',
+      tipTekstPh: 'Fortæl hvad der er sket, hvem det berører, og hvad vi bør undersøge…',
+      tipKontaktLabel: 'Kontakt (valgfrit — du kan tippe anonymt)',
+      tipKontaktPh: 'Navn, e-mail eller telefon',
+      tipKnap: 'Læg tip i postkassen →',
+      tipSender: 'Lægger tip i postkassen…',
+      tipNote: 'Læses direkte af redaktionen i København · Anonyme tips er velkomne',
+      tipForKort: 'Skriv lidt mere om dit tip (mindst 12 tegn), så vi har noget konkret at undersøge.',
+      tipOkFallback: 'Tak! Dit tip ligger nu trygt i redaktionens postkasse.',
+      tipFejlFallback: 'Kunne ikke aflevere tippet lige nu. Prøv igen om lidt eller skriv til news@nordlysco.dk.',
+      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS'
     },
     sv: {
       opAria: 'Upp till toppen',
-      swipeTekst: 'Svep åt höger eller vänster för att bläddra mellan artiklar'
+      swipeTekst: 'Svep åt höger eller vänster för att bläddra mellan artiklar',
+      tipKicker: 'Tipsa redaktionen',
+      tipOverskrift: 'Känner du till en historia som vi borde granska?',
+      tipUndertekst: 'Lägg ditt tips direkt i Nordlys & Co.:s röda danska brevlåda nedan — gärna anonymt.',
+      tipSeddelTitel: 'Redaktionens brevlåda',
+      tipStempel: 'Konfidentiellt',
+      tipEmneLabel: 'Vad handlar historien om?',
+      tipEmnePh: 'Kort rubrik eller ämne…',
+      tipTekstLabel: 'Ditt tips till en möjlig artikel *',
+      tipTekstPh: 'Berätta vad som har hänt, vem det berör och vad vi bör undersöka…',
+      tipKontaktLabel: 'Kontakt (valfritt — du kan tipsa anonymt)',
+      tipKontaktPh: 'Namn, e-post eller telefon',
+      tipKnap: 'Lägg tipset i brevlådan →',
+      tipSender: 'Lägger tipset i brevlådan…',
+      tipNote: 'Läses direkt av redaktionen i Köpenhamn · Anonyma tips är välkomna',
+      tipForKort: 'Beskriv gärna ditt tips lite utförligare (minst 12 tecken).',
+      tipOkFallback: 'Tack! Ditt tips ligger nu tryggt i redaktionens brevlåda.',
+      tipFejlFallback: 'Kunde inte skicka tipset just nu. Försök igen eller mejla news@nordlysco.dk.',
+      tipPostkasseAlt: 'Klassisk röd dansk brevlåda med kungakrona, posthorn och texten TIP OS'
     },
     en: {
       opAria: 'Back to top',
-      swipeTekst: 'Swipe left or right to flip between articles'
+      swipeTekst: 'Swipe left or right to flip between articles',
+      tipKicker: 'Tip the newsroom',
+      tipOverskrift: 'Know a story we should investigate?',
+      tipUndertekst: 'Drop your story tip directly into Nordlys & Co.’s classic red Danish postbox below — anonymously if you prefer.',
+      tipSeddelTitel: 'Newsroom postbox',
+      tipStempel: 'Confidential',
+      tipEmneLabel: 'What is the story about?',
+      tipEmnePh: 'Short headline or subject…',
+      tipTekstLabel: 'Your tip for a potential article *',
+      tipTekstPh: 'Tell us what happened, who it affects, and what we should look into…',
+      tipKontaktLabel: 'Contact details (optional — anonymous tips welcome)',
+      tipKontaktPh: 'Name, email, or phone',
+      tipKnap: 'Drop tip in postbox →',
+      tipSender: 'Dropping tip into postbox…',
+      tipNote: 'Read directly by our Copenhagen newsroom · Anonymous tips welcome',
+      tipForKort: 'Please write a few more details (at least 12 characters) so we can look into your tip.',
+      tipOkFallback: 'Thank you! Your story tip is now safely in the newsroom postbox.',
+      tipFejlFallback: 'Could not deliver your tip right now. Please try again shortly or email news@nordlysco.dk.',
+      tipPostkasseAlt: 'Classic red Danish street postbox with royal crown, posthorn, and the words TIP OS'
     },
     no: {
       opAria: 'Opp til toppen',
-      swipeTekst: 'Sveip til høyre eller venstre for å bla mellom artikler'
+      swipeTekst: 'Sveip til høyre eller venstre for å bla mellom artikler',
+      tipKicker: 'Tips redaksjonen',
+      tipOverskrift: 'Kjenner du til en sak vi bør skrive om?',
+      tipUndertekst: 'Legg tipset ditt direkte i Nordlys & Co.s røde danske postkasse under — gjerne anonymt.',
+      tipSeddelTitel: 'Redaksjonens postkasse',
+      tipStempel: 'Fortrolig',
+      tipEmneLabel: 'Hva handler saken om?',
+      tipEmnePh: 'Kort overskrift eller tema…',
+      tipTekstLabel: 'Ditt tips til en mulig artikkel *',
+      tipTekstPh: 'Fortell hva som har skjedd, hvem det gjelder, og hva vi bør undersøke…',
+      tipKontaktLabel: 'Kontakt (valgfritt — du kan tipse anonymt)',
+      tipKontaktPh: 'Navn, e-post eller telefon',
+      tipKnap: 'Legg tips i postkassen →',
+      tipSender: 'Legger tips i postkassen…',
+      tipNote: 'Leses direkte av redaksjonen i København · Anonyme tips er velkomne',
+      tipForKort: 'Skriv gjerne litt mer om tipset ditt (minst 12 tegn), så vi har noe konkret å undersøke.',
+      tipOkFallback: 'Takk! Tipset ditt ligger nå trygt i redaksjonens postkasse.',
+      tipFejlFallback: 'Kunne ikke levere tipset akkurat nå. Prøv igjen om litt eller skriv til news@nordlysco.dk.',
+      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS'
     }
   };
   function sprogData() {
     var l = String(window.nordlysLang || document.documentElement.lang || 'da').slice(0, 2).toLowerCase();
     return SPROG[l] || SPROG.da;
+  }
+
+  /* C) Den klassiske røde danske "TIP OS"-postkasse nederst på hjemmesiden */
+  function monterTipOsPostkasse() {
+    if (!document.body || document.getElementById('tip-os')) return;
+
+    var d = sprogData();
+    var sek = document.createElement('section');
+    sek.className = 'nl-tipos-sektion';
+    sek.id = 'tip-os';
+    sek.setAttribute('data-no-i18n', '1');
+    sek.setAttribute('aria-labelledby', 'nl-tipos-overskrift');
+
+    var imgBase = base + 'assets/img/tip-os/';
+    sek.innerHTML =
+      '<div class="nl-tipos-ramme">' +
+        '<div class="nl-tipos-intro">' +
+          '<span class="nl-tipos-kicker" id="nl-tipos-kicker"></span>' +
+          '<h2 class="nl-tipos-overskrift" id="nl-tipos-overskrift"></h2>' +
+          '<p class="nl-tipos-undertekst" id="nl-tipos-undertekst"></p>' +
+        '</div>' +
+        '<div class="nl-tipos-postkasse">' +
+          '<picture class="nl-tipos-top">' +
+            '<source srcset="' + imgBase + 'postkasse-top.webp?v=' + ASSET_V + '" type="image/webp">' +
+            '<img id="nl-tipos-top-img" src="' + imgBase + 'postkasse-top.jpg?v=' + ASSET_V + '" width="960" height="754" loading="lazy" decoding="async" alt="">' +
+          '</picture>' +
+          '<div class="nl-tipos-laage">' +
+            '<form class="nl-tipos-seddel" id="nl-tipos-form" novalidate>' +
+              '<input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+              '<div class="nl-tipos-seddel-top">' +
+                '<span id="nl-tipos-seddel-titel"></span>' +
+                '<span class="nl-tipos-stempel" id="nl-tipos-stempel"></span>' +
+              '</div>' +
+              '<div class="nl-tipos-felt">' +
+                '<label for="nl-tipos-emne" id="nl-tipos-emne-lbl"></label>' +
+                '<input type="text" id="nl-tipos-emne" name="emne" maxlength="180" autocomplete="off">' +
+              '</div>' +
+              '<div class="nl-tipos-felt">' +
+                '<label for="nl-tipos-tekst" id="nl-tipos-tekst-lbl"></label>' +
+                '<textarea id="nl-tipos-tekst" name="tip" rows="3" maxlength="4000" required></textarea>' +
+              '</div>' +
+              '<div class="nl-tipos-felt">' +
+                '<label for="nl-tipos-kontakt" id="nl-tipos-kontakt-lbl"></label>' +
+                '<input type="text" id="nl-tipos-kontakt" name="kontakt" maxlength="220" autocomplete="name">' +
+              '</div>' +
+              '<button type="submit" class="nl-tipos-knap" id="nl-tipos-knap"></button>' +
+              '<p class="nl-tipos-note" id="nl-tipos-note"></p>' +
+              '<div class="nl-tipos-status" id="nl-tipos-status" role="status" aria-live="polite"></div>' +
+            '</form>' +
+          '</div>' +
+          '<picture class="nl-tipos-bund" aria-hidden="true">' +
+            '<source srcset="' + imgBase + 'postkasse-bund.webp?v=' + ASSET_V + '" type="image/webp">' +
+            '<img src="' + imgBase + 'postkasse-bund.jpg?v=' + ASSET_V + '" width="960" height="166" loading="lazy" decoding="async" alt="">' +
+          '</picture>' +
+        '</div>' +
+      '</div>';
+
+    var footer = document.querySelector('footer.footer') || document.querySelector('footer');
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(sek, footer);
+    } else {
+      document.body.appendChild(sek);
+    }
+
+    var elKicker = sek.querySelector('#nl-tipos-kicker');
+    var elOver = sek.querySelector('#nl-tipos-overskrift');
+    var elUnder = sek.querySelector('#nl-tipos-undertekst');
+    var elTopImg = sek.querySelector('#nl-tipos-top-img');
+    var elSeddelTitel = sek.querySelector('#nl-tipos-seddel-titel');
+    var elStempel = sek.querySelector('#nl-tipos-stempel');
+    var elEmneLbl = sek.querySelector('#nl-tipos-emne-lbl');
+    var elEmne = sek.querySelector('#nl-tipos-emne');
+    var elTekstLbl = sek.querySelector('#nl-tipos-tekst-lbl');
+    var elTekst = sek.querySelector('#nl-tipos-tekst');
+    var elKontaktLbl = sek.querySelector('#nl-tipos-kontakt-lbl');
+    var elKontakt = sek.querySelector('#nl-tipos-kontakt');
+    var elKnap = sek.querySelector('#nl-tipos-knap');
+    var elNote = sek.querySelector('#nl-tipos-note');
+    var elStatus = sek.querySelector('#nl-tipos-status');
+    var form = sek.querySelector('#nl-tipos-form');
+    var sender = false;
+
+    function opdaterTipSprog() {
+      var sp = sprogData();
+      elKicker.textContent = sp.tipKicker;
+      elOver.textContent = sp.tipOverskrift;
+      elUnder.textContent = sp.tipUndertekst;
+      elTopImg.setAttribute('alt', sp.tipPostkasseAlt);
+      elSeddelTitel.textContent = sp.tipSeddelTitel;
+      elStempel.textContent = sp.tipStempel;
+      elEmneLbl.textContent = sp.tipEmneLabel;
+      elEmne.setAttribute('placeholder', sp.tipEmnePh);
+      elTekstLbl.textContent = sp.tipTekstLabel;
+      elTekst.setAttribute('placeholder', sp.tipTekstPh);
+      elKontaktLbl.textContent = sp.tipKontaktLabel;
+      elKontakt.setAttribute('placeholder', sp.tipKontaktPh);
+      if (!sender) elKnap.textContent = sp.tipKnap;
+      elNote.textContent = sp.tipNote;
+    }
+    opdaterTipSprog();
+    document.addEventListener('nordlys:lang', opdaterTipSprog);
+
+    function visStatus(tekst, erOk) {
+      elStatus.textContent = tekst;
+      elStatus.className = 'nl-tipos-status ' + (erOk ? 'ok' : 'err');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sender) return;
+      var sp = sprogData();
+      var hp = form.querySelector('input[name="website_hp"]');
+      var tipVal = String(elTekst.value || '').trim();
+      if (tipVal.length < 12) {
+        visStatus(sp.tipForKort, false);
+        elTekst.focus();
+        return;
+      }
+      sender = true;
+      elKnap.disabled = true;
+      elKnap.textContent = sp.tipSender;
+      elStatus.textContent = '';
+      elStatus.className = 'nl-tipos-status';
+
+      fetch(base + 'api/tip-os.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          emne: String(elEmne.value || '').trim().slice(0, 180),
+          tip: tipVal.slice(0, 4000),
+          kontakt: String(elKontakt.value || '').trim().slice(0, 220),
+          side: location.pathname || '/',
+          sprog: String(window.nordlysLang || document.documentElement.lang || 'da').slice(0, 2).toLowerCase(),
+          website_hp: hp ? hp.value : ''
+        })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            return { okHttp: r.ok, data: data };
+          });
+        })
+        .then(function (res) {
+          var ok = Boolean(res.okHttp && res.data && res.data.ok);
+          visStatus((res.data && res.data.besked) || (ok ? sp.tipOkFallback : sp.tipFejlFallback), ok);
+          if (ok) {
+            form.reset();
+          }
+        })
+        .catch(function () {
+          visStatus(sp.tipFejlFallback, false);
+        })
+        .finally(function () {
+          sender = false;
+          elKnap.disabled = false;
+          elKnap.textContent = sprogData().tipKnap;
+        });
+    });
   }
 
   function monterFlydere() {
@@ -480,7 +725,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       '</svg>';
     document.body.appendChild(pil);
 
-    /* B) Subtilt swipe-banner (~1,5 sek. ved nedad-scroll på forside og artikler) */
+    /* B) Subtilt swipe-banner: vises pålideligt 1,5 sek. efter åbning af siden (samt ved tidlig scroll) */
     var banner = null;
     var bannerTekstEl = null;
     if (inArticles || isFront) {
@@ -489,6 +734,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       banner.className = 'nl-swipe-banner';
       banner.setAttribute('role', 'status');
       banner.setAttribute('aria-live', 'polite');
+      banner.setAttribute('aria-hidden', 'true');
       banner.setAttribute('data-no-i18n', '1');
       banner.innerHTML =
         '<span class="nl-swipe-pil nl-swipe-pil-v" aria-hidden="true">←</span>' +
@@ -528,28 +774,69 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     var sidstY = window.scrollY || window.pageYOffset || 0;
     var vistPaaSiden = false;
     var sidstVistTid = 0;
+    var autoTimer = null;
     var skjulTimer = null;
+
+    function skjulSwipeBanner() {
+      if (!banner) return;
+      if (skjulTimer) { clearTimeout(skjulTimer); skjulTimer = null; }
+      banner.classList.remove('synlig');
+      banner.setAttribute('aria-hidden', 'true');
+    }
+
+    function harAabenModal() {
+      return Boolean(document.querySelector('.search-overlay.open, .mobile-menu.open, dialog[open]'));
+    }
 
     function visSwipeKortvarigt() {
       if (!banner) return;
-      try {
-        if (sessionStorage.getItem('nordlys:swiped-known') === '1') return;
-      } catch (_) {}
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if (harAabenModal()) return;
       var mast = document.querySelector('.masthead');
       if (mast) {
         var mr = mast.getBoundingClientRect();
-        if (mr.bottom > 0) {
+        if (mr.bottom > 0 && mr.bottom < 220) {
           banner.style.setProperty('--nl-swipe-top', Math.round(mr.bottom + 10) + 'px');
+        } else {
+          banner.style.setProperty('--nl-swipe-top', '1rem');
         }
       }
       banner.classList.add('synlig');
+      banner.setAttribute('aria-hidden', 'false');
       vistPaaSiden = true;
       sidstVistTid = Date.now();
       if (skjulTimer) clearTimeout(skjulTimer);
-      skjulTimer = setTimeout(function () {
-        banner.classList.remove('synlig');
-      }, 1550);
+      skjulTimer = setTimeout(skjulSwipeBanner, 2500);
     }
+
+    function planlaegSwipeEfter15Sek() {
+      if (!banner) return;
+      if (autoTimer) clearTimeout(autoTimer);
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        if (!vistPaaSiden) visSwipeKortvarigt();
+      }, 1500);
+    }
+
+    /* Start den faste 1,5-sekunders timer ved sideåbning (samt efter bfcache/tilbage-navigation) */
+    planlaegSwipeEfter15Sek();
+
+    window.addEventListener('pageshow', function (e) {
+      if (e && e.persisted) {
+        vistPaaSiden = false;
+        skjulSwipeBanner();
+        planlaegSwipeEfter15Sek();
+      }
+    });
+
+    document.addEventListener('nordlys:swiped', skjulSwipeBanner);
+
+    /* Eksponér ren genstarts-krog til automatiske browser- og regressions-tests */
+    window.__nordlysGenstartSwipeHint = function () {
+      vistPaaSiden = false;
+      skjulSwipeBanner();
+      planlaegSwipeEfter15Sek();
+    };
 
     function vedScroll() {
       var nuY = window.scrollY || window.pageYOffset || 0;
@@ -563,13 +850,13 @@ else window.addEventListener("load", initNordlysMain, { once: true });
         pil.classList.remove('synlig');
       }
 
-      /* Hvis man scroller helt tilbage til toppen efter >45 sek., må tippet vises én gang til */
-      if (nuY < 20 && vistPaaSiden && Date.now() - sidstVistTid > 45000) {
+      /* Hvis man scroller helt tilbage til toppen efter >30 sek., må tippet vises igen */
+      if (nuY < 20 && vistPaaSiden && Date.now() - sidstVistTid > 30000) {
         vistPaaSiden = false;
       }
 
-      /* Ved nedad-scroll vises det subtile swipe-banner i ca. 1,5 sekund */
-      if (banner && !vistPaaSiden && dy > 6 && nuY > 105) {
+      /* Scroller læseren ned før 1,5 sek. er gået, vises swipe-banneret straks (uden dobbeltvisning) */
+      if (banner && !vistPaaSiden && dy > 4 && nuY > 80) {
         visSwipeKortvarigt();
       }
 
@@ -582,6 +869,8 @@ else window.addEventListener("load", initNordlysMain, { once: true });
     document.addEventListener('nordlys:consent', function () {
       setTimeout(synkPilBund, 60);
     });
+
+    monterTipOsPostkasse();
   }
 
   if (document.body) monterFlydere();

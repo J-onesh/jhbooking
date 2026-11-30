@@ -443,6 +443,114 @@ def main():
             if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
                 fejl.append(f"Artikel retur til DA ikke byte-identisk ({slug}): {art_i18n}")
 
+        # 7. 3× SELVSTÆNDIG VERIFIKATION AF 1,5-SEK. SWIPE-BANNER + RØD "TIP OS"-POSTKASSE + KØBENHAVN-RELIEFBAGGRUND
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 390, "height": 844, "deviceScaleFactor": 3, "mobile": True},
+        )
+        swipe_urls = [
+            ("swipe-test-1-forside", f"{base}/?swipetest=1", False),
+            ("swipe-test-2-efter-upload-og-session", f"{base}/articles/bill-burr-ai-topchef-solstraale-2026.html?swipetest=2", True),
+            ("swipe-test-3-karachi-artikel", f"{base}/articles/54-timer-under-ruinerne-karachi-2026.html?swipetest=3", True),
+        ]
+        for s_label, s_url, sim_prev_swipe in swipe_urls:
+            if sim_prev_swipe:
+                # Simulér at brugeren tidligere har swipet OG at en ny artikel netop er lagt op
+                cdp.eval_js("try { sessionStorage.setItem('nordlys:swiped-known', '1'); } catch (_) {} true;")
+            cdp.call("Page.navigate", {"url": s_url})
+            for _ in range(40):
+                if cdp.eval_js("document.readyState") == "complete":
+                    break
+                time.sleep(0.05)
+            # Nulstil og start en eksakt 1,5 sek. cyklus uanset netværks-loadtid, så vi måler t=0.4s, t=1.75s og t=4.3s præcist
+            timing = cdp.eval_js(
+                """(async () => {
+                  if (typeof window.__nordlysGenstartSwipeHint === 'function') {
+                    window.__nordlysGenstartSwipeHint();
+                  }
+                  await new Promise(r => setTimeout(r, 400));
+                  const b = document.getElementById('nl-swipe-banner');
+                  const foer15s = Boolean(b && b.classList.contains('synlig'));
+                  await new Promise(r => setTimeout(r, 1350));
+                  const efter15s = Boolean(b && b.classList.contains('synlig'));
+                  const opacity15s = b ? parseFloat(getComputedStyle(b).opacity || '0') : 0;
+                  const tekstDa = b ? (b.textContent || '').trim() : '';
+                  await new Promise(r => setTimeout(r, 2750));
+                  const efterFade = Boolean(b && !b.classList.contains('synlig'));
+                  return { exists: Boolean(b), foer15s, efter15s, opacity15s, tekstDa, efterFade };
+                })()"""
+            )
+            print(f"[{s_label}] {timing}")
+            if not timing["exists"] or timing["foer15s"] or not timing["efter15s"] or timing["opacity15s"] < 0.75 or not timing["efterFade"]:
+                fejl.append(f"{s_label}: 1,5-SEK. SWIPE-BANNER FEJLEDE ({timing})")
+
+        # 8. Verificér København-relief baggrund (1:1 mobil + 16:9 desktop), gennemsigtighed og rød "TIP OS"-postkasse nederst
+        mob_visuel = cdp.eval_js(
+            """(async () => {
+              const beforeBg = getComputedStyle(document.body, '::before');
+              const bodyEl = document.querySelector('.article-body, .card');
+              const bodyBg = bodyEl ? getComputedStyle(bodyEl).backgroundColor : '';
+              const tipSek = document.getElementById('tip-os');
+              const footer = document.querySelector('footer.footer, footer');
+              if (tipSek) tipSek.scrollIntoView({ behavior: 'instant', block: 'start' });
+              await new Promise(r => setTimeout(r, 450));
+              const topImg = document.getElementById('nl-tipos-top-img');
+              const form = document.getElementById('nl-tipos-form');
+              const pk = document.querySelector('.nl-tipos-postkasse');
+              const pkr = pk ? pk.getBoundingClientRect() : null;
+              const fr = form ? form.getBoundingClientRect() : null;
+              // Test api/tip-os.php med kort tekst (<12 tegn) -> skal svare 422 JSON (ikke 403/404!)
+              let apiStatus = 0, apiHasBesked = false;
+              try {
+                const r = await fetch('../api/tip-os.php', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ emne: 'CI-tjek', tip: 'kort', sprog: 'da' })
+                });
+                apiStatus = r.status;
+                const d = await r.json();
+                apiHasBesked = Boolean(d && d.besked);
+              } catch (_) {}
+              return {
+                bgPos: beforeBg.position,
+                bgImg: beforeBg.backgroundImage,
+                surfaceBg: bodyBg,
+                hasTipOs: Boolean(tipSek),
+                beforeFooter: Boolean(tipSek && footer && (tipSek.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING)),
+                topImgLoaded: Boolean(topImg && topImg.complete && topImg.naturalWidth > 0),
+                formInsideBox: Boolean(pkr && fr && fr.left >= pkr.left - 1 && fr.right <= pkr.right + 1),
+                scrollWidth: document.documentElement.scrollWidth,
+                innerWidth: window.innerWidth,
+                apiStatus,
+                apiHasBesked
+              };
+            })()"""
+        )
+        print(f"[mobil-390x844 baggrund + TIP OS-postkasse] {mob_visuel}")
+        shot_tip_mob = cdp.call("Page.captureScreenshot", {"format": "png"})
+        (out_dir / "mobil-tip-os-postkasse-390x844.png").write_bytes(base64.b64decode(shot_tip_mob["data"]))
+
+        if mob_visuel["bgPos"] != "fixed" or "kbh-relief-mobil-1x1" not in mob_visuel["bgImg"]:
+            fejl.append(f"Mobil 1:1 København-relief baggrund mangler: {mob_visuel}")
+        if "rgba(" not in mob_visuel["surfaceBg"]:
+            fejl.append(f"Artikeloverflade mangler gennemsigtighed (rgba): {mob_visuel['surfaceBg']}")
+        if not mob_visuel["hasTipOs"] or not mob_visuel["beforeFooter"] or not mob_visuel["topImgLoaded"] or not mob_visuel["formInsideBox"]:
+            fejl.append(f"Rød TIP OS-postkasse fejlede på mobil: {mob_visuel}")
+        if mob_visuel["apiStatus"] != 422 or not mob_visuel["apiHasBesked"]:
+            fejl.append(f"api/tip-os.php svarede ikke 422 JSON (status={mob_visuel['apiStatus']}): {mob_visuel}")
+
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+        )
+        time.sleep(0.25)
+        desk_bg = cdp.eval_js("getComputedStyle(document.body, '::before').backgroundImage")
+        print(f"[desktop-1440x900 baggrund] {desk_bg}")
+        shot_tip_desk = cdp.call("Page.captureScreenshot", {"format": "png"})
+        (out_dir / "desktop-tip-os-postkasse-1440x900.png").write_bytes(base64.b64decode(shot_tip_desk["data"]))
+        if "kbh-relief-computer-16x9" not in desk_bg:
+            fejl.append(f"Desktop 16:9 København-relief baggrund mangler: {desk_bg}")
+
         cdp.close()
 
         if fejl:

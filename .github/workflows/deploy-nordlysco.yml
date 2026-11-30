@@ -350,7 +350,16 @@ jobs:
             "https://nordlysco.dk/articles/bag-pigtraaden-gaza-whistleblowere-2026.html" \
             "https://nordlysco.dk/assets/img/gaza-whistleblowere-2026/delekort-1200x630.jpg" \
             "https://nordlysco.dk/articles/fra-christiansborg-til-hollywood-2026.html" \
-            "https://nordlysco.dk/articles/amoc-atlantisk-stroem-chicago-2026.html"; do
+            "https://nordlysco.dk/articles/amoc-atlantisk-stroem-chicago-2026.html" \
+            "https://nordlysco.dk/articles/bill-burr-ai-topchef-solstraale-2026.html" \
+            "https://nordlysco.dk/assets/img/baggrund/kbh-relief-mobil-1x1.webp" \
+            "https://nordlysco.dk/assets/img/baggrund/kbh-relief-tablet-4x3.webp" \
+            "https://nordlysco.dk/assets/img/baggrund/kbh-relief-computer-16x9.webp" \
+            "https://nordlysco.dk/assets/img/baggrund/kbh-relief-tv-16x9.webp" \
+            "https://nordlysco.dk/assets/img/tip-os/dansk-postkasse-tip-os.webp" \
+            "https://nordlysco.dk/assets/img/tip-os/postkasse-top.webp" \
+            "https://nordlysco.dk/assets/img/tip-os/postkasse-midte.webp" \
+            "https://nordlysco.dk/assets/img/tip-os/postkasse-bund.webp"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
             echo "$code  $url"
             if [ "$code" != "200" ]; then

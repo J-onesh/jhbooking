@@ -200,6 +200,53 @@ const server = http.createServer((req, res) => {
     return sendPayload(req, res, 200, "application/json; charset=utf-8", JSON.stringify({ ok: true, count: items.length, articles: items }));
   }
 
+  /* 1c) api/tip-os.php — lokal håndtering af den røde "TIP OS"-postkasse i forhåndsvisningen */
+  if (cleanRel === "api/tip-os.php") {
+    if (req.method !== "POST") {
+      return sendPayload(req, res, 405, "application/json; charset=utf-8", JSON.stringify({
+        ok: false,
+        besked: "Brug formularen på postkassen til at indsende dit tip."
+      }));
+    }
+    let body = "";
+    req.on("data", chunk => {
+      if (body.length < 32768) body += chunk.toString("utf8");
+    });
+    req.on("end", () => {
+      let ind = {};
+      try { ind = JSON.parse(body || "{}"); } catch (_) { ind = {}; }
+      const sprog = ["da", "sv", "en", "no"].includes(String(ind.sprog || "da").slice(0, 2).toLowerCase())
+        ? String(ind.sprog || "da").slice(0, 2).toLowerCase()
+        : "da";
+      const OK_MSG = {
+        da: "Tak! Dit tip ligger nu trygt i redaktionens postkasse.",
+        sv: "Tack! Ditt tips ligger nu tryggt i redaktionens brevlåda.",
+        en: "Thank you! Your story tip is now safely in the newsroom postbox.",
+        no: "Takk! Tipset ditt ligger nå trygt i redaksjonens postkasse."
+      };
+      const SHORT_MSG = {
+        da: "Skriv lidt mere om dit tip (mindst 12 tegn), så redaktionen har noget konkret at gå efter.",
+        sv: "Beskriv gärna ditt tips lite utförligare (minst 12 tecken) så att redaktionen kan följa upp det.",
+        en: "Please add a few more details (at least 12 characters) so our newsroom can look into your tip.",
+        no: "Skriv gjerne litt mer om tipset ditt (minst 12 tegn), så redaksjonen har noe konkret å undersøke."
+      };
+      if (String(ind.website_hp || "").trim()) {
+        return sendPayload(req, res, 200, "application/json; charset=utf-8", JSON.stringify({ ok: true, besked: OK_MSG[sprog] }));
+      }
+      const tip = String(ind.tip || "").trim();
+      if (tip.length < 12) {
+        return sendPayload(req, res, 422, "application/json; charset=utf-8", JSON.stringify({ ok: false, besked: SHORT_MSG[sprog] }));
+      }
+      const id = "TIP-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) + "-PREVIEW";
+      return sendPayload(req, res, 200, "application/json; charset=utf-8", JSON.stringify({
+        ok: true,
+        id,
+        besked: OK_MSG[sprog]
+      }));
+    });
+    return;
+  }
+
   /* 2) Filer i nordlysco-deploy/ */
   const deployFile = path.join(DEPLOY, cleanRel);
   if (deployFile.startsWith(DEPLOY) && fs.existsSync(deployFile) && fs.statSync(deployFile).isFile()) {
