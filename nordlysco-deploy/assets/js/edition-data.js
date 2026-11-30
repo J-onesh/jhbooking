@@ -1,6 +1,30 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-11-28",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "deck": "Gældssanering er den danske retsstats mest lavmælte velfærdsordning: en domstolskendelse, der kan slette gæld, som et menneske aldrig bliver i stand til at betale. Men ordningen gives med vidt forskellige resultater alt efter, hvor i landet man bor — og i praksis kun til dem, der allerede har en fod at stå på. Er den en rettighed, en nåde eller en nødreparation i bunden af samfundet?",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "time": "08:00"
+  },
+  {
+    "title": "Logbog 30. november: To døre, to ultimatummer",
+    "category": "Udland · Logbog",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 11,
+    "image": "hormuz-2026/hormuz-straedet-satellit-1400.jpg",
+    "alt": "Satellitbillede af Hormuzstrædet mellem Iran og Oman",
+    "deck": "Samme dag åbnede Israel for en multinational styrkes indmarch i Gaza, mens Iran holdt sit to-dages tilbud om at åbne Hormuzstrædet på bordet. En logbog over to betingede løfter — og det, der skete på vandet imens.",
+    "url": "articles/logbog-30-november-2026-to-doere.html",
+    "time": "18:00"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "category": "Udland · Dokumentation",
     "date": "2026-11-26",

@@ -1,6 +1,18 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "tags": "hullet i bunden gældssanering gældssanering danmark skifteretten konkursloven insolvens rådighedsbeløb sø- og handelsretten herning holstebro bornholm domstolsstyrelsen kendelse afdrag tre år 2022 pernille hohnen sapere aude jonas maibom refsgaard retsstat analyse samfund"
+  },
+  {
+    "title": "Logbog 30. november: To døre, to ultimatummer",
+    "cat": "Udland · Logbog",
+    "url": "articles/logbog-30-november-2026-to-doere.html",
+    "tags": "logbog 30. november 2026 hormuzstrædet hormuz strædet iran araghchi pezeshkian irgc irna fars tasnim tankskibe søminer miner centcom gaza isf international stabilization force board of peace resolution 2803 netanyahu ben-gvir smotrich strock mladenov rafah uganda marokko indonesien jeffers afvæbning hamas våbenhvile msf udland logbog"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "cat": "Udland · Dokumentation",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",

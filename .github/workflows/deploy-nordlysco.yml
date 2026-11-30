@@ -233,6 +233,27 @@ jobs:
               print(f"OK: alle {len(list(mapper.glob('*.html')))} artikler i nordlysco-deploy/articles/ har article-head, article-body og article-hero.")
           PYEOF
 
+      - name: "2c-forbered) Byg kuraterede oversættelser (ingen maskinoversættelse på live)"
+        # FAST REGEL (logbogen, 30. nov. 2026): alt skal være oversat, når
+        # læseren skifter sprog. Kurateret tekst er standarden; maskin-
+        # oversættelse må ikke være det, læseren møder på live-siden.
+        # Dette trin samler tools/kurateret/<slug>/<sprog>.html (+ hero-*.txt)
+        # til assets/js/kurateret-<dato>.js. Er der et HUL, fejler trinnet,
+        # og deployet stopper, før noget uploades.
+        run: node tools/byg-kurateret.js
+
+      - name: "2c) Valider at sprogknapperne DA/SV/EN/NO virker på hver artikel"
+        # FAST REGEL (logbogen, 30. nov. 2026): sprogknapperne skal altid virke
+        # på alle de sprog de repræsenterer. En knap kan se ud til at virke,
+        # selv om artikelens titel/manchet bliver stående på dansk, fordi
+        # opslaget mangler i NORDLYS_INDHOLD. Dette trin tjekker for hver
+        # artikel: fire knapper, <article lang>, script-rækkefølgen (sprogmodul
+        # FØR i18n.js), titel+manchet+kicker på alle fire sprog OG kurateret
+        # brødtekst + billedtekst + alt-tekst på SV/EN/NO. Ethvert HUL stopper
+        # deployet.
+        # Se nordlysco-deploy/LOGBOG.md, posten 2026-11-30.
+        run: node tools/check-artikel-sprog.js
+
       - name: "3) DEPLOY: upload filer via curl/FTPS til Simply.com"
         # Simply.coms FTP er en FTP-proxy ("FTP proxy ready (passive mode
         # required)"), som både lftp og SamKirkland/FTP-Deploy-Action
@@ -284,12 +305,22 @@ jobs:
       - name: Verificér efter upload (http-status på de nye/ændrede sider)
         run: |
           for url in \
+            "https://nordlysco.dk/articles/logbog-30-november-2026-to-doere.html" \
+            "https://nordlysco.dk/assets/img/hormuz-2026/hormuz-straedet-satellit-1400.jpg" \
+            "https://nordlysco.dk/assets/img/hormuz-2026/hormuz-straedet-delekort-1200x630.jpg" \
             "https://nordlysco.dk/articles/hertil-og-ikke-laengere.html" \
             "https://nordlysco.dk/assets/img/hertil-2026/imperiets-storhedstid-og-nedfald.jpg" \
             "https://nordlysco.dk/assets/img/hertil-2026/hertil-og-ikke-laengere-delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/gaeldssanering-i-danmark-2026.html" \
+            "https://nordlysco.dk/assets/img/gaeldssanering-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/assets/img/gaeldssanering-2026/saadan-foregaar-det.jpg" \
+            "https://nordlysco.dk/assets/img/gaeldssanering-2026/sagsstroem-2023-2025.jpg" \
+            "https://nordlysco.dk/assets/img/gaeldssanering-2026/geografi-2025.jpg" \
             "https://nordlysco.dk/articles/bag-pigtraaden-gaza-whistleblowere-2026.html" \
             "https://nordlysco.dk/assets/img/gaza-whistleblowere-2026/jabalia-destruction.jpg" \
             "https://nordlysco.dk/assets/js/meta-artikler.js" \
+            "https://nordlysco.dk/assets/js/sprog-2026-11-30.js" \
+            "https://nordlysco.dk/assets/js/kurateret-2026-11-30.js" \
             "https://nordlysco.dk/rss.xml" \
             "https://nordlysco.dk/sitemap.xml" \
             "https://nordlysco.dk/"; do
