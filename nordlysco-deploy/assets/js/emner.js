@@ -42,6 +42,13 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/gaeldssanering-i-danmark-2026.html",
+      "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+      "dato": "2026-11-28",
+      "min": "14",
+      "kategori": "Samfund & Retsstat · Analyse"
+    },
+    {
       "url": "articles/hertil-og-ikke-laengere.html",
       "titel": "Hertil og ikke længere",
       "dato": "2026-11-26",
@@ -99,6 +106,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "udland": [
+    {
+      "url": "articles/logbog-30-november-2026-to-doere.html",
+      "titel": "Logbog 30. november: To døre, to ultimatummer",
+      "dato": "2026-11-30",
+      "min": "11",
+      "kategori": "Udland · Logbog"
+    },
     {
       "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
       "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",

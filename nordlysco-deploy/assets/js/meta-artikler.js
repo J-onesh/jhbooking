@@ -6,6 +6,39 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "kategori": "Samfund & Retsstat · Analyse",
+    "dato": "2026-11-28",
+    "tid": "08:00",
+    "min": 14,
+    "billede": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "manchet": "Gældssanering er den danske retsstats mest lavmælte velfærdsordning: en domstolskendelse, der kan slette gæld, som et menneske aldrig bliver i stand til at betale. Men ordningen gives med vidt forskellige resultater alt efter, hvor i landet man bor — og i praksis kun til dem, der allerede har en fod at stå på. Er den en rettighed, en nåde eller en nødreparation i bunden af samfundet?",
+    "emner": ["samfund", "gaeldssanering", "retsstat", "skifteretten", "ulighed", "analyse"]
+  },
+  {
+    "url": "articles/logbog-30-november-2026-to-doere.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Logbog 30. november: To døre, to ultimatummer",
+    "kategori": "Udland · Logbog",
+    "dato": "2026-11-30",
+    "tid": "18:00",
+    "min": 11,
+    "billede": "hormuz-2026/hormuz-straedet-satellit-1400.jpg",
+    "alt": "Satellitbillede af Hormuzstrædet mellem Iran og Oman",
+    "manchet": "Israels regering godkendte søndag en »indledende pilot« af den internationale stabiliseringsstyrke i Gaza med én opgave: at afvæbne Hamas. Samme dag sagde Irans udenrigsminister, at tilbuddet om at åbne Hormuzstrædet på to dage stadig gælder — mens tre tankskibe ifølge IRGC eksploderede efter at have ramt miner i strædet.",
+    "emner": [
+      "udland",
+      "mellemoesten",
+      "gaza",
+      "hormuz",
+      "iran",
+      "folkeret"
+    ]
+  },
+  {
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
