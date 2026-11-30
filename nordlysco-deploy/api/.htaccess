@@ -1,0 +1,15 @@
+# NordlysCo — api-mappen: kun forum.php og forside-maskine.php må kaldes udefra.
+# Alt andet her (startdata, hjælpefiler, sikkerhedskopier) svarer 403.
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(?!(?:forum|forside-maskine)\.php$).+$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(?!(?:forum|forside-maskine)\.php$).+$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

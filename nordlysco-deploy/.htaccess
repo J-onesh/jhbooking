@@ -1,0 +1,85 @@
+# NordlysCo — Simply.com (Apache) — Sikkerheds- og vækstkonfiguration (opdateret 30. nov. 2026)
+# Efterses minimum hver anden dag jf. LOGBOG.md og tools/sikkerhedstjek.py
+
+# Undgå mappevisning og tvetydig fil-matching
+Options -Indexes
+
+# Tving HTTPS (301) og blokér usikre HTTP-metoder
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Afvis TRACE, TRACK, PUT, DELETE og CONNECT
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST|OPTIONS)$ [NC]
+RewriteRule .* - [F,L]
+
+# Blokér interne værktøjsmapper, skjulte prik-mapper og /data/ (undtagen /.well-known/)
+RewriteRule ^(?:tools|\.git|\.svn|\.hg|data)(?:/|$) - [F,L]
+RewriteRule ^\.(?!well-known/) - [F,L]
+
+# Pæn 404-side
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------------
+# Interne dokumenter, kildekode, arkiver og sikkerhedskopier må ALDRIG kunne
+# hentes udefra (.md, .py, .sh, .zip, .bak, .sql, .env, .log, .json i tools m.fl.)
+# ---------------------------------------------------------------------------
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^\.(?!well-known)|(\.(md|py|sh|sql|bak|old|orig|swp|tmp|log|ini|yml|yaml|toml|zip|tar|gz|7z|env|sqlite|sqlite3|db))$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(^\.(?!well-known)|(\.(md|py|sh|sql|bak|old|orig|swp|tmp|log|ini|yml|yaml|toml|zip|tar|gz|7z|env))$)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+# Sikkerheds- og caching-headers (OWASP 2025/2026 baseline)
+<IfModule mod_headers.c>
+  # Fjern server-fingeraftryk hvor muligt
+  Header unset X-Powered-By
+  Header unset X-XSS-Protection
+
+  # Transport-, isolations- og browser-API-beskyttelse
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set X-DNS-Prefetch-Control "off"
+
+  # Stram Content-Security-Policy (opdateret 30. nov. 2026):
+  # - Kun egne filer ('self'), Cookiebot (samtykke), bruger-aktiveret GSpeech, maskinoversættelse,
+  #   Google AdSense & Consent Mode v2 / Funding Choices (ca-pub-6886037267057484) samt
+  #   samtykkestyrede måleværktøjer (GA4, Meta Pixel, LinkedIn Insight Tag — aktiveres KUN efter samtykke).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://widget.gspeech.io https://*.gspeech.io https://storage.googleapis.com/gspeech-assets/ https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://www.googletagservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.gstatic.com https://*.google.com https://www.googletagmanager.com https://connect.facebook.net https://snap.licdn.com; connect-src 'self' data: https://consent.cookiebot.com https://consentcdn.cookiebot.com https://widget.gspeech.io https://*.gspeech.io https://storage.googleapis.com https://translate.googleapis.com https://api.mymemory.translated.net https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.gstatic.com https://*.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://px.ads.linkedin.com; img-src 'self' data: https://consent.cookiebot.com https://consentcdn.cookiebot.com https://*.gspeech.io https://storage.googleapis.com https://www.google.com https://*.google.dk https://*.gstatic.com https://*.googleusercontent.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://px.ads.linkedin.com; style-src 'self' 'unsafe-inline' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://widget.gspeech.io https://*.gspeech.io https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.gstatic.com; font-src 'self' data: https://*.gspeech.io https://fonts.gstatic.com; media-src 'self' blob: data: https://*.gspeech.io https://storage.googleapis.com; frame-src 'self' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://*.cookiebot.com https://www.google.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.gstatic.com https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
+  # Tillad at sociale platforme (Facebook, Instagram, LinkedIn, Google Discover, RSS-læsere)
+  # altid må indlæse offentlige billeder (og:image / logo), feeds og ads.txt på tværs af domæner.
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|xml|txt)$">
+    Header always set Cross-Origin-Resource-Policy "cross-origin"
+  </FilesMatch>
+
+  # Cache: billeder og skrifter må gerne ligge længe — skift filnavn eller ?v= ved ændring.
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|woff2|pdf)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # CSS og JavaScript skal valideres hver gang.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # HTML, feeds og security.txt må aldrig hænge i gammel cache.
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Komprimering
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/rss+xml application/xml
+</IfModule>

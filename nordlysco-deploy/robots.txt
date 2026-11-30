@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+Disallow: /nyhedsbrev/
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+Sitemap: https://nordlysco.dk/sitemap.xml
+Sitemap: https://nordlysco.dk/news-sitemap.xml

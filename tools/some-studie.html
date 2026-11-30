@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordlys &amp; Co. — SoMe-studie (Instagram · Facebook · LinkedIn)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --paper:#fbfaf6;--card:#fffefa;--ink:#151b22;--navy:#173b63;--red:#c8102e;--muted:#667080;--line:#d8d2c6;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;padding:1.4rem 1rem 3rem}
+  .wrap{max-width:1160px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.8rem;padding-bottom:1rem;border-bottom:2px solid var(--navy);margin-bottom:1.4rem}
+  header h1{font-family:var(--serif);font-size:1.6rem;color:var(--ink)}
+  header span{font-size:.78rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.4rem;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.2rem;box-shadow:0 3px 14px rgba(23,59,99,.06)}
+  .panel h2{font-family:var(--serif);font-size:1.15rem;margin-bottom:.75rem;color:var(--navy)}
+  label{display:block;font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.75rem 0 .28rem}
+  select,input,textarea{width:100%;padding:.56rem .72rem;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.88rem;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:92px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+  button{padding:.55rem .95rem;border-radius:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+  button.sek{background:#fff;color:var(--navy)}
+  button.roed{background:var(--red);border-color:var(--red)}
+  button:hover{opacity:.92}
+  .canvas-box{background:#e9e5db;border-radius:8px;padding:1rem;display:flex;justify-content:center;align-items:center;margin-top:.6rem}
+  canvas{max-width:100%;max-height:520px;height:auto;border-radius:4px;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+  .tabs{display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap}
+  .tab{padding:.42rem .8rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.78rem;font-weight:700;cursor:pointer}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .copy-card{margin-top:.8rem}
+  .copy-card pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.85rem;font-family:var(--sans);font-size:.84rem;line-height:1.52;max-height:310px;overflow:auto}
+  .tip{font-size:.78rem;color:var(--muted);margin-top:.65rem;padding:.65rem .8rem;background:#f4f1e9;border-left:3px solid var(--navy);border-radius:4px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span>Redaktionsværktøj · Nordlys &amp; Co.</span>
+      <h1>SoMe-studie: Instagram, Facebook &amp; LinkedIn</h1>
+    </div>
+    <div style="font-size:.82rem"><a href="../index.html" style="color:var(--navy);font-weight:700">← Til forsiden</a> · <a href="../bio.html" style="color:var(--navy);font-weight:700">Se /bio.html</a></div>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>1. Vælg artikel &amp; grafikformat</h2>
+      <label for="art-select">Vælg publiceret artikel (40 artikler fra meta-artikler.js)</label>
+      <select id="art-select"></select>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+        <div>
+          <label for="fmt-select">Billedformat (Instagram / SoMe)</label>
+          <select id="fmt-select">
+            <option value="feed">Instagram / LinkedIn Feed (1080 × 1350 · 4:5)</option>
+            <option value="story">Instagram / Facebook Story (1080 × 1920 · 9:16)</option>
+            <option value="square">Kvadratisk kort (1080 × 1080 · 1:1)</option>
+          </select>
+        </div>
+        <div>
+          <label for="theme-select">Farvetema</label>
+          <select id="theme-select">
+            <option value="paper">Nordlys Avispapir (Lys)</option>
+            <option value="navy">Nordlys Aftenudgave (Mørkeblå)</option>
+            <option value="charcoal">Kritisk Notat (Kulsort)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="inp-kicker">Kicker / Kategori</label>
+      <input id="inp-kicker" type="text">
+
+      <label for="inp-title">Rubrik på kortet</label>
+      <input id="inp-title" type="text">
+
+      <label for="inp-quote">Manchet eller nøglecitat</label>
+      <textarea id="inp-quote"></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="roed" id="dl-png">⬇ Download PNG til Instagram / SoMe</button>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="card-canvas" width="1080" height="1350"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Færdige opslagstekster med UTM-sporing</h2>
+      <div class="tabs">
+        <button type="button" class="tab active" data-plat="linkedin">LinkedIn</button>
+        <button type="button" class="tab" data-plat="facebook">Facebook</button>
+        <button type="button" class="tab" data-plat="instagram">Instagram</button>
+      </div>
+
+      <div class="copy-card">
+        <pre id="post-preview"></pre>
+        <div class="btn-row">
+          <button type="button" id="copy-post">Kopiér opslagstekst</button>
+          <button type="button" class="sek" id="copy-utm">Kopiér kun UTM-link</button>
+        </div>
+        <div class="tip" id="plat-tip"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/meta-artikler.js" onerror="var s=document.createElement('script');s.src='../nordlysco-deploy/assets/js/meta-artikler.js';document.head.appendChild(s);"></script>
+<script>
+window.addEventListener("load", function () {
+  var META = (window.NORDLYS_META || []).slice().sort(function (a, b) {
+    return (String(b.dato) + "T" + String(b.tid || "00:00")).localeCompare(String(a.dato) + "T" + String(a.tid || "00:00"));
+  });
+
+  var sel = document.getElementById("art-select");
+  var fmtSel = document.getElementById("fmt-select");
+  var themeSel = document.getElementById("theme-select");
+  var inpKicker = document.getElementById("inp-kicker");
+  var inpTitle = document.getElementById("inp-title");
+  var inpQuote = document.getElementById("inp-quote");
+  var canvas = document.getElementById("card-canvas");
+  var ctx = canvas.getContext("2d");
+  var preview = document.getElementById("post-preview");
+  var tip = document.getElementById("plat-tip");
+  var currentPlat = "linkedin";
+
+  META.forEach(function (a, idx) {
+    var opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = (a.dato || "") + " — " + a.titel;
+    sel.appendChild(opt);
+  });
+
+  function curArt() { return META[Number(sel.value) || 0] || {}; }
+
+  function artUrl(plat) {
+    var a = curArt();
+    var u = "https://nordlysco.dk/" + String(a.url || "").replace(/^\/+/, "");
+    return u + "?utm_source=" + plat + "&utm_medium=social&utm_campaign=redaktion";
+  }
+
+  function hashtagsFor(a) {
+    var map = {
+      samfund: "#samfund #danmark",
+      retsstat: "#retsstat #retssikkerhed",
+      politi: "#politi #lovgivning",
+      udland: "#udland #verden",
+      gaza: "#mellemøsten #folkeret",
+      "klima-energi": "#klima #energi #grønomstilling",
+      "tech-ai": "#kunstigintelligens #techdk #ai",
+      erhverv: "#erhverv #økonomi #iværksætteri",
+      historie: "#historie #baggrund"
+    };
+    var out = ["#nordlysco", "#journalistik", "#nyheder"];
+    (a.emner || []).forEach(function (e) {
+      if (map[e]) map[e].split(" ").forEach(function (h) { if (out.indexOf(h) === -1) out.push(h); });
+    });
+    return out.slice(0, 8).join(" ");
+  }
+
+  function wrapLines(context, text, maxWidth) {
+    var words = String(text || "").split(/\s+/);
+    var lines = [];
+    var cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? cur + " " + words[i] : words[i];
+      if (context.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = words[i];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawCard() {
+    if (!ctx) return;
+    var fmt = fmtSel.value;
+    var W = 1080;
+    var H = fmt === "story" ? 1920 : (fmt === "square" ? 1080 : 1350);
+    canvas.width = W;
+    canvas.height = H;
+
+    var th = themeSel.value;
+    var bg = th === "paper" ? "#fbfaf6" : (th === "navy" ? "#102e4f" : "#151b22");
+    var ink = th === "paper" ? "#151b22" : "#ffffff";
+    var sub = th === "paper" ? "#4b5563" : "rgba(255,255,255,0.82)";
+    var accent = th === "navy" ? "#f2c53d" : "#c8102e";
+    var lineCol = th === "paper" ? "#d8d2c6" : "rgba(255,255,255,0.2)";
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Top broadsheet bånd */
+    ctx.fillStyle = th === "paper" ? "#173b63" : accent;
+    ctx.fillRect(0, 0, Math.round(W * 0.72), 16);
+    ctx.fillStyle = "#c8102e";
+    ctx.fillRect(Math.round(W * 0.72), 0, Math.round(W * 0.28), 16);
+
+    var pad = 86;
+    var y = fmt === "story" ? 150 : 96;
+
+    /* Masthead */
+    ctx.fillStyle = th === "paper" ? "#173b63" : "#ffffff";
+    ctx.font = "bold 42px Georgia, serif";
+    ctx.fillText("Nordlys & Co.", pad, y);
+    ctx.fillStyle = sub;
+    ctx.font = "600 22px Inter, sans-serif";
+    ctx.fillText("UAFHÆNGIGE NORDISKE NYHEDER", pad, y + 38);
+
+    ctx.strokeStyle = lineCol;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, y + 66);
+    ctx.lineTo(W - pad, y + 66);
+    ctx.stroke();
+
+    /* Kicker */
+    y += fmt === "story" ? 155 : 122;
+    ctx.fillStyle = accent;
+    ctx.fillRect(pad, y - 22, 16, 16);
+    ctx.font = "800 25px Inter, sans-serif";
+    ctx.fillText((inpKicker.value || "ANALYSE").toUpperCase(), pad + 28, y - 4);
+
+    /* Rubrik */
+    y += 68;
+    ctx.fillStyle = ink;
+    var titleSize = fmt === "square" ? 54 : 64;
+    ctx.font = "bold " + titleSize + "px Georgia, serif";
+    var tLines = wrapLines(ctx, inpTitle.value, W - pad * 2);
+    tLines.slice(0, 6).forEach(function (l) {
+      ctx.fillText(l, pad, y);
+      y += Math.round(titleSize * 1.22);
+    });
+
+    /* Manchet / citat */
+    y += 28;
+    ctx.fillStyle = accent;
+    ctx.fillRect(pad, y - 30, 5, Math.min(260, wrapLines(ctx, inpQuote.value, W - pad * 2 - 36).length * 46));
+    ctx.fillStyle = sub;
+    ctx.font = "400 33px Georgia, serif";
+    var qLines = wrapLines(ctx, inpQuote.value, W - pad * 2 - 36);
+    qLines.slice(0, fmt === "story" ? 8 : 5).forEach(function (l) {
+      ctx.fillText(l, pad + 28, y);
+      y += 47;
+    });
+
+    /* Bundkort med CTA */
+    var footY = H - (fmt === "story" ? 230 : 120);
+    ctx.strokeStyle = lineCol;
+    ctx.beginPath();
+    ctx.moveTo(pad, footY - 46);
+    ctx.lineTo(W - pad, footY - 46);
+    ctx.stroke();
+
+    var a = curArt();
+    ctx.fillStyle = ink;
+    ctx.font = "700 26px Inter, sans-serif";
+    ctx.fillText("Af " + (a.forfatter || "Jonas Håkansson") + "  ·  " + (a.min || 8) + " min læsning", pad, footY);
+    ctx.fillStyle = accent;
+    ctx.font = "800 26px Inter, sans-serif";
+    ctx.fillText(fmt === "story" ? "Tryk på linket her i Story — eller besøg nordlysco.dk/bio.html" : "Læs hele artiklen via link i bio → nordlysco.dk", pad, footY + 42);
+  }
+
+  function renderPostText() {
+    var a = curArt();
+    var title = inpTitle.value || a.titel || "";
+    var quote = inpQuote.value || a.manchet || "";
+    var tags = hashtagsFor(a);
+
+    if (currentPlat === "linkedin") {
+      preview.textContent =
+        title + "\n\n" +
+        quote + "\n\n" +
+        "I vores seneste " + String(a.kategori || "analyse").toLowerCase() + " på Nordlys & Co. gennemgår vi dokumentationen, tallene og de principielle spørgsmål bag sagen.\n\n" +
+        "Hvor mener du, grænsen eller ansvaret bør ligge? Del gerne dit perspektiv i kommentarsporet.\n\n" +
+        "Læs hele artiklen gratis uden betalingsmur (" + (a.min || 8) + " min læsning):\n" +
+        artUrl("linkedin") + "\n\n" +
+        tags;
+      tip.textContent = "LinkedIn-tip: De første 2 linjer før »… se mere« afgør klikraten. Brug enten det direkte artikellink (viser 1200×630 delekort) eller vedhæft 4:5 PNG-kortet ovenfor og læg linket i både opslag og første kommentar.";
+    } else if (currentPlat === "facebook") {
+      preview.textContent =
+        "»" + title + "«\n\n" +
+        quote + "\n\n" +
+        "Vi har samlet det dokumenterede overblik i en ny artikel på Nordlys & Co. — åben for alle uden betalingsmur.\n\n" +
+        "Hvad tænker du? Læs hele historien her og deltag i debatten:\n" +
+        artUrl("facebook");
+      tip.textContent = "Facebook-tip: Indsæt artikellinket, vent 2 sekunder til 1200×630 delekortet dukker op som forhåndsvisning, og publicér. Svar på de første kommentarer inden for 30 minutter — det løfter rækkevidden markant.";
+    } else {
+      preview.textContent =
+        title + "\n\n" +
+        quote + "\n\n" +
+        "Læs hele artiklen gratis (" + (a.min || 8) + " min) via linket i vores bio:\n" +
+        "→ nordlysco.dk/bio.html\n\n" +
+        "Del gerne opslaget i din Story, hvis flere bør læse med.\n\n" +
+        tags;
+      tip.textContent = "Instagram-tip: Download 1080×1350 (4:5) PNG-kortet til Feed og 1080×1920 (9:16) PNG-kortet til Story. I Story bruger du Instagrams »Link«-sticker med adressen: " + artUrl("instagram_story");
+    }
+  }
+
+  function loadSelectedArticle() {
+    var a = curArt();
+    inpKicker.value = a.kategori || "Nordlys & Co.";
+    inpTitle.value = a.titel || "";
+    inpQuote.value = a.manchet || "";
+    drawCard();
+    renderPostText();
+  }
+
+  sel.addEventListener("change", loadSelectedArticle);
+  [fmtSel, themeSel, inpKicker, inpTitle, inpQuote].forEach(function (el) {
+    el.addEventListener("input", function () { drawCard(); renderPostText(); });
+  });
+
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      currentPlat = b.getAttribute("data-plat");
+      renderPostText();
+    });
+  });
+
+  document.getElementById("dl-png").addEventListener("click", function () {
+    var a = curArt();
+    var slug = (String(a.url || "nordlys").match(/([a-z0-9-]+)\.html/) || [0, "nordlys"])[1];
+    var link = document.createElement("a");
+    link.download = slug + "-" + fmtSel.value + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+
+  document.getElementById("copy-post").addEventListener("click", function () {
+    navigator.clipboard.writeText(preview.textContent);
+    this.textContent = "Kopieret ✓";
+    var self = this;
+    setTimeout(function () { self.textContent = "Kopiér opslagstekst"; }, 2000);
+  });
+
+  document.getElementById("copy-utm").addEventListener("click", function () {
+    navigator.clipboard.writeText(artUrl(currentPlat));
+    this.textContent = "UTM-link kopieret ✓";
+    var self = this;
+    setTimeout(function () { self.textContent = "Kopiér kun UTM-link"; }, 2000);
+  });
+
+  loadSelectedArticle();
+});
+</script>
+</body>
+</html>

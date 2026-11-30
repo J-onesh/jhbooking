@@ -1,0 +1,161 @@
+# LOCKBOOK — Nordlys & Co. (Hovedregler & Redaktionel Logbog)
+
+**Senest opdateret:** 30. november 2026
+
+---
+
+## REGEL #1 (DEN FØRSTE OG UFRAVIGELIGE REGEL — GÆLDER VED HVER ENESTE VÆKNING)
+
+> **HVER ENESTE GANG DENNE AI VÆKKES — FLERE GANGE I LØBET AF ET 24-TIMERS DØGN — SKAL DEN ALLERFØRST SØGE EFTER DØGNETS MEST POTENTE, MEST OMTALTE OG STÆRKESTE NYHEDER.**
+>
+> Formålet er, at Nordlys & Co. hver eneste dag (og flere gange i døgnet) kan udvælge og producere skarpe nye artikler om de varmeste emner lige nu.
+>
+> Søgningen (`web_search`) **SKAL** hver gang dække disse **fire faste områder**:
+> 1. **Politik (*Politics*)** — valg, regeringskriser, magtopgør, retsstat, lovindgreb og store økonomiske/politiske skred.
+> 2. **Geografi & geopolitik (*Geographics*)** — grænser, krige, naturkræfter, jordskælv, havstrømme, klima og strategiske områder.
+> 3. **Menneskelige katastrofer (*Human catastrophes*)** — store ulykker, brande, bygningskollaps, epidemier, humanitære kriser og systemsvigt.
+> 4. **Mirakler & overlevelse (*All miracles*)** — mennesker reddet levende ud mod alle odds, uforklarlige hændelser, mirakuløs overlevelse og ekstraordinære videnskabelige/medicinske gennembrud.
+>
+> **Sådan udføres Regel #1 ved opstart:**
+> 1. Kør straks aktuelle nyhedssøgninger inden for alle fire kategorier.
+> 2. Præsentér de mest potente, mest omtalte historier kort og skarpt med kilder, så redaktøren kan vælge, hvilke artikler der skal produceres nu.
+> 3. Når en artikel produceres som simpel HTML i `articles/`, sørger forsidens separate minimaskine (`api/forside-maskine.php` + `assets/js/forside-maskine.js`) automatisk for at lægge den i begge forsidekarruseller (**på tværs** og **nedadgående**), mens forsidens annoncer styres separat i `assets/js/forside-annoncer.js`.
+
+---
+
+
+## 0. KORREKTUR — to gennemlæsninger er obligatorisk
+
+**Reglen, der gælder fra nu af og for alle fremtidige opslag:**
+
+> Intet uploades, før teksten er læst igennem **to gange** — én maskinelt og én med øjnene — og før fejlene står i rettelsesloggen nedenfor.
+
+| | Gennemlæsning | Udføres af | Krav |
+|---|---|---|---|
+| 1 | **Maskinel kontrol** | `python3 _korrektur.py <filer>` | Skal give **0 fund**. Exitkode 1 = upload forbudt. |
+| 2 | **Manuel læsning, ord for ord** | journalisten/agenten, højt | Hele brødteksten, manchet, rubrik, billedtekst, byline, kilder, kort og delekort-tekst. Ingen undtagelser for "korte" felter. |
+| 3 | Efter upload | `curl` af live-URL | Kontrollér at rettelsen faktisk er på serveren, og at byte-tallet matcher. |
+
+**Hvad gennemlæsning 1 dækker** (`_korrektur.py`, ligger i arbejdsområdet):
+- Kendte stavefejl og forkerte vendinger (bl.a. `praksisejer` → `praktisejer`, `lægere` → `læger`, `i følge` → `ifølge`, `passer ikke på …kriterier` → `opfylder ikke`).
+- Typografi: lige/engelske citationstegn (huset bruger »…«), ulige antal »«, bindestreg i talintervaller (`4-8` → `4–8`), dobbelt mellemrum, mellemrum før tegn, dobbelt tegnsætning.
+- Fordoblede ord ("at at", "som som") — kun i løbende tekst, så navigation ikke giver falske fund.
+- Kører både på HTML, XML og Markdown.
+
+**Hvad gennemlæsning 1 IKKE dækker** — og derfor kræver gennemlæsning 2:
+- **Ordfølge og sætningsbygning.** Eksempel fra 17.11.: en automatisk rettelse vendte ordstillingen til *"Halvdelen af kræftpatienterne ikke opfylder …"*. Regelsættet så intet; øjet gjorde.
+- **Faktafejl i tal og navne** (fx FYAM-undersøgelsens 666 deltagere / 505 gennemførte / 402 medlemmer).
+- **Meningsindhold** — om sætningen betyder dét, kilden siger.
+
+**Konsekvens:** reglen er nu skrevet ind som punkt 0, fordi den er den første ting, der skal tjekkes — ikke det sidste.
+
+---
+
+## 1. Rettelseslog (alle korrekturer, dateret)
+
+| Dato | Hvor | Fejl | Rettelse | Fanget af |
+|---|---|---|---|---|
+| 17.11.2026 | 7 filer (artikel, notat .md/.html) | `praksisejer` | `praktisejer` | **brugeren** |
+| 17.11.2026 | artikel | `Selskabet alles Lægehus A/S` (lille a) | `Selskabet Alles Lægehus A/S` | gennemlæsning 1+2 |
+| 17.11.2026 | artikel + notat | `Antal lægere, alder …` | `Antal læger, alder …` | gennemlæsning 1 |
+| 17.11.2026 | artikel + notat | `Halvdelen af kræftpatienterne passer ikke på kræftpakkernes kriterier` | `… opfylder ikke kræftpakkernes kriterier` | gennemlæsning 1 |
+| 17.11.2026 | artikel + notat | `ikke opfylder` (ordstilling ødelagt af første rettelse) | `opfylder ikke` | **gennemlæsning 2** |
+| 17.11.2026 | artikel | `402 yngre almenmedicinere gennemførte hele spørgeskemaet` | `666 yngre almenmedicinere deltog og 505 gennemførte hele spørgeskemaet` (FYAM's eget talgrundlag) | gennemlæsning 2 + kilde |
+| 17.11.2026 | artikel | `mulighed for at arbejde under transport` (kildens forkortelse, uforståelig for læseren) | `mulighed for at arbejde i en praksisbus på vej til og fra arbejde` | gennemlæsning 2 + kilde (Ugeskriftet/FYAM) |
+| 17.11.2026 | artikel | `tilbage og blev frataget retten til …` (tempusspring) | `tilbage og mistede retten til …` | gennemlæsning 2 |
+| 17.11.2026 | artikel | `spinkle men peger` (manglende komma) | `spinkle, men peger` | gennemlæsning 1 |
+| 17.11.2026 | artikel | `Fortællingen om »lægerne holder op …« holder kun halvt` (manglende ledsætningskomma) | `Fortællingen om, at »…«, holder kun halvt` | gennemlæsning 2 |
+| 17.11.2026 | artikel | `dækkede 3.141 PLO-lægere en kapacitet` | `dækkede 3.141 PLO-lægere kapaciteten` | gennemlæsning 2 |
+| 17.11.2026 | artikel | `i Lemvig 33 pct. 60 pct. af alle praksis …` (to sætninger smeltet sammen) | `i Lemvig 33 pct. Landsplan havde 60 pct. …` | **gennemlæsning 2** |
+| 17.11.2026 | artikel | `behandlinger, patienter og tidligere ansatte ikke mente` (mangler `som`) | `behandlinger, som patienter og tidligere ansatte ikke mente` | gennemlæsning 2 |
+| 17.11.2026 | artikel | `derefter voksede til omkring 32 klinikker` (subjektsskred) | `derefter udvidede kæden til omkring 32 klinikker` | gennemlæsning 2 |
+| 17.11.2026 | artikel + notat | 9 citater i `”…”` blandet med husets `»…«` | alle ensrettet til `»…«` (21 par) | gennemlæsning 1 |
+| 17.11.2026 | artikel + notat | `4-8 pct.`, `62-63 mio.`, `2021-22`, `50-59 år`, `30-32`, `2025-2026` | tankestreg: `4–8`, `62–63`, `2021–22` osv. | gennemlæsning 1 |
+| 16.11.2026 | `styles.css` (hele sitet) | kicker-ikon vist som affaldstegn (`'\u0015A0'`) | `'\u25A0'` | teknisk test |
+
+**Status nu:** `_korrektur.py` giver **0 fund** på artikel, notat (.md/.html) og alle 8 offentlige HTML-sider + `rss.xml`. HTML-validering: 0 fejl, 0 uafsluttede tags.
+
+---
+
+## 2. Filsæt
+
+| Fil | Rolle | Størrelse |
+|---|---|---|
+| `artikel.html` | Selvstændig læsefil, minimal `<head>`, inline CSS + inline SVG | 24 KB |
+| `artikel-server.html` | Deploy-version med fuld `<head>` inkl. OG-billede og JSON-LD | 26 KB |
+| `articles/alles-laegehus-lagemangel-2026.html` | Deploy-mål = **byte-identisk** med `artikel-server.html` | 26.769 B |
+| `assets/js/articles-index.js` | Søgeindeks, posten øverst | 9,4 KB |
+| `assets/js/meta-artikler.js` | Redaktionel metadata, dato 2026-11-16, tid 23:55 | 22 KB |
+| `assets/js/emner.js` | Emnedata til dropdowns, posten i `samfund` + `erhverv` | 7,5 KB |
+| `rss.xml` | 31 items, nyt item øverst | 15,8 KB |
+| `sitemap.xml` | 47 URL'er | 5,2 KB |
+| `emne-samfund.html` / `emne-erhverv.html` | **Statisk håndskrevne** emnelister — kortet er indsat øverst | 18,6 / 18,2 KB |
+| `assets/img/alles-laegehus-2026/lagedaekning.jpg` (+ `1600/`) | Forsidekort 800×447, stor 1376×768 | 37 / 97 KB |
+| `assets/img/del/alles-laegehus-lagemangel-2026.jpg` | OG-delekort 1200×630 | 82 KB |
+| `deploy-live-2026-11-17.zip` | Komplet deploy-pakke, 20 filer | 322.596 B |
+| `research-notat-alles-laegehus.md` / `.html` | Kildenotat med dokumentationsstatus og åbne spor | 27,5 / 34 KB |
+| `LOCKBOOK.md`, `publiceringsnoter.md`, `SÅDAN-LÆGGER-DU-DET-OP.md` | Dokumentation | — |
+
+---
+
+## 3. Design-tokens (arvet fra Nordlys & Co.)
+
+- `--red:#84161c`, `--dark:#630f14`, `--gold:#c8981e`, `--ink:#111317`, `--paper:#f2f3f5`
+- Brødtekst Georgia 17px/1.7 · UI Inter/Arial · grid `minmax(0,780px) 240px`, breakpoint 800px
+- Komponenter: `.top`, `.bar`, `.article`, `.kicker`, `.dek`, `.byline`, `.graphic`, `.caption`, `.credit`, `.fact`, `.ai`, `.sources`, `.sidebar`, `.footer`
+- **Ingen eksterne resurser i artiklen.** Illustrationen er inline SVG, forsidebilledet er lokal JPG.
+- Typografi: citationstegn **»…«** (ikke `"…"` eller `”…”`), talinterval med **tankestreg** (`4–8`), `pct.`, `mio. kr.`, `bl.a.`, `f.eks.`, `osv.` altid med punktum.
+
+---
+
+## 4. Integration — hvordan den er skruet sammen
+
+1. **Nyhedsstrømmen** trækker de syv nyeste historier. Notatet har `dato: "2026-11-16"`, `tid: "23:55"` og står som **nr. 2** i strømmen (efter Iran-historien 17.11. 04:15).
+2. **Søgeindekset** (`articles-index.js`) har posten øverst med et bredt tag-sæt.
+3. **Metadata** (`meta-artikler.js`) har `billede`, `alt`, `manchet` og `emner: ["samfund","erhverv","journalistik"]` — kun eksisterende emneord.
+4. **Emnesiderne er statisk HTML.** `emner.js` styrer kun dropdowns (`slice(0,6)`); kortene skal indsættes direkte i `.emne-liste` pr. side. Kortet ligger nu øverst i `emne-samfund.html` (6 kort) og `emne-erhverv.html` (5 kort).
+5. **RSS og sitemap** er opdateret.
+6. **Ingen `pin`/`pinPool`** — notatet kaprer ikke pladserne 3, 6 og 9. Skal det markedsføres som "Politisk fokus", tilføjes `pinPool: "politik"`.
+7. **Cache-token:** alle 8 sider peger på `?v=20261117f`. Nødvendigt, fordi assets har `max-age=2592000`, mens HTML er `no-cache`.
+
+---
+
+## 5. Redaktionelle valg (skal ikke ændres uden videre)
+
+1. **Skelnen mellem dokumenteret og ikke-dokumenteret er bærende.** Der findes ikke offentlig dansk dokumentation for patientskade i koncernklinikker.
+2. **Operation X ≠ DR Kontant** — præciseret i teksten.
+3. **PLO's "uden fast læge"-tal bruges ikke som fastslået størrelse**; modargumentet står i teksten.
+4. **Audit-forbeholdet står:** de fleste afviste henvisninger er "efter bogen", så ansvaret flyttes til kriterierne.
+5. **Ingen kilder er interviewet.** Det står i kreditboks og redaktionel note.
+
+---
+
+## 6. Tjek udført 17.11.2026
+
+- **Korrektur, gennemlæsning 1:** `_korrektur.py` → **0 fund** på 16 filer.
+- **Korrektur, gennemlæsning 2:** hele brødteksten læst to gange; 12 rettelser, heraf 1 selvskabt ordstillingsfejl og 3 fakta-/forståelsesfejl (FYAM-tal, praksisbus, subjektsskred).
+- **HTML-validering** (`html.parser`): 0 fejl, 0 uafsluttede tags på alle HTML-filer.
+- **`artikel-server.html` = `articles/…html`:** byte-identiske, md5 `b1062062cbb4`.
+- **Live-verifikation:** artikel 200 / **26.769 B**; alle 12 rettelser bekræftet med `curl`.
+- **XML:** `rss.xml` 31 `<item>`, `sitemap.xml` 47 `<url>` — parser OK.
+- **Zip:** 20 filer, 322.596 B, ingen fil indeholder `praksisejer`.
+- **Mobil:** `scrollWidth` = viewport ved 360/390/412/980 px — intet overløb.
+
+---
+
+## 7. Åbne punkter
+
+- **Mobil på brugerens telefon:** hvis der stadig vises desktop-layout, er årsagen browserens **"Skrivebordsversion"** (Chrome Android ⋮ · Safari iPhone Aa · Samsung Internet ≡), ikke CSS. `(pointer:coarse)`-løsningen blev afprøvet og forkastet, fordi skalaen styres af viewport-meta.
+- **Serveren kan være nyere end spejlet.** Rækkefølgen er altid: hent live → patch live → upload → verificér.
+- **Rollback:** `rollback-predeploy-17-11-2026/` (12 filer) og `live-check/pre-deploy-backup/`.
+- **Faste forsidepladser** kræver én linje i `meta-artikler.js` (`pinPool`), hvis det ønskes.
+
+---
+
+## 8. Hvor filerne ligger
+
+**Server (FTP `ftp.simply.com:21`, passiv, webrod `/public_html/`):** 8 HTML-sider, `rss.xml`, `sitemap.xml`, `assets/js/{articles-index,meta-artikler,emner}.js`, `articles/alles-laegehus-lagemangel-2026.html`, 3 billeder.
+
+**Google Drive / Dropbox** (`Alles Lægehus - research-notat 16.11.2026`): `deploy-live-2026-11-17.zip`, `LOCKBOOK.md`, `publiceringsnoter.md`, `research-notat-alles-laegehus.md/.html`, `articles/…html`. Kun **én gyldig version** af hver fil; ældre kopier er i papirkurven.
+
+**Arbejdsområde:** `deploy/` (de 13 live-filer), `nordlys-alles-laegehus/` (sagspakken), `_korrektur.py` (korrekturkontrollen), `_deploy.py` (FTP-upload), `live-check/` (backup + screenshots).
