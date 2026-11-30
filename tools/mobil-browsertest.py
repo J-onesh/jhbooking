@@ -239,11 +239,18 @@ def main():
                     """(async () => {
                       window.scrollTo(0, 340);
                       window.dispatchEvent(new Event('scroll'));
-                      await new Promise(r => setTimeout(r, 250));
+                      await new Promise(r => setTimeout(r, 320));
                       const mast = document.querySelector('.masthead');
+                      const pil = document.getElementById('nl-top-pil');
+                      const swipe = document.getElementById('nl-swipe-banner');
+                      const pr = pil ? pil.getBoundingClientRect() : null;
                       return {
                         nlScrolled: document.body.classList.contains('nl-scrolled'),
                         mastHeightScrolled: mast ? Math.round(mast.getBoundingClientRect().height) : 0,
+                        pilSynlig: Boolean(pil && pil.classList.contains('synlig')),
+                        pilLeft: pr ? Math.round(pr.left) : -1,
+                        pilW: pr ? Math.round(pr.width) : 0,
+                        swipeSynligStraks: Boolean(swipe && swipe.classList.contains('synlig')),
                         scrollWidth: document.documentElement.scrollWidth,
                         innerWidth: window.innerWidth
                       };
@@ -252,11 +259,31 @@ def main():
                 print(f"[{label} · scrolled] {scrolled}")
                 if scrolled["mastHeightScrolled"] > 64:
                     fejl.append(f"{label}: STICKY HEADER IKKE KOMPAKT VED SCROLL ({scrolled['mastHeightScrolled']}px > 64px)")
+                if not scrolled["pilSynlig"] or scrolled["pilLeft"] > 40 or scrolled["pilW"] < 34:
+                    fejl.append(f"{label}: POPPER-PIL I VENSTRE HJØRNE MANGLER ({scrolled})")
+                if not scrolled["swipeSynligStraks"]:
+                    fejl.append(f"{label}: SUBTILT SWIPE-BANNER VISTES IKKE VED NEDAD-SCROLL")
+                if scrolled["scrollWidth"] > scrolled["innerWidth"] + 1:
+                    fejl.append(f"{label}: VANDRET OVERFLOW VED SCROLL ({scrolled['scrollWidth']} > {scrolled['innerWidth']})")
                 if screenshot_name:
                     shot2 = cdp.call("Page.captureScreenshot", {"format": "png"})
                     (out_dir / screenshot_name.replace(".png", "-scrolled.png")).write_bytes(base64.b64decode(shot2["data"]))
-                cdp.eval_js("window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll'));")
-                time.sleep(0.2)
+                after_fade = cdp.eval_js(
+                    """(async () => {
+                      await new Promise(r => setTimeout(r, 1500));
+                      const swipe = document.getElementById('nl-swipe-banner');
+                      const pil = document.getElementById('nl-top-pil');
+                      const faded = Boolean(swipe && !swipe.classList.contains('synlig'));
+                      if (pil) pil.click();
+                      await new Promise(r => setTimeout(r, 650));
+                      return { faded, topAfterClick: Math.round(window.scrollY || 0) };
+                    })()"""
+                )
+                print(f"[{label} · fade+pil-klik] {after_fade}")
+                if not after_fade["faded"]:
+                    fejl.append(f"{label}: SWIPE-BANNER FORSVANDT IKKE EFTER ~1,5 SEK.")
+                if after_fade["topAfterClick"] > 8:
+                    fejl.append(f"{label}: POPPER-PIL KØRTE IKKE SIDEN OP TIL TOPPEN (scrollY={after_fade['topAfterClick']})")
 
             if test_menu:
                 menu_h = cdp.eval_js(

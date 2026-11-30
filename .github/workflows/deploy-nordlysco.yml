@@ -318,6 +318,7 @@ jobs:
             "https://nordlysco.dk/assets/css/broadsheet.css" \
             "https://nordlysco.dk/assets/js/samtykke.js" \
             "https://nordlysco.dk/assets/js/main.js" \
+            "https://nordlysco.dk/assets/js/edition-nav.js" \
             "https://nordlysco.dk/assets/js/vaekst-config.js" \
             "https://nordlysco.dk/assets/js/vaekst.js" \
             "https://nordlysco.dk/assets/js/kilder.js" \

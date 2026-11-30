@@ -375,8 +375,200 @@ else window.addEventListener("load", initNordlysMain, { once: true });
   }
   if (window.NORDLYS_VAEKST) { indlaesVaekst(); return; }
   var c = document.createElement('script');
-  c.src = base + 'assets/js/vaekst-config.js?v=20261130a';
+  c.src = base + 'assets/js/vaekst-config.js?v=20261130e';
   c.setAttribute('data-cookieconsent', 'ignore');
   c.onload = indlaesVaekst;
   document.head.appendChild(c);
 })();
+
+/* ---------- Nordlys & Co.: Popper-pil (op til toppen) + subtilt swipe-banner + swipe-loader ---------- */
+(function () {
+  var deep = /\/articles\//.test(location.pathname);
+  var base = deep ? '../' : '';
+  var path = location.pathname || '';
+  var inArticles = /\/articles\/[^/]+$/.test(path);
+  var isFront = !inArticles && (/\/$/.test(path) || /\/index\.html$/.test(path));
+
+  /* 1. Sørg for at edition-data.js + edition-nav.js altid kører (også før cookie-accept og på ældre artikler) */
+  function indlaesSwipeNav() {
+    if (window.__nordlysSwipeNav) return;
+    var nav = document.createElement('script');
+    nav.src = base + 'assets/js/edition-nav.js?v=20261130e';
+    nav.setAttribute('data-cookieconsent', 'ignore');
+    document.head.appendChild(nav);
+  }
+  if (inArticles || isFront) {
+    if (Array.isArray(window.NORDLYS_EDITION) && window.NORDLYS_EDITION.length) {
+      indlaesSwipeNav();
+    } else {
+      var ed = document.createElement('script');
+      ed.src = base + 'assets/js/edition-data.js?v=20261130e';
+      ed.setAttribute('data-cookieconsent', 'ignore');
+      ed.onload = indlaesSwipeNav;
+      document.head.appendChild(ed);
+    }
+  }
+
+  /* 2. Fallback-CSS hvis en side skulle mangle nyeste broadsheet.css i cache */
+  if (!document.getElementById('nl-flyder-stil')) {
+    var st = document.createElement('style');
+    st.id = 'nl-flyder-stil';
+    st.textContent =
+      '.nl-top-pil{position:fixed;left:.85rem;bottom:var(--nl-pil-bund,calc(.95rem + env(safe-area-inset-bottom,0px)));z-index:8850;width:42px;height:42px;border-radius:999px;border:1.5px solid rgba(200,16,46,.86);background:rgba(17,19,23,.92);color:#fff;box-shadow:0 8px 22px rgba(17,19,23,.26),0 0 0 2px rgba(255,254,250,.72);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translate3d(0,14px,0) scale(.74);pointer-events:none;transition:opacity .24s ease,visibility .24s ease,transform .34s cubic-bezier(.22,1.34,.36,1),bottom .22s ease,background-color .16s ease}' +
+      '.nl-top-pil.synlig{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);pointer-events:auto}' +
+      '.nl-top-pil:hover{background:#c8102e;border-color:#c8102e}' +
+      '.nl-top-pil svg{width:19px;height:19px;display:block}' +
+      '.nl-swipe-banner{position:fixed;top:var(--nl-swipe-top,4.1rem);left:50%;z-index:8840;width:max-content;max-width:calc(100vw - 1.4rem);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.4rem .82rem;border-radius:999px;background:rgba(17,19,23,.76);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(17,19,23,.18);color:rgba(255,254,250,.96);font:600 .72rem/1.28 var(--sans,system-ui,sans-serif);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate3d(-50%,-8px,0);transition:opacity .3s ease,visibility .3s ease,transform .3s ease}' +
+      '.nl-swipe-banner.synlig{opacity:.84;visibility:visible;transform:translate3d(-50%,0,0)}' +
+      '.nl-swipe-banner .nl-swipe-pil{color:#ff6b81;font-weight:900;font-size:.82rem;line-height:1;flex:0 0 auto}';
+    document.head.appendChild(st);
+  }
+
+  var SPROG = {
+    da: {
+      opAria: 'Op til toppen',
+      swipeTekst: 'Stryg til højre eller venstre for at skifte mellem artikler'
+    },
+    sv: {
+      opAria: 'Upp till toppen',
+      swipeTekst: 'Svep åt höger eller vänster för att bläddra mellan artiklar'
+    },
+    en: {
+      opAria: 'Back to top',
+      swipeTekst: 'Swipe left or right to flip between articles'
+    },
+    no: {
+      opAria: 'Opp til toppen',
+      swipeTekst: 'Sveip til høyre eller venstre for å bla mellom artikler'
+    }
+  };
+  function sprogData() {
+    var l = String(window.nordlysLang || document.documentElement.lang || 'da').slice(0, 2).toLowerCase();
+    return SPROG[l] || SPROG.da;
+  }
+
+  function monterFlydere() {
+    if (!document.body || document.getElementById('nl-top-pil')) return;
+
+    /* A) Popper-pil i venstre hjørne -> op til toppen / headeren */
+    var pil = document.createElement('button');
+    pil.type = 'button';
+    pil.id = 'nl-top-pil';
+    pil.className = 'nl-top-pil';
+    pil.setAttribute('data-no-i18n', '1');
+    pil.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M6.5 4.5h11"/>' +
+        '<path d="M12 20V8.5"/>' +
+        '<path d="m6.8 13.5 5.2-5.2 5.2 5.2"/>' +
+      '</svg>';
+    document.body.appendChild(pil);
+
+    /* B) Subtilt swipe-banner (~1,5 sek. ved nedad-scroll på forside og artikler) */
+    var banner = null;
+    var bannerTekstEl = null;
+    if (inArticles || isFront) {
+      banner = document.createElement('div');
+      banner.id = 'nl-swipe-banner';
+      banner.className = 'nl-swipe-banner';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      banner.setAttribute('data-no-i18n', '1');
+      banner.innerHTML =
+        '<span class="nl-swipe-pil nl-swipe-pil-v" aria-hidden="true">←</span>' +
+        '<span class="nl-swipe-tekst"></span>' +
+        '<span class="nl-swipe-pil nl-swipe-pil-h" aria-hidden="true">→</span>';
+      bannerTekstEl = banner.querySelector('.nl-swipe-tekst');
+      document.body.appendChild(banner);
+    }
+
+    function synkSprog() {
+      var d = sprogData();
+      pil.setAttribute('aria-label', d.opAria);
+      pil.setAttribute('title', d.opAria);
+      if (bannerTekstEl) bannerTekstEl.textContent = d.swipeTekst;
+    }
+    synkSprog();
+    document.addEventListener('nordlys:lang', synkSprog);
+
+    /* Hold popper-pilen fri af samtykkebjælken (#samtykke), hvis den stadig er åben */
+    function synkPilBund() {
+      var sam = document.getElementById('samtykke');
+      if (sam && sam.offsetHeight > 0) {
+        var r = sam.getBoundingClientRect();
+        var fri = Math.max(16, Math.round(window.innerHeight - r.top + 10));
+        pil.style.setProperty('--nl-pil-bund', fri + 'px');
+      } else {
+        pil.style.removeProperty('--nl-pil-bund');
+      }
+    }
+
+    pil.addEventListener('click', function () {
+      var reduce = false;
+      try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    var sidstY = window.scrollY || window.pageYOffset || 0;
+    var vistPaaSiden = false;
+    var sidstVistTid = 0;
+    var skjulTimer = null;
+
+    function visSwipeKortvarigt() {
+      if (!banner) return;
+      try {
+        if (sessionStorage.getItem('nordlys:swiped-known') === '1') return;
+      } catch (_) {}
+      var mast = document.querySelector('.masthead');
+      if (mast) {
+        var mr = mast.getBoundingClientRect();
+        if (mr.bottom > 0) {
+          banner.style.setProperty('--nl-swipe-top', Math.round(mr.bottom + 10) + 'px');
+        }
+      }
+      banner.classList.add('synlig');
+      vistPaaSiden = true;
+      sidstVistTid = Date.now();
+      if (skjulTimer) clearTimeout(skjulTimer);
+      skjulTimer = setTimeout(function () {
+        banner.classList.remove('synlig');
+      }, 1550);
+    }
+
+    function vedScroll() {
+      var nuY = window.scrollY || window.pageYOffset || 0;
+      var dy = nuY - sidstY;
+
+      /* Popper-pil vises i nederste venstre hjørne når man er scrollet lidt ned */
+      if (nuY > 240) {
+        synkPilBund();
+        pil.classList.add('synlig');
+      } else {
+        pil.classList.remove('synlig');
+      }
+
+      /* Hvis man scroller helt tilbage til toppen efter >45 sek., må tippet vises én gang til */
+      if (nuY < 20 && vistPaaSiden && Date.now() - sidstVistTid > 45000) {
+        vistPaaSiden = false;
+      }
+
+      /* Ved nedad-scroll vises det subtile swipe-banner i ca. 1,5 sekund */
+      if (banner && !vistPaaSiden && dy > 6 && nuY > 105) {
+        visSwipeKortvarigt();
+      }
+
+      sidstY = nuY;
+    }
+
+    vedScroll();
+    window.addEventListener('scroll', vedScroll, { passive: true });
+    window.addEventListener('resize', synkPilBund, { passive: true });
+    document.addEventListener('nordlys:consent', function () {
+      setTimeout(synkPilBund, 60);
+    });
+  }
+
+  if (document.body) monterFlydere();
+  else document.addEventListener('DOMContentLoaded', monterFlydere, { once: true });
+})();
+
