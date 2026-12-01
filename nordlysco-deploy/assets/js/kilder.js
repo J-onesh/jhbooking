@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var KILDER = {
+    'assets/img/us-and-them-2026/movia-bus-vesterbrogade.jpg': 'Foto: Leif Jørgensen · CC BY-SA 4.0',
     'assets/img/bill-burr-2026/bill-burr-mikrofon.jpg': 'Foto: Gage Skidmore · CC BY-SA 2.0',
     'assets/img/karachi-redning-2026/shahrah-e-faisal-karachi.jpg': 'Foto: کراچی (srsly) · CC BY-SA 2.0',
     'assets/img/nepal-tunnel-2026/vandkrafttunnel-rasuwa-nepal.jpg': 'Foto: Nirmal Dulal · CC BY-SA 3.0',

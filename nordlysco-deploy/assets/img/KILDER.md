@@ -143,3 +143,21 @@ Alle fotografier anvendt i artiklerne er hentet fra Wikimedia Commons med verifi
 4. **`delekort-1200x630.jpg`** (1200×630 Open Graph / SoMe-delekort)
    - Indeholder beskåret udsnit af `bill-burr-mikrofon.jpg` med indlejret fotograf- og licenskredit (`Foto: Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)`) direkte på kortet.
 
+## `assets/img/us-and-them-2026/` (`articles/us-and-them-danmark-klogere-end-busreklamer-2026.html` — Leder)
+
+1. **`movia-bus-vesterbrogade.jpg`** (1280×720, proportional 16:9-beskæring uden strækning)
+   - **Originalfil:** `File:Movia_bus_line_7A_on_Vesterbrogade_05.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Movia_bus_line_7A_on_Vesterbrogade_05.jpg
+   - **Fotograf:** Leif Jørgensen (`User:Dannebrog_Spy`)
+   - **Optagedato:** 6. juni 2022
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`) — https://creativecommons.org/licenses/by-sa/4.0/
+2. **`folketingssalen-christiansborg.jpg`** (1280×854, proportional 3:2-beskæring uden strækning)
+   - **Originalfil:** `File:Folketingssalen_2018a.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Folketingssalen_2018a.jpg
+   - **Fotograf:** Antony-22
+   - **Optagedato:** 27. maj 2018
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`) — https://creativecommons.org/licenses/by-sa/4.0/
+3. **`delekort-1200x630.jpg`** (1200×630 Open Graph / SoMe-delekort)
+   - Indeholder proportionalt beskåret udsnit af `movia-bus-vesterbrogade.jpg` med indlejret fotograf- og licenskredit (`Foto: Leif Jørgensen / Wikimedia Commons (CC BY-SA 4.0)`) direkte på kortet.
+
+

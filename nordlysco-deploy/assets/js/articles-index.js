@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
+    "cat": "Leder · Samfund & Demokrati",
+    "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+    "tags": "us and them pink floyd danmark klogere busreklamer dansk folkeparti dyrene dyrevelfærd partistøtte os og dem retorik kasper møller hansen søren søndergaard folketinget christiansborg leder kommentar debat samfund demokrati"
+  },
+  {
     "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
     "cat": "Udland & Mirakler · Reportage",
     "url": "articles/54-timer-under-ruinerne-karachi-2026.html",

@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
+    "category": "Leder · Samfund & Demokrati",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "us-and-them-2026/movia-bus-vesterbrogade.jpg",
+    "alt": "Københavnsk Movia-linje 7A på Vesterbrogade mellem etageejendomme og cyklister",
+    "deck": "Fra os-og-dem-retorik til partier, der tapetserer bybusser med løftet om at holde af dyr, undervurderer Christiansborg ofte vælgerne. Selvfølgelig går næsten alle ind for dyrevelfærd, men en selvfølgelighed på en busbagende er hverken politik eller et gyldigt argument.",
+    "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+    "time": "21:15"
+  },
+  {
     "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
     "category": "Udland & Mirakler · Reportage",
     "date": "2026-11-30",

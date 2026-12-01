@@ -83,6 +83,29 @@
         d: 'Et skred av breis, smeltevann og kampestein forseglet 26. august 2026 vannkrafttunnelen ved Upper Trishuli-3A med en 50–60 meter tykk gjørmepropp. På tiende døgn svarte en hvisking plutselig inne fra fjellet. Redningen sjokkerte selv erfarne fjellredningsfolk.',
         k: 'Utland & Mirakler · Bakgrunn'
       }
+    },
+
+    'us-and-them-danmark-klogere-end-busreklamer-2026': {
+      da: {
+        t: '»Us and Them«: Danmark er klogere end banale busreklamer',
+        d: 'Fra os-og-dem-retorik til partier, der tapetserer bybusser med løftet om at holde af dyr, undervurderer Christiansborg ofte vælgerne. Selvfølgelig går næsten alle ind for dyrevelfærd, men en selvfølgelighed på en busbagende er hverken politik eller et gyldigt argument.',
+        k: 'Leder · Samfund & Demokrati'
+      },
+      sv: {
+        t: '»Us and Them«: Danmark är klokare än banala bussreklamer',
+        d: 'Från vi-och-dem-retorik till partier som tapetserar stadsbussar med löftet att tycka om djur underskattar Christiansborg ofta väljarna. Självklart står nästan alla bakom djurskydd, men en självklarhet på en bussbakdel är varken politik eller ett giltigt argument.',
+        k: 'Ledare · Samhälle & Demokrati'
+      },
+      en: {
+        t: '“Us and Them”: Denmark is wiser than banal bus ads',
+        d: 'From us-and-them rhetoric to parties plastering city buses with pledges that they care about animals, Christiansborg routinely underestimates voters. Almost everyone supports animal welfare, of course, but a truism on the back of a bus is neither policy nor an argument.',
+        k: 'Editorial · Society & Democracy'
+      },
+      no: {
+        t: '«Us and Them»: Danmark er klokere enn banale bussreklamer',
+        d: 'Fra oss-og-dem-retorikk til partier som tapetserer bybusser med løftet om å være glad i dyr, undervurderer Christiansborg ofte velgerne. Selvsagt går nesten alle inn for dyrevelferd, men en selvfølgelighet bak på en buss er verken politikk eller et gyldig argument.',
+        k: 'Leder · Samfunn & Demokrati'
+      }
     }
   };
 
@@ -463,6 +486,108 @@
           '</ul>'
         ].join('\n')
       }
+    },
+
+    'us-and-them-danmark-klogere-end-busreklamer-2026': {
+      sv: {
+        heroAlt: 'Köpenhamnsk Movia-linje 7A på Vesterbrogade mellan hyreshus och cyklister',
+        heroCap: 'Stadsbussarna i gatubilden har i åratal använts som rullande reklampelare för politiska enfrågeslogans som nästan ingen kan säga emot. Arkivfoto från Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskuren).',
+        bodyHtml: [
+          '<p><em>Ledare. Texten ger uttryck för redaktionens hållning.</em></p>',
+          '<p>När Pink Floyd 1973 gav ut »Us and Them« på albumet <em>The Dark Side of the Moon</em> satte Roger Waters och Richard Wright ton till maktens äldsta hantverk: konsten att dra ett kritstreck mellan helt vanliga människor och få dem att tro att grannen på andra sidan är fienden.</p>',
+          '<h2>En sång om klyftor</h2>',
+          '<p>Mer än ett halvt sekel senare lever receptet vidare i dansk politik. Varje gång ett komplicerat samhällsproblem pressas in i en rå berättelse om »vi« och »dem« bygger man inte ett starkare land. Man ber bara medborgarna att se ned på hela befolkningsgrupper i stället för att kräva dokumenterade lösningar.</p>',
+          '<p>Men i Danmark är vi klokare än så. De allra flesta danskar möter dagligen kollegor, grannar, hantverkare och sjuksköterskor oavsett bakgrund utan att hetsas upp av förenklade fiendebilder. Vi behöver inte nöja oss med billig retorik som gör medmänniskor till statister i en evig värderingsstrid.</p>',
+          '<p>När ett parti talar ned till bestämda befolkningsgrupper på förmiddagen och målar glansbilder på eftermiddagen urholkas tilliten till det offentliga samtalet. Väljarna märker snabbt att konflikten sällan löser ett enda problem i sjukvården, skolan eller rättsstaten, utan främst tjänar nästa opinionsmätning.</p>',
+          '<h2>Reklamen bak på bussen</h2>',
+          '<p>Samma underskattning av väljarna syns när den hårda uppdelningen plötsligt kläs i ofarlig trevnad. Många minns en bussreklam från Dansk Folkeparti där hela budskapet i praktiken löd att partiet står på djurens sida. Tanken infinner sig direkt vid hållplatsen: Det gör jag också — men jag röstar inte på Dansk Folkeparti för det.</p>',
+          '<p>Greppet är långt ifrån slumpmässigt. När valforskaren Kasper Møller Hansen vid Köpenhamns universitet i <em>Berlingske</em> granskade partiernas annonsutgifter var Dansk Folkeparti Folketingets klart mest annonserande parti med kampanjer på tåg, affischer och stadsbussar om bland annat djurskydd och äldremat. Partiets egen Søren Søndergaard kallade öppet linjen för en »feelgoodkampanj«.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="Folketingssalen på Christiansborg sedd uppifrån med talarstolen och ledamöternas platser">',
+          '<figcaption>I Folketingssalen på Christiansborg har avståndet mellan bussreklamernas löften och den konkreta lagstiftningen flera gånger påtalats — bland annat under debatten om långa djurtransporter riksdagsåret 2018–19. Foto: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskuren).</figcaption>',
+          '</figure>',
+          '<h2>Känslor på skattebetalarnas nota</h2>',
+          '<p>Även i själva Folketingssalen har motsägelsen väckt uppmärksamhet. Under första behandlingen av beslutsförslag B 66 om långa djurtransporter 2018–19 påpekades det direkt från talarstolen att kattungar på Dansk Folkepartis bussreklamer klingar ihåligt när man samtidigt röstar om skarpa tidsgränser för transporter inom EU.</p>',
+          '<p>För vem står egentligen i morgonregnet vid en dansk busshållplats och hoppas att hundar, katter eller kalvar ska ha ett eländigt liv? Nästan ingen. Man kunde lika gärna köpa bakstammen på linje 7A och med versaler förkunna att partiet går in för frisk luft och nybakat morgonbröd på söndagar.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort förklarat: Banalitetens politiska kalkyl</h4>',
+          '<p>Danska partier får årligen offentligt partistöd per avgiven röst utan krav på utredningsarbete eller lagförberedelse. När pengarna läggs på rullande självklarheter i gatubilden blandas vanlig mänsklig anständighet medvetet ihop med partipolitiskt stöd.</p>',
+          '</aside>',
+          '<h2>Väljarna genomskådar tricket</h2>',
+          '<p>Summa summarum är mekanismen lätt att genomskåda: När ett parti försöker skörda röster på en självklarhet som nästan varje medborgare kan känna igen sig i liknar det ett försök till billigt köpta röster — dessutom betalt med väljarnas egna skattekronor via partistödet.</p>',
+          '<p>Just därför är fri och oberoende journalistik med öppna, korsrefererade källor så avgörande i en tid av skarp politisk marknadsföring. När reklambyråerna krymper komplexa lagförslag till tre vänliga ord på en bussruta är det pressens uppgift att öppna utskottsbetänkandena, granska omröstningarna och visa vad som faktiskt står på raderna under.</p>',
+          '<p>Att tycka om djur är vanlig anständighet, inte ett partiprogram och absolut ingen fribiljett till att sälja resten av butiken med klyftor mellan befolkningsgrupper. Den danska demokratin är starkast när vi insisterar på källor, nyanser och sakliga argument — och låter de banala bussreklamerna rulla vidare utan vår röst.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): »Us and Them« (text av Roger Waters, musik av Richard Wright), utgiven på <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24 januari 2017): <em>DF er det mest annoncerende parti</em> — intervju med valforskaren Kasper Møller Hansen (Köpenhamns universitet) och folketingsledamoten Søren Søndergaard (DF). · <strong>Folketingets forhandlinger</strong> (31 januari 2019): 1:a behandlingen av beslutsförslag nr B 66 om långa djurtransporter, samlingen 2018–19, ft.dk.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Copenhagen Movia bus route 7A on Vesterbrogade between apartment buildings and cyclists',
+        heroCap: 'For years, city buses in Denmark have served as rolling billboards for single-line political slogans almost nobody could possibly disagree with. File photo from Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (cropped).',
+        bodyHtml: [
+          '<p><em>Editorial. This column expresses the view of the editorial board.</em></p>',
+          '<p>When Pink Floyd released “Us and Them” on <em>The Dark Side of the Moon</em> in 1973, Roger Waters and Richard Wright set music to power’s oldest craft: drawing a chalk line between ordinary people and convincing them that the neighbour on the other side is the enemy.</p>',
+          '<h2>A song about division</h2>',
+          '<p>More than half a century later, that formula remains alive in Danish politics. Every time a complex civic challenge is squeezed into a crude tale of “us” and “them”, nobody builds a stronger country. Voters are merely asked to look down on entire groups of fellow citizens instead of demanding documented solutions.</p>',
+          '<p>Yet Denmark is wiser than that. Most Danes work alongside colleagues, neighbours, tradespeople and nurses of every background each day without falling for caricatured enemies. We do not need to settle for cheap rhetoric that turns fellow residents into props in a permanent culture war.</p>',
+          '<p>When a party talks down to specific communities in the morning and hands out feel-good postcards in the afternoon, public trust erodes. Citizens quickly notice that manufactured division rarely fixes a single hospital ward, classroom or courtroom — it mostly serves the next opinion poll.</p>',
+          '<h2>The slogan on the bus</h2>',
+          '<p>The same underestimation of voters appears when hard division is suddenly wrapped in cosy, harmless warmth. Many Danes will recall a bus advertisement from the Danish People’s Party (Dansk Folkeparti) whose entire message boiled down to being in favour of animals. Standing at the bus stop, one thought immediately springs to mind: So am I — yet I am not in favour of the Danish People’s Party.</p>',
+          '<p>That tactic is anything but accidental. When election researcher Kasper Møller Hansen of the University of Copenhagen examined party ad spending in <em>Berlingske</em>, the Danish People’s Party stood out as parliament’s heaviest advertiser by far, plastering trains, billboards and city buses with campaigns on animal welfare and elderly meals. Party MP Søren Søndergaard openly described the approach as a “feel-good campaign”.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="The chamber of the Danish Parliament, Folketinget, at Christiansborg Palace in Copenhagen">',
+          '<figcaption>Inside the chamber of Folketinget at Christiansborg Palace, lawmakers have repeatedly pointed out the gap between feel-good bus slogans and actual parliamentary votes — including during the 2018–19 debate on long-distance animal transport. Photo: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (cropped).</figcaption>',
+          '</figure>',
+          '<h2>Sentiment on the public tab</h2>',
+          '<p>Even from the rostrum of Folketinget itself, the contradiction drew sharp remarks. During the first reading of parliamentary motion B 66 on long-distance livestock transport in the 2018–19 session, speakers noted directly that kittens on Danish People’s Party bus ads ring hollow when parliament actually votes on strict transport limits inside the EU.</p>',
+          '<p>After all, who stands in the Tuesday morning rain at a Danish bus stop hoping that dogs, cats or calves have a miserable day? Virtually nobody. A party might just as well rent the back of bus 7A to announce in bold capitals that it strongly supports fresh air and warm Sunday rolls.</p>',
+          '<aside class="faktaboks">',
+          '<h4>In brief: The arithmetic of political banality</h4>',
+          '<p>Danish parties receive annual tax-funded state subsidies per vote cast, with no obligation to spend the money on policy research or legislative drafting. Turning those public funds into rolling truisms deliberately blurs the line between basic human decency and partisan endorsement.</p>',
+          '</aside>',
+          '<h2>Voters see through the trick</h2>',
+          '<p>Summa summarum, the mechanism is transparent: trying to harvest ballots with a truism that virtually every citizen already recognises in themselves looks suspiciously like trying to buy cheap votes — paid for, ironically, with taxpayers’ own public party subsidies.</p>',
+          '<p>That is precisely why independent journalism built on open, cross-referenced sources matters when political marketing grows louder. When ad agencies shrink complex legislation into three friendly words on a bus window, a free press is there to open committee reports, check roll-call votes and show what is actually written underneath.</p>',
+          '<p>Caring about animals is basic decency, not a party platform — and certainly not a free pass to sell the rest of the shop’s divisive politics. Danish democracy is strongest when we insist on sources, nuance and real arguments, and let banal bus ads roll past without our vote.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): “Us and Them” (lyrics by Roger Waters, music by Richard Wright), <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24 January 2017): <em>DF er det mest annoncerende parti</em> — interview with Prof. Kasper Møller Hansen (University of Copenhagen) and MP Søren Søndergaard (DF) on bus, rail and outdoor ad spending. · <strong>Proceedings of Folketinget</strong> (31 January 2019): First reading of parliamentary motion B 66 on long-distance animal transport, 2018–19 session, ft.dk.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Københavnsk Movia-linje 7A på Vesterbrogade mellom bygårder og syklister',
+        heroCap: 'Bybussene i gatebildet er i årevis blitt brukt som rullende reklamesøyler for politiske enkeltslagord som nesten ingen kan være uenig i. Arkivfoto fra Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskåret).',
+        bodyHtml: [
+          '<p><em>Leder. Teksten gir uttrykk for redaksjonens holdning.</em></p>',
+          '<p>Da Pink Floyd i 1973 ga ut «Us and Them» på albumet <em>The Dark Side of the Moon</em>, satte Roger Waters og Richard Wright lyd på maktens eldste håndverk: kunsten å trekke en krittstrek mellom helt vanlige mennesker og innbille dem at naboen på den andre siden er fienden.</p>',
+          '<h2>En sang om skiller</h2>',
+          '<p>Mer enn et halvt århundre senere lever oppskriften videre i dansk politikk. Hver gang en komplisert samfunnsoppgave presses ned i en rå fortelling om «oss» og «dem», bygger man ikke et sterkere land. Man ber bare innbyggerne om å se ned på hele befolkningsgrupper i stedet for å kreve dokumenterte løsninger.</p>',
+          '<p>Men i Danmark er vi klokere enn det. De aller fleste dansker møter hver dag kolleger, naboer, håndverkere og sykepleiere på tvers av bakgrunn uten å la seg hisse opp av karikerte fiendebilder. Vi trenger ikke la oss avspise med billig retorikk som gjør medborgere til statister i en evig verdikamp.</p>',
+          '<p>Når et parti snakker ned til bestemte befolkningsgrupper om formiddagen og maler glansbilder om ettermiddagen, undergraves tilliten til den offentlige samtalen. Velgerne oppdager raskt at konflikten sjelden løser et eneste problem på sykehusene, i skolen eller i rettsstaten, men først og fremst tjener neste meningsmåling.</p>',
+          '<h2>Reklamen bak på bussen</h2>',
+          '<p>Den samme undervurderingen av velgerne viser seg når den harde oppdelingen plutselig pakkes inn i ufarlig kos. Mange vil huske en bussreklame fra Dansk Folkeparti der hele budskapet i praksis lød at partiet går inn for dyrene. Tanken melder seg umiddelbart på holdeplassen: Det gjør da jeg også — men jeg går ikke inn for Dansk Folkeparti av den grunn.</p>',
+          '<p>Grepet er langt fra tilfeldig. Da valgforsker Kasper Møller Hansen ved Københavns Universitet i <em>Berlingske</em> gjennomgikk partienes annonsebruk, var Dansk Folkeparti Folketingets suverent mest annonserende parti med kampanjer på tog, plakater og bybusser om blant annet dyrevelferd og eldremat. Partiets egen Søren Søndergaard kalte åpent linjen en «feelgoodkampanje».</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="Folketingssalen på Christiansborg sett ovenfra med talerstolen og representantenes plasser">',
+          '<figcaption>I Folketingssalen på Christiansborg er avstanden mellom bussreklamenes løfter og den konkrete lovgivningen flere ganger blitt påtalt — blant annet under forhandlingene om lange dyretransporter i sesjonen 2018–19. Foto: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskåret).</figcaption>',
+          '</figure>',
+          '<h2>Følelser på offentlig regning</h2>',
+          '<p>Også i selve Folketingssalen har selvmotsigelsen vakt oppsikt. Under førstegangsbehandlingen av beslutningsforslag B 66 om lange dyretransporter i folketingsåret 2018–19 ble det direkte bemerket fra talerstolen at kattunger på Dansk Folkepartis bussreklamer klinger hult når det samtidig skal stemmes over konkrete tidsgrenser i EU.</p>',
+          '<p>For hvem står egentlig i morgenregnet på en dansk bussholdeplass og ønsker at hunder, katter eller kalver skal ha et elendig liv? Nesten ingen. Man kunne like gjerne kjøpt bakenden på linje 7A og skrevet med store bokstaver at partiet går inn for frisk luft og varme rundstykker om søndagen.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort fortalt: Banalitetens politiske regnestykke</h4>',
+          '<p>Danske partier mottar hvert år offentlig partistøtte per avgitt stemme uten krav om utredningsarbeid eller lovforberedelse. Når midlene brukes på rullende selvfølgeligheter i bybildet, forveksles vanlig menneskelig anstendighet bevisst med partipolitisk støtte.</p>',
+          '</aside>',
+          '<h2>Velgerne gjennomskuer trikset</h2>',
+          '<p>Summa summarum er mekanismen lett å gjennomskue: Når et parti forsøker å høste stemmer på en selvfølgelighet som nesten alle borgere kjenner seg igjen i, minner det mistenkelig om et forsøk på billig kjøpte stemmer — attpåtil betalt med velgernes egne skattekroner gjennom partistøtten.</p>',
+          '<p>Nettopp derfor er fri og uavhengig journalistikk med åpne, kryssrefererte kilder så avgjørende i en tid med skarp politisk markedsføring. Når reklamebyråene reduserer komplekse lovforslag til tre vennlige ord på en bussrute, er det pressens oppgave å åpne komitéinnstillingene, sjekke voteringene og vise hva som faktisk står på linjene under.</p>',
+          '<p>Å være glad i dyr er vanlig anstendighet, ikke et partiprogram, og slett ikke et frikort til å selge resten av butikken med splittelse mellom befolkningsgrupper. Det danske folkestyret står sterkest når vi insisterer på kilder, nyanser og saklige argumenter — og lar de banale bussreklamene kjøre videre uten vår stemme.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): «Us and Them» (tekst av Roger Waters, musikk av Richard Wright), utgitt på <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24. januar 2017): <em>DF er det mest annoncerende parti</em> — intervju med valgforsker Kasper Møller Hansen (Københavns Universitet) og folketingsmedlem Søren Søndergaard (DF). · <strong>Folketingets forhandlinger</strong> (31. januar 2019): 1. behandling av beslutningsforslag nr. B 66 om lange dyretransporter, sesjonen 2018–19, ft.dk.</p>'
+        ].join('\n')
+      }
     }
   };
 
@@ -489,6 +614,8 @@
       'Kultur & Samfund': ['Kultur & Samhälle', 'Culture & Society', 'Kultur & Samfunn'],
       'Solstrålehistorien': ['Solskenshistorien', 'Daily Bright Spot', 'Solskinnshistorien'],
       'Udland & Mirakler': ['Utrikes & Mirakel', 'World & Miracles', 'Utland & Mirakler'],
+      'Samfund & Demokrati': ['Samhälle & Demokrati', 'Society & Democracy', 'Samfunn & Demokrati'],
+      'Leder': ['Ledare', 'Editorial', 'Leder'],
       'Mirakler': ['Mirakel', 'Miracles', 'Mirakler'],
       'Reportage': ['Reportage', 'Feature', 'Reportasje'],
       'Baggrund': ['Bakgrund', 'Background', 'Bakgrunn']

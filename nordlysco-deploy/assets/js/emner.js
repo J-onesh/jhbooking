@@ -42,6 +42,13 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+      "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Leder · Samfund & Demokrati"
+    },
+    {
       "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
       "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
       "dato": "2026-11-30",
@@ -382,6 +389,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "kronik-debat": [
+    {
+      "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+      "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Leder · Samfund & Demokrati"
+    },
     {
       "url": "articles/hertil-og-ikke-laengere.html",
       "titel": "Hertil og ikke længere",

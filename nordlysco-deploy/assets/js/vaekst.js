@@ -19,6 +19,7 @@
   var ADS = CFG.adsense || { enabled: true, client: "ca-pub-6886037267057484", autoAds: true, slots: {} };
   var ANA = CFG.analytics || {};
   var SOC = CFG.social || { linkedin: "https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449" };
+  var GFM_URL = CFG.gofundme || "https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder";
   var DEEP = location.pathname.indexOf("/articles/") !== -1;
   var BASE = DEEP ? "../" : "";
 
@@ -63,7 +64,9 @@
       cookiePrefs: "Cookievalg",
       footerFollow: "Følg med",
       igShareAria: "Del til Instagram / kopiér opslag",
-      nativeShareAria: "Del via telefonens apps"
+      nativeShareAria: "Del via telefonens apps",
+      gfmLead: "Vil du støtte uafhængig journalistik fra krydsrefererede kilder?",
+      gfmSub: "Støt via GoFundMe"
     },
     sv: {
       adLabel: "Annons",
@@ -104,7 +107,9 @@
       cookiePrefs: "Kakval",
       footerFollow: "Följ oss",
       igShareAria: "Dela till Instagram / kopiera inlägg",
-      nativeShareAria: "Dela via telefonens appar"
+      nativeShareAria: "Dela via telefonens appar",
+      gfmLead: "Vill du stötta oberoende journalistik från korsrefererade källor?",
+      gfmSub: "Stöd via GoFundMe"
     },
     en: {
       adLabel: "Advertisement",
@@ -145,7 +150,9 @@
       cookiePrefs: "Cookie settings",
       footerFollow: "Follow",
       igShareAria: "Share to Instagram / copy caption",
-      nativeShareAria: "Share via mobile apps"
+      nativeShareAria: "Share via mobile apps",
+      gfmLead: "Want to back independent journalism from cross-referenced sources?",
+      gfmSub: "Support on GoFundMe"
     },
     no: {
       adLabel: "Annonse",
@@ -186,7 +193,9 @@
       cookiePrefs: "Valg for informasjonskapsler",
       footerFollow: "Følg med",
       igShareAria: "Del til Instagram / kopier innlegg",
-      nativeShareAria: "Del via telefonens apper"
+      nativeShareAria: "Del via telefonens apper",
+      gfmLead: "Vil du støtte uavhengig journalistikk fra kryssrefererte kilder?",
+      gfmSub: "Støtt på GoFundMe"
     }
   };
   function tr(key) {
@@ -599,6 +608,16 @@
             '<label class="nl-growth-consent"><input type="checkbox" name="consent" style="margin-top:.15rem"> <a class="nl-priv-a" style="color:inherit;text-decoration:underline"></a></label>' +
             '<p class="nl-growth-msg" role="status" aria-live="polite"></p>' +
           '</form>' +
+        '</div>' +
+        '<div class="nl-gfm-bund-stribe">' +
+          '<span class="nl-gfm-bund-tekst" data-t="gfmLead"></span>' +
+          '<a class="nl-gfm-knap" href="' + GFM_URL + '" target="_blank" rel="noopener noreferrer">' +
+            '<svg class="nl-gfm-ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
+            '<span class="nl-gfm-tekst">' +
+              '<span class="nl-gfm-navn">GoFundMe</span>' +
+              '<span class="nl-gfm-under" data-t="gfmSub"></span>' +
+            '</span>' +
+          '</a>' +
         '</div>' +
         '<div class="nl-follow-strip"><strong data-t="followHeading"></strong></div>';
 

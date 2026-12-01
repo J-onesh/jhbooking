@@ -254,5 +254,18 @@ AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digita
    - Genereret i `1:1` til mobiler (`kbh-relief-mobil-1x1.{webp,jpg}`, `1080×1080`), `4:3` til tablets (`kbh-relief-tablet-4x3.{webp,jpg}`, `1440×1080`), `16:9` til computere (`kbh-relief-computer-16x9.{webp,jpg}`, `1920×1080`) og `16:9` UHD/QHD til store skærme og TV (`kbh-relief-tv-16x9.{webp,jpg}`, `2560×1440`).
    - Implementeret GPU-stabilt via `body::before` / `body::after` (`position: fixed`) og kalibreret `rgba(255,254,250,.84)` gennemsigtighed på artikel- og kortflader i `assets/css/broadsheet.css`, så København-relieffet og nordlyset svagt skinner igennem under læsning og scroll uden at svække kontrasten.
 
+---
+
+## 12. Logbogsopdatering 30.11.2026 (del 4) — Nordlys-farvede GoFundMe-knapper på hele siden & selvstændig leder (`»Us and Them«`)
+
+1. **Små GoFundMe-støtteknapper i Nordlys & Co.s egne farver (nul GoFundMe-grøn) på tværs af hele hjemmesiden (`?v=20261130j`):**
+   - Linker direkte til indsamlingen `https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder` (`window.NORDLYS_VAEKST.gofundme`).
+   - Designet strengt i Nordlys & Co.s egen redaktionelle farvepalette (`#fffefa` / `#102542` / `#123056` / mat bordeaux `#c8102e` / dæmpet messing `#d4a74a`) uden GoFundMe-grøn og med tydelig angivelse af navnet `GoFundMe` på fire sprog (`da`/`sv`/`en`/`no`).
+   - Placeret responsivt og mobil-sikkert (`0px` overflow ved `354×784` & `390×844`) i topbar/masthead (`.nl-gfm-util` på mobil, `.nl-gfm-mast` + `.nl-gfm-secnav` på tablet/desktop), i `#mobile-menu` (`.menu-gofundme`), i artikel-delelinjen (`.nl-gfm-share`), i `.nl-growth-box` under samtlige artikler (`.nl-gfm-bund-stribe`), i forsidens højre spalte (`.nl-gfm-rail-boks`), som aktivt hovedkort på `stoet.html` (+ `assets/js/fraser/stoet.js`), på `bio.html` og i sidefoden (`footer`).
+2. **Ny selvstændig leder: `»Us and Them«: Danmark er klogere end banale busreklamer`:**
+   - Udgivet på `articles/us-and-them-danmark-klogere-end-busreklamer-2026.html` (`549 ord`, rubrik `9 ord / 56 tegn`, manchet `38 ord / 3 sætninger`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `57 ord` — `100 %` grøn i `tools/stilguide-tjek.py`).
+   - Kildebelagt med Folketingets forhandlinger (`B 66`, 31. jan. 2019), valgforskning dokumenteret i *Berlingske* (24. jan. 2017) og Pink Floyds *Us and Them* (1973), illustreret med åbne CC BY-SA 4.0-fotos fra Wikimedia Commons (`assets/img/us-and-them-2026/`) og fuldt oversat 1:1 til `sv`/`en`/`no` i `assets/js/sprog-mirakler-2026.js`.
+
+
 
 

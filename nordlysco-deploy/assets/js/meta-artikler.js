@@ -6,6 +6,25 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
+    "kategori": "Leder · Samfund & Demokrati",
+    "dato": "2026-11-30",
+    "tid": "21:15",
+    "min": 4,
+    "billede": "us-and-them-2026/movia-bus-vesterbrogade.jpg",
+    "alt": "Københavnsk Movia-linje 7A på Vesterbrogade mellem etageejendomme og cyklister",
+    "manchet": "Fra os-og-dem-retorik til partier, der tapetserer bybusser med løftet om at holde af dyr, undervurderer Christiansborg ofte vælgerne. Selvfølgelig går næsten alle ind for dyrevelfærd, men en selvfølgelighed på en busbagende er hverken politik eller et gyldigt argument.",
+    "emner": [
+      "samfund",
+      "kronik-debat",
+      "politik",
+      "demokrati",
+      "journalistik"
+    ]
+  },
+  {
     "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",

@@ -369,13 +369,13 @@ else window.addEventListener("load", initNordlysMain, { once: true });
   function indlaesVaekst() {
     if (window.__nordlysVaekstReady) return;
     var v = document.createElement('script');
-    v.src = base + 'assets/js/vaekst.js?v=20261130h';
+    v.src = base + 'assets/js/vaekst.js?v=20261130j';
     v.setAttribute('data-cookieconsent', 'ignore');
     document.head.appendChild(v);
   }
   if (window.NORDLYS_VAEKST) { indlaesVaekst(); return; }
   var c = document.createElement('script');
-  c.src = base + 'assets/js/vaekst-config.js?v=20261130h';
+  c.src = base + 'assets/js/vaekst-config.js?v=20261130j';
   c.setAttribute('data-cookieconsent', 'ignore');
   c.onload = indlaesVaekst;
   document.head.appendChild(c);
@@ -383,7 +383,8 @@ else window.addEventListener("load", initNordlysMain, { once: true });
 
 /* ---------- Nordlys & Co.: Popper-pil + 1,5 sek. swipe-banner + rød dansk "TIP OS"-postkasse ---------- */
 (function () {
-  var ASSET_V = '20261130i';
+  var ASSET_V = '20261130j';
+  var GFM_URL = 'https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder';
   var rawPath = (location.pathname || '').replace(/\/+$/, '') || '/';
   var deep = /\/articles(?:\/|$)/i.test(location.pathname || '');
   var base = deep ? '../' : '';
@@ -477,7 +478,11 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       tipForKort: 'Skriv lidt mere om dit tip (mindst 12 tegn), så vi har noget konkret at undersøge.',
       tipOkFallback: 'Tak! Dit tip ligger nu trygt i redaktionens postkasse.',
       tipFejlFallback: 'Kunne ikke aflevere tippet lige nu. Prøv igen om lidt eller skriv til news@nordlysco.dk.',
-      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS'
+      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS',
+      gfmUnder: 'Støt os',
+      gfmAria: 'Støt Nordlys & Co. på GoFundMe',
+      gfmMenuSub: 'Støt på GoFundMe →',
+      gfmRail: 'Støt uafhængig journalistik:'
     },
     sv: {
       opAria: 'Upp till toppen',
@@ -499,7 +504,11 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       tipForKort: 'Beskriv gärna ditt tips lite utförligare (minst 12 tecken).',
       tipOkFallback: 'Tack! Ditt tips ligger nu tryggt i redaktionens brevlåda.',
       tipFejlFallback: 'Kunde inte skicka tipset just nu. Försök igen eller mejla news@nordlysco.dk.',
-      tipPostkasseAlt: 'Klassisk röd dansk brevlåda med kungakrona, posthorn och texten TIP OS'
+      tipPostkasseAlt: 'Klassisk röd dansk brevlåda med kungakrona, posthorn och texten TIP OS',
+      gfmUnder: 'Stöd oss',
+      gfmAria: 'Stöd Nordlys & Co. på GoFundMe',
+      gfmMenuSub: 'Stöd på GoFundMe →',
+      gfmRail: 'Stöd oberoende journalistik:'
     },
     en: {
       opAria: 'Back to top',
@@ -521,7 +530,11 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       tipForKort: 'Please write a few more details (at least 12 characters) so we can look into your tip.',
       tipOkFallback: 'Thank you! Your story tip is now safely in the newsroom postbox.',
       tipFejlFallback: 'Could not deliver your tip right now. Please try again shortly or email news@nordlysco.dk.',
-      tipPostkasseAlt: 'Classic red Danish street postbox with royal crown, posthorn, and the words TIP OS'
+      tipPostkasseAlt: 'Classic red Danish street postbox with royal crown, posthorn, and the words TIP OS',
+      gfmUnder: 'Support us',
+      gfmAria: 'Support Nordlys & Co. on GoFundMe',
+      gfmMenuSub: 'Support on GoFundMe →',
+      gfmRail: 'Back independent journalism:'
     },
     no: {
       opAria: 'Opp til toppen',
@@ -543,7 +556,11 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       tipForKort: 'Skriv gjerne litt mer om tipset ditt (minst 12 tegn), så vi har noe konkret å undersøke.',
       tipOkFallback: 'Takk! Tipset ditt ligger nå trygt i redaksjonens postkasse.',
       tipFejlFallback: 'Kunne ikke levere tipset akkurat nå. Prøv igjen om litt eller skriv til news@nordlysco.dk.',
-      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS'
+      tipPostkasseAlt: 'Klassisk rød dansk postkasse med kongekrone, posthorn og teksten TIP OS',
+      gfmUnder: 'Støtt oss',
+      gfmAria: 'Støtt Nordlys & Co. på GoFundMe',
+      gfmMenuSub: 'Støtt på GoFundMe →',
+      gfmRail: 'Støtt uavhengig journalistikk:'
     }
   };
   function sprogData() {
@@ -873,6 +890,140 @@ else window.addEventListener("load", initNordlysMain, { once: true });
       setTimeout(synkPilBund, 60);
     });
 
+    /* D) Små GoFundMe-knapper i Nordlys & Co.s egne farver (uden GoFundMe-grøn) på tværs af hele siden */
+    function monterGoFundMeKnapper() {
+      var gfmHref = (window.NORDLYS_VAEKST && window.NORDLYS_VAEKST.gofundme) || GFM_URL;
+      var hjerteSvg = '<svg class="nl-gfm-ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+      function bygKnap(ekstraKlasse) {
+        var a = document.createElement('a');
+        a.className = 'nl-gfm-knap ' + (ekstraKlasse || '');
+        a.href = gfmHref;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('data-no-i18n', '1');
+        a.innerHTML =
+          hjerteSvg +
+          '<span class="nl-gfm-tekst">' +
+            '<span class="nl-gfm-navn">GoFundMe</span>' +
+            '<span class="nl-gfm-under"></span>' +
+          '</span>';
+        return a;
+      }
+
+      /* 1) Topbar (.utility) på mobil + .mast-actions på tablet/desktop */
+      var utilRight = document.querySelector('.utility .container > div:last-child');
+      if (utilRight && !utilRight.querySelector('.nl-gfm-util')) {
+        var aboutLink = utilRight.querySelector('a[href*="about"]');
+        if (aboutLink && aboutLink.previousElementSibling && aboutLink.previousElementSibling.classList.contains('dot')) {
+          aboutLink.previousElementSibling.classList.add('nl-hide-mob-dot');
+        }
+        var uBtn = bygKnap('nl-gfm-knap--moerk nl-gfm-knap--kompakt nl-gfm-util');
+        var langSw = utilRight.querySelector('.lang-switch');
+        if (langSw) utilRight.insertBefore(uBtn, langSw);
+        else utilRight.appendChild(uBtn);
+      }
+
+      var mastActions = document.querySelector('.masthead .mast-actions');
+      if (mastActions && !mastActions.querySelector('.nl-gfm-mast')) {
+        var mBtn = bygKnap('nl-gfm-knap--moerk nl-gfm-knap--kompakt nl-gfm-mast');
+        var searchBtn = mastActions.querySelector('#search-open');
+        if (searchBtn) mastActions.insertBefore(mBtn, searchBtn);
+        else mastActions.insertBefore(mBtn, mastActions.firstChild);
+      }
+
+      /* 2) Sektionsnavigation (.section-nav) + mobilmenu (#mobile-menu) */
+      var secNav = document.querySelector('.section-nav .container');
+      if (secNav && !secNav.querySelector('.nl-gfm-secnav')) {
+        var secA = document.createElement('a');
+        secA.className = 'nl-gfm-secnav';
+        secA.href = gfmHref;
+        secA.target = '_blank';
+        secA.rel = 'noopener noreferrer';
+        secA.setAttribute('data-no-i18n', '1');
+        secA.innerHTML = hjerteSvg + '<span>GoFundMe</span>';
+        var navStoet = secNav.querySelector('.nav-stoet');
+        if (navStoet && navStoet.nextSibling) secNav.insertBefore(secA, navStoet.nextSibling);
+        else secNav.appendChild(secA);
+      }
+
+      var mobMenu = document.getElementById('mobile-menu');
+      if (mobMenu && !mobMenu.querySelector('.menu-gofundme')) {
+        var mobA = document.createElement('a');
+        mobA.className = 'menu-gofundme';
+        mobA.href = gfmHref;
+        mobA.target = '_blank';
+        mobA.rel = 'noopener noreferrer';
+        mobA.setAttribute('data-no-i18n', '1');
+        mobA.innerHTML = '<span>GoFundMe</span><span class="nl-gfm-menu-badge"></span>';
+        var menuStoet = mobMenu.querySelector('.menu-stoet');
+        if (menuStoet && menuStoet.nextSibling) mobMenu.insertBefore(mobA, menuStoet.nextSibling);
+        else mobMenu.appendChild(mobA);
+      }
+
+      /* 3) Artikel-hoved (.article-meta .share-row) */
+      var shareRow = document.querySelector('.article-meta .share-row');
+      if (shareRow && !shareRow.querySelector('.nl-gfm-share')) {
+        var sBtn = bygKnap('nl-gfm-knap--kompakt nl-gfm-share');
+        shareRow.appendChild(sBtn);
+      }
+
+      /* 4) Forsidens højre spalte (.rail) lige under nyhedsbrevsboksen */
+      var railNl = document.querySelector('.rail .nl-box');
+      if (railNl && railNl.parentNode && !document.querySelector('.nl-gfm-rail-boks')) {
+        var railDiv = document.createElement('div');
+        railDiv.className = 'nl-gfm-rail-boks';
+        railDiv.setAttribute('data-no-i18n', '1');
+        var railLbl = document.createElement('span');
+        railLbl.className = 'nl-gfm-rail-tekst';
+        var rBtn = bygKnap('nl-gfm-knap--kompakt');
+        railDiv.appendChild(railLbl);
+        railDiv.appendChild(rBtn);
+        if (railNl.nextSibling) railNl.parentNode.insertBefore(railDiv, railNl.nextSibling);
+        else railNl.parentNode.appendChild(railDiv);
+      }
+
+      /* 5) Sidefod (<footer>) — både som lille knap i kolonnen og direkte link i footer-bottom */
+      var footer = document.querySelector('footer.footer') || document.querySelector('footer');
+      if (footer && !footer.querySelector('.nl-gfm-footer-wrap')) {
+        var stoetFooterLink = footer.querySelector('a[data-i18n="nav-support"], a[data-i18n="footer-support"]');
+        if (stoetFooterLink && stoetFooterLink.parentNode) {
+          var fWrap = document.createElement('div');
+          fWrap.className = 'nl-gfm-footer-wrap';
+          fWrap.appendChild(bygKnap('nl-gfm-knap--moerk'));
+          stoetFooterLink.parentNode.appendChild(fWrap);
+        }
+        var fbLinks = footer.querySelector('.footer-bottom > div:last-child');
+        if (fbLinks && fbLinks.innerHTML.indexOf('gofundme.com') === -1) {
+          fbLinks.insertAdjacentHTML(
+            'beforeend',
+            ' · <a href="' + gfmHref + '" target="_blank" rel="noopener noreferrer" data-no-i18n="1">GoFundMe</a>'
+          );
+        }
+      }
+
+      function opdaterGfmSprog() {
+        var sp = sprogData();
+        document.querySelectorAll('.nl-gfm-knap[data-no-i18n="1"]').forEach(function (el) {
+          el.setAttribute('aria-label', sp.gfmAria);
+          el.setAttribute('title', sp.gfmAria);
+          var u = el.querySelector('.nl-gfm-under');
+          if (u) u.textContent = sp.gfmUnder;
+        });
+        document.querySelectorAll('.nl-gfm-secnav').forEach(function (el) {
+          el.setAttribute('aria-label', sp.gfmAria);
+          el.setAttribute('title', sp.gfmAria);
+        });
+        var mb = document.querySelector('.menu-gofundme .nl-gfm-menu-badge');
+        if (mb) mb.textContent = sp.gfmMenuSub;
+        var rl = document.querySelector('.nl-gfm-rail-tekst');
+        if (rl) rl.textContent = sp.gfmRail;
+      }
+      opdaterGfmSprog();
+      document.addEventListener('nordlys:lang', opdaterGfmSprog);
+    }
+
+    monterGoFundMeKnapper();
     monterTipOsPostkasse();
   }
 

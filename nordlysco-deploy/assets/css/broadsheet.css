@@ -1828,10 +1828,255 @@ html,body{
   body::after,
   .nl-top-pil,
   .nl-swipe-banner,
-  .nl-tipos-sektion{
+  .nl-tipos-sektion,
+  .nl-gfm-knap,
+  .nl-gfm-rail-boks,
+  .nl-gfm-bund-stribe{
     display:none !important;
   }
 }
+
+/* ============================================================
+   SMÅ GOFUNDME-KNAPPER I NORDLYS & CO.S EGNE REDAKTIONELLE FARVER
+   · Uden GoFundMes grønne standardfarve — holdt 100 % i Nordlys & Co.s
+     marineblå (#0e223d / #123056), matte bourgogne (#c8102e) og varme
+     avispapir (#fffefa / #fdf1f2).
+   · Tydeligt mærket med navnet »GoFundMe«.
+   ============================================================ */
+.nl-gfm-knap{
+  display:inline-flex;
+  align-items:center;
+  gap:.42rem;
+  padding:.34rem .68rem .35rem .58rem;
+  border-radius:5px;
+  background:#fffefa !important;
+  color:#0e223d !important;
+  border:1.5px solid #123056 !important;
+  border-left:4px solid var(--brand-burgundy,#c8102e) !important;
+  text-decoration:none !important;
+  line-height:1.12;
+  white-space:nowrap;
+  box-shadow:0 2px 6px rgba(8,27,50,.08);
+  transition:transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+  vertical-align:middle;
+  box-sizing:border-box;
+}
+.nl-gfm-knap:hover,
+.nl-gfm-knap:focus-visible{
+  background:#fdf1f2 !important;
+  border-color:var(--brand-burgundy,#c8102e) !important;
+  color:#0e223d !important;
+  text-decoration:none !important;
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(200,16,46,.15);
+}
+.nl-gfm-knap .nl-gfm-ikon{
+  width:13px;
+  height:13px;
+  flex:0 0 13px;
+  color:var(--brand-burgundy,#c8102e);
+  display:block;
+}
+.nl-gfm-knap .nl-gfm-tekst{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  line-height:1.06;
+}
+.nl-gfm-knap .nl-gfm-navn{
+  font:700 .78rem/1.08 var(--serif,Georgia,serif);
+  letter-spacing:-.01em;
+  color:inherit !important;
+}
+.nl-gfm-knap .nl-gfm-under{
+  font:800 .55rem/1.1 var(--sans,system-ui,sans-serif);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--brand-burgundy,#c8102e) !important;
+  margin-top:1px;
+}
+
+/* Mørk marineblå variant (til masthead, utility-topbjælke og mørk sidefod) */
+.nl-gfm-knap.nl-gfm-knap--moerk{
+  background:#102542 !important;
+  color:#fffefa !important;
+  border:1px solid rgba(212,167,74,.52) !important;
+  border-left:3.5px solid var(--brand-burgundy,#c8102e) !important;
+  box-shadow:0 2px 8px rgba(4,12,24,.24);
+}
+.nl-gfm-knap.nl-gfm-knap--moerk:hover,
+.nl-gfm-knap.nl-gfm-knap--moerk:focus-visible{
+  background:#17355c !important;
+  color:#ffffff !important;
+  border-color:#e4be6e !important;
+  border-left-color:var(--brand-burgundy,#c8102e) !important;
+}
+.nl-gfm-knap.nl-gfm-knap--moerk .nl-gfm-ikon{
+  color:#ff6b81;
+}
+.nl-gfm-knap.nl-gfm-knap--moerk .nl-gfm-under{
+  color:#e4be6e !important;
+}
+
+/* Bourgogne-rød redaktionel variant (sekundær/fremhævet på stoet.html) */
+.nl-gfm-knap.nl-gfm-knap--roed{
+  background:var(--brand-burgundy,#c8102e) !important;
+  color:#fffefa !important;
+  border:1.5px solid #0e223d !important;
+  border-left:4px solid #0e223d !important;
+}
+.nl-gfm-knap.nl-gfm-knap--roed:hover,
+.nl-gfm-knap.nl-gfm-knap--roed:focus-visible{
+  background:var(--brand-burgundy-dark,#a30d24) !important;
+  color:#ffffff !important;
+}
+.nl-gfm-knap.nl-gfm-knap--roed .nl-gfm-ikon,
+.nl-gfm-knap.nl-gfm-knap--roed .nl-gfm-under{
+  color:#fdf1f2 !important;
+}
+
+/* Kompakt 1-linjes pille-variant (til utility-bar på mobil, dele-række og bio) */
+.nl-gfm-knap.nl-gfm-knap--kompakt{
+  padding:.24rem .52rem .25rem .44rem;
+  gap:.3rem;
+}
+.nl-gfm-knap.nl-gfm-knap--kompakt .nl-gfm-tekst{
+  flex-direction:row;
+  align-items:baseline;
+  gap:.28rem;
+}
+.nl-gfm-knap.nl-gfm-knap--kompakt .nl-gfm-navn{
+  font-size:.73rem;
+}
+.nl-gfm-knap.nl-gfm-knap--kompakt .nl-gfm-under{
+  margin-top:0;
+  font-size:.54rem;
+}
+
+/* Placering i top:
+   · Desktop/tablet (>760px): i .mast-actions + diskret i .section-nav
+   · Mobil (<=760px): ultrakompakt i .utility-topbaren + i #mobile-menu,
+     så .masthead bevarer præcis 1 række og <=115px højde på 354px skærme! */
+.nl-gfm-util{
+  display:none !important;
+}
+.section-nav a.nl-gfm-secnav{
+  display:inline-flex !important;
+  align-items:center;
+  gap:.32rem;
+  padding:.26rem .56rem !important;
+  margin:.28rem 0 .28rem .35rem;
+  border-radius:4px;
+  background:#fffefa !important;
+  border:1px solid #123056 !important;
+  border-left:3px solid var(--brand-burgundy,#c8102e) !important;
+  border-bottom-width:1px !important;
+  font-family:var(--serif,Georgia,serif) !important;
+  font-size:.73rem !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#0e223d !important;
+  line-height:1.1 !important;
+}
+.section-nav a.nl-gfm-secnav:hover{
+  background:#fdf1f2 !important;
+  border-color:var(--brand-burgundy,#c8102e) !important;
+  color:var(--brand-burgundy,#c8102e) !important;
+}
+.section-nav a.nl-gfm-secnav svg{
+  width:11px;
+  height:11px;
+  color:var(--brand-burgundy,#c8102e);
+  flex:0 0 11px;
+}
+
+.mobile-menu a.menu-gofundme{
+  display:flex !important;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  margin:.35rem 0 .2rem;
+  padding:.56rem .78rem !important;
+  border-radius:6px;
+  background:#102542 !important;
+  color:#fffefa !important;
+  border:1px solid rgba(212,167,74,.48);
+  border-left:4px solid var(--brand-burgundy,#c8102e);
+  font-weight:700 !important;
+  text-decoration:none !important;
+}
+.mobile-menu a.menu-gofundme .nl-gfm-menu-badge{
+  font:800 .6rem/1 var(--sans,system-ui,sans-serif);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#e4be6e;
+}
+
+/* Forside-rail lille støttekort + artikel-bund og sidefod */
+.nl-gfm-rail-boks{
+  margin-top:.75rem;
+  padding:.68rem .78rem;
+  border-radius:6px;
+  background:rgba(255,254,250,.88);
+  border:1px solid var(--line,#d8d2c6);
+  border-left:3.5px solid var(--brand-burgundy,#c8102e);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+.nl-gfm-rail-tekst{
+  font:600 .74rem/1.32 var(--sans,system-ui,sans-serif);
+  color:#1d2b3a;
+}
+.nl-gfm-bund-stribe{
+  margin-top:.75rem;
+  padding-top:.72rem;
+  border-top:1px dashed rgba(18,48,86,.18);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+  flex-wrap:wrap;
+}
+.nl-gfm-bund-tekst{
+  font:600 .78rem/1.38 var(--sans,system-ui,sans-serif);
+  color:#243344;
+}
+.nl-gfm-footer-wrap{
+  margin-top:.55rem;
+}
+
+@media (max-width:760px){
+  .masthead .nl-gfm-mast{
+    display:none !important;
+  }
+  .utility a[href*="about"],
+  .utility .nl-hide-mob-dot{
+    display:none !important;
+  }
+  .utility .nl-gfm-util{
+    display:inline-flex !important;
+    padding:.12rem .38rem .13rem .32rem !important;
+    gap:.22rem !important;
+    border-radius:4px;
+    border-left-width:3px !important;
+  }
+  .utility .nl-gfm-util .nl-gfm-navn{
+    font-size:.63rem !important;
+  }
+  .utility .nl-gfm-util .nl-gfm-ikon{
+    width:10px !important;
+    height:10px !important;
+    flex:0 0 10px !important;
+  }
+  .utility .nl-gfm-util .nl-gfm-under{
+    display:none !important;
+  }
+}
+
 
 
 

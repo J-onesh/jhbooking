@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEPLOY = path.join(ROOT, "nordlysco-deploy");
-const V = "20261130i";
+const V = "20261130j";
 
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DEPLOY, "assets/js/meta-artikler.js"), "utf8"), sandbox);
@@ -100,7 +100,10 @@ const ORG_LD = JSON.stringify({
   "url": "https://nordlysco.dk",
   "logo": `https://nordlysco.dk/assets/img/icon-512.png?v=${V}`,
   "description": "Uafhængige nordiske nyheder og analyser om politik, samfund, retsstat, teknologi og klima.",
-  "sameAs": ["https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449"],
+  "sameAs": [
+    "https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449",
+    "https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder"
+  ],
   "publishingPrinciples": "https://nordlysco.dk/standards.html",
   "ethicsPolicy": "https://nordlysco.dk/standards.html",
   "masthead": "https://nordlysco.dk/about.html",
@@ -313,12 +316,13 @@ function bygEmneKort(a) {
   );
 }
 
-for (const [fil, emneKey] of [
-  ["emne-udland.html", "udland"],
-  ["emne-samfund.html", "samfund"],
-  ["emne-klima-energi.html", "klima-energi"]
+for (const [fil, emneKey, gitRef] of [
+  ["emne-udland.html", "udland", "origin/site-snapshot-live:emne-udland.html"],
+  ["emne-samfund.html", "samfund", "origin/site-snapshot-live:emne-samfund.html"],
+  ["emne-klima-energi.html", "klima-energi", "origin/site-snapshot-live:emne-klima-energi.html"],
+  ["emne-kronik-debat.html", "kronik-debat", "origin/site-snapshot-articles:emne-kronik-debat.html"]
 ]) {
-  let emneHtml = gitShow(`origin/site-snapshot-live:${fil}`);
+  let emneHtml = gitShow(gitRef);
   emneHtml = upgradeScriptsAndTicker(emneHtml);
   /* Ensret engelske anførselstegn i evt. ældre manchetter på emne-klima-energi.html så _korrektur.py består */
   emneHtml = emneHtml.replace(/&#x27;/g, "’");
@@ -347,4 +351,18 @@ for (const [fil, emneKey] of [
   fs.writeFileSync(path.join(DEPLOY, fil), emneHtml, "utf8");
 }
 
-console.log("OK: Opdaterede index.html, privacy.html, about.html, contact.html, emne-udland.html, emne-samfund.html og emne-klima-energi.html i nordlysco-deploy/.");
+/* ---------- 6. Synkronisér ?v= på alle øvrige HTML-filer i nordlysco-deploy/ ---------- */
+for (const dir of [DEPLOY, path.join(DEPLOY, "articles")]) {
+  if (!fs.existsSync(dir)) continue;
+  for (const fn of fs.readdirSync(dir)) {
+    if (!fn.endsWith(".html")) continue;
+    const fp = path.join(dir, fn);
+    const orig = fs.readFileSync(fp, "utf8");
+    const next = orig
+      .replace(/href="(\.\.\/)?assets\/css\/(styles|broadsheet)\.css\?v=[^"]*"/g, `href="$1assets/css/$2.css?v=${V}"`)
+      .replace(/src="(\.\.\/)?assets\/js\/(kilder|samtykke|main|meta-artikler|articles-index|edition-data|edition-nav|emner|forside-prioritering|forside-annoncer|forside-maskine|vaekst-config|vaekst|sprog-2026-11-30|sprog-mirakler-2026|brand-wordmark)\.js\?v=[^"]*"/g, `src="$1assets/js/$2.js?v=${V}"`);
+    if (next !== orig) fs.writeFileSync(fp, next, "utf8");
+  }
+}
+
+console.log(`OK: Opdaterede rodsider, emnesider (inkl. emne-kronik-debat.html) og cache-version (?v=${V}) i nordlysco-deploy/.`);

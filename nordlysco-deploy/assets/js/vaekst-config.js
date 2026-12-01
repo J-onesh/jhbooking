@@ -34,8 +34,8 @@ window.NORDLYS_VAEKST = {
     linkedinPartnerId: ""
   },
 
-  /* Sociale profiler — vises automatisk i footer, efter artikler, på /bio.html og i Schema.org sameAs.
-     Når Instagram-profilen eller Facebook-siden er oprettet, indsættes den fulde https-adresse her: */
+  /* Sociale profiler & støtte — vises automatisk i header, footer, efter artikler, på stoet.html, /bio.html og i Schema.org sameAs. */
+  gofundme: "https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder",
   social: {
     linkedin: "https://www.linkedin.com/in/jonas-h%C3%A5kansson-790a0a449",
     linkedinLabel: "Jonas Håkansson · LinkedIn",

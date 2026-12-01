@@ -544,6 +544,87 @@ def main():
         if "kbh-relief-computer-16x9" not in desk_bg:
             fejl.append(f"Desktop 16:9 København-relief baggrund mangler: {desk_bg}")
 
+        # 9. Verificér ny leder ("Us and Them") + Nordlys-farvede GoFundMe-knapper på stoet.html og artikel (mobil + desktop)
+        navigate_and_measure(
+            f"{base}/stoet.html",
+            354,
+            784,
+            "stoet-354x784",
+            screenshot_name="mobil-stoet-354x784.png",
+        )
+        navigate_and_measure(
+            f"{base}/articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+            390,
+            844,
+            "us-and-them-390x844",
+            screenshot_name="mobil-us-and-them-390x844.png",
+        )
+        gfm_mob = cdp.eval_js(
+            """(() => {
+              const knapper = Array.from(document.querySelectorAll('.nl-gfm-knap'));
+              const utilBtn = document.querySelector('.utility .nl-gfm-util');
+              const shareBtn = document.querySelector('.share-row .nl-gfm-share');
+              const bundBtn = document.querySelector('.nl-gfm-bund-stribe .nl-gfm-knap');
+              const footBtn = document.querySelector('.nl-gfm-footer-wrap .nl-gfm-knap');
+              const menuLink = document.querySelector('#mobile-menu .menu-gofundme');
+              const harGroen = knapper.some(el => {
+                const bg = getComputedStyle(el).backgroundColor || '';
+                const m = bg.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+                if (!m) return false;
+                const r = +m[1], g = +m[2], b = +m[3];
+                return g > r + 35 && g > b + 25;
+              });
+              const harUsAndThemPaaKnap = knapper.some(el => /us and them/i.test(el.textContent || ''));
+              const alleHarGfmNavn = knapper.length >= 4 && knapper.every(el => /gofundme/i.test(el.textContent || '') && (el.href || '').includes('gofundme.com/f/uafhngig-journalistik'));
+              return {
+                antal: knapper.length,
+                utilVisible: Boolean(utilBtn && getComputedStyle(utilBtn).display !== 'none'),
+                hasShare: Boolean(shareBtn),
+                hasBund: Boolean(bundBtn),
+                hasFoot: Boolean(footBtn),
+                hasMenu: Boolean(menuLink),
+                harGroen,
+                harUsAndThemPaaKnap,
+                alleHarGfmNavn
+              };
+            })()"""
+        )
+        print(f"[us-and-them-390x844 GoFundMe-knapper] {gfm_mob}")
+        if (
+            not gfm_mob["utilVisible"]
+            or not gfm_mob["hasShare"]
+            or not gfm_mob["hasBund"]
+            or not gfm_mob["hasFoot"]
+            or not gfm_mob["hasMenu"]
+            or gfm_mob["harGroen"]
+            or gfm_mob["harUsAndThemPaaKnap"]
+            or not gfm_mob["alleHarGfmNavn"]
+        ):
+            fejl.append(f"GoFundMe-knapper fejlede på mobil: {gfm_mob}")
+
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+        )
+        time.sleep(0.3)
+        gfm_desk = cdp.eval_js(
+            """(() => {
+              const mastBtn = document.querySelector('.masthead .nl-gfm-mast');
+              const secBtn = document.querySelector('.section-nav .nl-gfm-secnav');
+              return {
+                mastVisible: Boolean(mastBtn && getComputedStyle(mastBtn).display !== 'none'),
+                secVisible: Boolean(secBtn && getComputedStyle(secBtn).display !== 'none'),
+                scrollWidth: document.documentElement.scrollWidth,
+                innerWidth: window.innerWidth
+              };
+            })()"""
+        )
+        print(f"[us-and-them-1440x900 desktop GoFundMe-knapper] {gfm_desk}")
+        shot_uat_desk = cdp.call("Page.captureScreenshot", {"format": "png"})
+        (out_dir / "desktop-us-and-them-1440x900.png").write_bytes(base64.b64decode(shot_uat_desk["data"]))
+        if not gfm_desk["mastVisible"] or not gfm_desk["secVisible"] or gfm_desk["scrollWidth"] > gfm_desk["innerWidth"] + 1:
+            fejl.append(f"GoFundMe-knapper fejlede på desktop: {gfm_desk}")
+
         cdp.close()
 
         (out_dir / "mobil-browsertest-rapport.txt").write_text(
