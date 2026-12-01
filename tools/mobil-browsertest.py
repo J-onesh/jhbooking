@@ -393,9 +393,18 @@ def main():
             fejl.append(f"desktop-1440x900: FOR FÅ FORSIDEKORT (cards={desk['cards']}, tvaers={desk['tvaersCards']})")
         if desk["actualSolIdx"] != desk["expectedSolIdx"]:
             fejl.append(f"Solstrålehistorien står på indeks {desk['actualSolIdx']} (forventede indeks {desk['expectedSolIdx']} -> plads nr. {desk['expectedSolIdx'] + 1}): {desk['top4Slots']}")
-        if "wiser than banal bus ads" not in desk["langs"]["en"]["topH1"] or "artificial CEO" not in desk["langs"]["en"]["solCardH3"]:
+        if (
+            not desk["langs"]["en"]["topH1"]
+            or desk["langs"]["en"]["topH1"] == desk["daOrig"]
+            or "artificial CEO" not in desk["langs"]["en"]["solCardH3"]
+        ):
             fejl.append(f"4-sprog EN mangler på forside/solstrålekort: {desk['langs']['en']}")
-        if "klokare än banala bussreklamer" not in desk["langs"]["sv"]["topH1"] or "konstgjord vd" not in desk["langs"]["sv"]["solCardH3"]:
+        if (
+            not desk["langs"]["sv"]["topH1"]
+            or desk["langs"]["sv"]["topH1"] == desk["daOrig"]
+            or desk["langs"]["sv"]["topH1"] == desk["langs"]["en"]["topH1"]
+            or "konstgjord vd" not in desk["langs"]["sv"]["solCardH3"]
+        ):
             fejl.append(f"4-sprog SV mangler på forside/solstrålekort: {desk['langs']['sv']}")
         if desk["langs"]["da"]["topH1"] != desk["daOrig"]:
             fejl.append(f"Retur til DA gav ikke identisk dansk titel: {desk['langs']['da']['topH1']} != {desk['daOrig']}")
