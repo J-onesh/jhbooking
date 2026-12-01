@@ -2050,6 +2050,12 @@ html,body{
 }
 
 @media (max-width:760px){
+  .article-meta .share-row{
+    flex-wrap:wrap !important;
+    row-gap:.42rem !important;
+    margin-left:0 !important;
+    max-width:100% !important;
+  }
   .masthead .nl-gfm-mast{
     display:none !important;
   }

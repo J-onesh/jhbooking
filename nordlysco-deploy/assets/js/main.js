@@ -369,13 +369,13 @@ else window.addEventListener("load", initNordlysMain, { once: true });
   function indlaesVaekst() {
     if (window.__nordlysVaekstReady) return;
     var v = document.createElement('script');
-    v.src = base + 'assets/js/vaekst.js?v=20261130j';
+    v.src = base + 'assets/js/vaekst.js?v=20261130k';
     v.setAttribute('data-cookieconsent', 'ignore');
     document.head.appendChild(v);
   }
   if (window.NORDLYS_VAEKST) { indlaesVaekst(); return; }
   var c = document.createElement('script');
-  c.src = base + 'assets/js/vaekst-config.js?v=20261130j';
+  c.src = base + 'assets/js/vaekst-config.js?v=20261130k';
   c.setAttribute('data-cookieconsent', 'ignore');
   c.onload = indlaesVaekst;
   document.head.appendChild(c);
@@ -383,7 +383,7 @@ else window.addEventListener("load", initNordlysMain, { once: true });
 
 /* ---------- Nordlys & Co.: Popper-pil + 1,5 sek. swipe-banner + rød dansk "TIP OS"-postkasse ---------- */
 (function () {
-  var ASSET_V = '20261130j';
+  var ASSET_V = '20261130k';
   var GFM_URL = 'https://www.gofundme.com/f/uafhngig-journalistik-fra-krydsrefererede-kilder';
   var rawPath = (location.pathname || '').replace(/\/+$/, '') || '/';
   var deep = /\/articles(?:\/|$)/i.test(location.pathname || '');

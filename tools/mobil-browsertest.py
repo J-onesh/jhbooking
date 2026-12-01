@@ -393,17 +393,18 @@ def main():
             fejl.append(f"desktop-1440x900: FOR FÅ FORSIDEKORT (cards={desk['cards']}, tvaers={desk['tvaersCards']})")
         if desk["actualSolIdx"] != desk["expectedSolIdx"]:
             fejl.append(f"Solstrålehistorien står på indeks {desk['actualSolIdx']} (forventede indeks {desk['expectedSolIdx']} -> plads nr. {desk['expectedSolIdx'] + 1}): {desk['top4Slots']}")
-        if "54 hours" not in desk["langs"]["en"]["topH1"] or "artificial CEO" not in desk["langs"]["en"]["solCardH3"]:
+        if "wiser than banal bus ads" not in desk["langs"]["en"]["topH1"] or "artificial CEO" not in desk["langs"]["en"]["solCardH3"]:
             fejl.append(f"4-sprog EN mangler på forside/solstrålekort: {desk['langs']['en']}")
-        if "54 timmar" not in desk["langs"]["sv"]["topH1"] or "konstgjord vd" not in desk["langs"]["sv"]["solCardH3"]:
+        if "klokare än banala bussreklamer" not in desk["langs"]["sv"]["topH1"] or "konstgjord vd" not in desk["langs"]["sv"]["solCardH3"]:
             fejl.append(f"4-sprog SV mangler på forside/solstrålekort: {desk['langs']['sv']}")
         if desk["langs"]["da"]["topH1"] != desk["daOrig"]:
             fejl.append(f"Retur til DA gav ikke identisk dansk titel: {desk['langs']['da']['topH1']} != {desk['daOrig']}")
 
-        # 6. Artikel 4-sprogs kurateret brødtekst-rundtur (da -> sv -> en -> no -> da) på Karachi + Solstrålehistorien
-        for slug, en_needle in [
-            ("54-timer-under-ruinerne-karachi-2026.html", "54 hours"),
-            ("bill-burr-ai-topchef-solstraale-2026.html", "artificial CEO"),
+        # 6. Artikel 4-sprogs kurateret brødtekst-rundtur (da -> sv -> en -> no -> da) på Leder + Karachi + Solstrålehistorien
+        for slug, en_needle, min_figs in [
+            ("us-and-them-danmark-klogere-end-busreklamer-2026.html", "wiser than banal bus ads", 1),
+            ("54-timer-under-ruinerne-karachi-2026.html", "54 hours", 2),
+            ("bill-burr-ai-topchef-solstraale-2026.html", "artificial CEO", 2),
         ]:
             cdp.call("Page.navigate", {"url": f"{base}/articles/{slug}"})
             for _ in range(40):
@@ -431,7 +432,7 @@ def main():
                 })()"""
             )
             print(f"[artikel 4-sprog kurateret rundtur · {slug}] {art_i18n}")
-            if en_needle not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < 2:
+            if en_needle not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < min_figs:
                 fejl.append(f"Artikel EN kurateret fejl ({slug}): {art_i18n['langs']['en']}")
             if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
                 fejl.append(f"Artikel retur til DA ikke byte-identisk ({slug}): {art_i18n}")
