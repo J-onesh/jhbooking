@@ -415,16 +415,18 @@ def main():
             art_i18n = cdp.eval_js(
                 """(async () => {
                   const body = document.querySelector('article .article-body');
-                  const daLen = body ? body.innerHTML.length : 0;
+                  const daText = body ? body.textContent.replace(/\\s+/g, ' ').trim() : '';
                   const daH1 = (document.querySelector('.article-head h1') || {}).textContent?.trim() || '';
-                  const res = { daLen, daH1, langs: {} };
+                  const res = { daTextLen: daText.length, daH1, langs: {} };
                   for (const l of ['sv', 'en', 'no', 'da']) {
                     const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
                     if (btn) btn.click();
-                    await new Promise(r => setTimeout(r, 150));
+                    await new Promise(r => setTimeout(r, 180));
+                    const curText = body ? body.textContent.replace(/\\s+/g, ' ').trim() : '';
                     res.langs[l] = {
                       h1: (document.querySelector('.article-head h1') || {}).textContent?.trim() || '',
-                      bodyLen: body ? body.innerHTML.length : 0,
+                      textLen: curText.length,
+                      matchesDa: curText === daText,
                       figs: body ? body.querySelectorAll('figure img').length : 0
                     };
                   }
@@ -434,8 +436,8 @@ def main():
             print(f"[artikel 4-sprog kurateret rundtur · {slug}] {art_i18n}")
             if en_needle not in art_i18n["langs"]["en"]["h1"] or art_i18n["langs"]["en"]["figs"] < min_figs:
                 fejl.append(f"Artikel EN kurateret fejl ({slug}): {art_i18n['langs']['en']}")
-            if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or art_i18n["langs"]["da"]["bodyLen"] != art_i18n["daLen"]:
-                fejl.append(f"Artikel retur til DA ikke byte-identisk ({slug}): {art_i18n}")
+            if art_i18n["langs"]["da"]["h1"] != art_i18n["daH1"] or not art_i18n["langs"]["da"]["matchesDa"]:
+                fejl.append(f"Artikel retur til DA ikke tekst-identisk ({slug}): {art_i18n}")
 
         # 7. 3× SELVSTÆNDIG VERIFIKATION AF 1,5-SEK. SWIPE-BANNER + RØD "TIP OS"-POSTKASSE + KØBENHAVN-RELIEFBAGGRUND
         cdp.call(
