@@ -3,6 +3,10 @@
 (function () {
   'use strict';
   var KILDER = {
+    'assets/img/udland-nov-2026/fn-generalforsamling-new-york.jpg': 'Foto: DinoSoupCanada · CC BY-SA 4.0',
+    'assets/img/udland-nov-2026/monusco-ebola-forsyninger-beni-drc.jpg': 'Foto: MONUSCO / Mamadou Alain Coulibaly · CC BY-SA 2.0',
+    'assets/img/udland-nov-2026/palais-des-nations-fn-geneve.jpg': 'Foto: Yann Forget · CC BY-SA 3.0',
+    'assets/img/udland-nov-2026/havvindmoeller-nordsoeen-thorntonbank.jpg': 'Foto: Hans Hillewaert · CC BY-SA 4.0',
     'assets/img/us-and-them-2026/movia-bus-vesterbrogade.jpg': 'Foto: Leif Jørgensen · CC BY-SA 4.0',
     'assets/img/bill-burr-2026/bill-burr-mikrofon.jpg': 'Foto: Gage Skidmore · CC BY-SA 2.0',
     'assets/img/karachi-redning-2026/shahrah-e-faisal-karachi.jpg': 'Foto: کراچی (srsly) · CC BY-SA 2.0',

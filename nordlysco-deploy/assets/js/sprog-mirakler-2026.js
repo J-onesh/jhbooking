@@ -106,6 +106,98 @@
         d: 'Fra oss-og-dem-retorikk til partier som tapetserer bybusser med løftet om å være glad i dyr, undervurderer Christiansborg ofte velgerne. Selvsagt går nesten alle inn for dyrevelferd, men en selvfølgelighet bak på en buss er verken politikk eller et gyldig argument.',
         k: 'Leder · Samfunn & Demokrati'
       }
+    },
+
+    'fn-skattekonvention-394-mia-dollar-2026': {
+      da: {
+        t: 'FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst',
+        d: 'Verdens regeringer kan hente 394 milliarder dollar hjem om året ved at lukke multinationale selskabers skattelyhuller i FN. EU står selv til at vinde over 90 milliarder dollar årligt. Alligevel mødes forhandlingerne med europæisk modstand og dansk medietavshed.',
+        k: 'Udland & Økonomi · Undersøgende'
+      },
+      sv: {
+        t: 'FN-uppgörelse om 394 miljarder dollar: Europa bromsar egen miljardvinst',
+        d: 'Världens regeringar kan hämta hem 394 miljarder dollar om året genom att täppa till multinationella bolags skatteparadishål i FN. EU självt väntas vinna över 90 miljarder dollar årligen. Ändå möts förhandlingarna av europeiskt motstånd och dansk medietystnad.',
+        k: 'Utrikes & Ekonomi · Granskning'
+      },
+      en: {
+        t: '$394 billion UN tax showdown: Europe stalls its own multibillion windfall',
+        d: 'Governments worldwide could recover $394 billion a year by closing multinational tax-haven loopholes at the UN. The EU itself stands to gain over $90 billion annually. Yet the talks face European resistance and near-total silence in Danish mainstream media.',
+        k: 'World & Economy · Investigation'
+      },
+      no: {
+        t: 'FN-oppgjør om 394 milliarder dollar: Europa bremser egen milliardgevinst',
+        d: 'Verdens regjeringer kan hente inn 394 milliarder dollar i året ved å tette flernasjonale selskapers skatteparadishull i FN. EU står selv til å vinne over 90 milliarder dollar årlig. Likevel møtes forhandlingene av europeisk motstand og dansk medietaushet.',
+        k: 'Utland & Økonomi · Undersøkende'
+      }
+    },
+
+    'dr-congo-glemte-ebola-katastrofe-2026': {
+      da: {
+        t: '5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen',
+        d: 'Mens danske nyhedsflader bruger timer på indenrigspolitiske drillerier, har historiens næststørste Ebola-udbrud nu kostet 5.904 menneskeliv i DR Congo. Over en tredjedel af de døde er børn. Samtidig rammes klinikker af angreb midt i historiske nødhjælpsnedskæringer.',
+        k: 'Udland & Sundhed · Baggrund'
+      },
+      sv: {
+        t: '5 904 döda i Kongo-Kinshasa: Världens glömda ebolakatastrof i medieskugga',
+        d: 'Medan nordiska nyhetssändningar ägnar timmar åt inrikespolitiskt gnabb har historiens näst största ebolautbrott nu krävt 5 904 liv i Kongo-Kinshasa. Över en tredjedel av de döda är barn, samtidigt som kliniker utsätts för attacker mitt under rekordstora biståndsnedskärningar.',
+        k: 'Utrikes & Hälsa · Bakgrund'
+      },
+      en: {
+        t: '5,904 dead in DR Congo: The world’s forgotten Ebola disaster in the shadows',
+        d: 'While Danish broadcasts spend hours on minor domestic spats, history’s second-largest Ebola outbreak has claimed 5,904 lives in DR Congo. More than a third of the dead are children, as clinics face armed attacks amid historic global aid cuts.',
+        k: 'World & Health · Background'
+      },
+      no: {
+        t: '5 904 døde i DR Kongo: Verdens glemte ebolakatastrofe i skyggen',
+        d: 'Mens danske nyhetsflater bruker timer på innenrikspolitiske krangler, har historiens nest største ebolautbrudd nå kostet 5 904 menneskeliv i DR Kongo. Over en tredjedel av de døde er barn, samtidig som klinikker angripes midt i historiske nødhjelpskutt.',
+        k: 'Utland & Helse · Bakgrunn'
+      }
+    },
+
+    'geneve-autonome-vaaben-draeberrobotter-2026': {
+      da: {
+        t: 'Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter',
+        d: 'Over 95 lande krævede bindende regler mod autonome våbensystemer under FN-forhandlingerne i Genève i november. Men ved daggry blokerede få militærmagter for en traktat. Imens reduceres kunstig intelligens i dansk mediedebat fortsat til kontorværktøjer og gymnasieopgaver.',
+        k: 'Udland & Sikkerhed · Analyse'
+      },
+      sv: {
+        t: 'Klockan 04.45 i Genève sköt stormakterna upp förbud mot mördarrobotar',
+        d: 'Över 95 länder krävde bindande regler mot autonoma vapensystem vid FN-förhandlingarna i Genève i november. Men i gryningen blockerade några få militärmakter ett avtal — medan dansk AI-debatt fortsätter att kretsa kring kontorsverktyg och gymnasieuppsatser.',
+        k: 'Utrikes & Säkerhet · Analys'
+      },
+      en: {
+        t: 'At 4:45 a.m. in Geneva, major powers stalled a ban on killer robots',
+        d: 'More than 95 countries demanded binding rules against lethal autonomous weapons at November’s UN talks in Geneva. At dawn, a handful of military powers blocked treaty negotiations — while Danish AI coverage remains fixated on office chatbots and homework.',
+        k: 'World & Security · Analysis'
+      },
+      no: {
+        t: 'Klokken 04.45 i Genève utsatte stormaktene forbud mot drapsroboter',
+        d: 'Over 95 land krevde bindende regler mot autonome våpensystemer under FN-forhandlingene i Genève i november. Men ved daggry blokkerte noen få militærmakter en traktat — mens dansk KI-debatt fortsatt reduseres til kontorverktøy og skolestiler.',
+        k: 'Utland & Sikkerhet · Analyse'
+      }
+    },
+
+    'icbc-kinesiske-statsbanker-europas-vindmarked-2026': {
+      da: {
+        t: 'Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked',
+        d: 'Fire millioner lækkede dokumenter fra verdens største bank viser, hvordan Beijing systematisk har finansieret kinesiske vindgiganters indtog i Europa. Herhjemme forklares modvinden i dansk vindindustri oftest med renter og råvarepriser. De fortrolige lånebøger tegner et langt dybere billede.',
+        k: 'Udland & Erhverv · Kulegravning'
+      },
+      sv: {
+        t: 'Läckta bankfiler avslöjar Kinas statliga miljardlån på Europas vindmarknad',
+        d: 'Fyra miljoner läckta dokument från världens största bank visar hur Peking systematiskt har finansierat kinesiska vindjättars intåg i Europa. I Danmark förklaras motvinden för vindindustrin oftast med räntor och råvarupriser — låneböckerna ger en betydligt djupare bild.',
+        k: 'Utrikes & Näringsliv · Granskning'
+      },
+      en: {
+        t: 'Leaked bank files reveal China’s state-backed billions in Europe’s wind market',
+        d: 'Nearly five million leaked files from the world’s largest bank show how Beijing systematically financed Chinese wind giants’ expansion across Europe. In Denmark, wind-sector headwinds are routinely blamed on interest rates and steel prices. The loan books tell a deeper story.',
+        k: 'World & Business · Investigation'
+      },
+      no: {
+        t: 'Lekkede bankfiler avslører Kinas statlige milliardlån i Europas vindmarked',
+        d: 'Fire millioner lekkede dokumenter fra verdens største bank viser hvordan Beijing systematisk har finansiert kinesiske vindgiganters inntog i Europa. I Danmark forklares motvinden i vindindustrien oftest med renter og råvarepriser — lånebøkene tegner et langt dypere bilde.',
+        k: 'Utland & Næringsliv · Granskning'
+      }
     }
   };
 
@@ -588,6 +680,420 @@
           '<p class="kilder"><strong>Pink Floyd</strong> (1973): «Us and Them» (tekst av Roger Waters, musikk av Richard Wright), utgitt på <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24. januar 2017): <em>DF er det mest annoncerende parti</em> — intervju med valgforsker Kasper Møller Hansen (Københavns Universitet) og folketingsmedlem Søren Søndergaard (DF). · <strong>Folketingets forhandlinger</strong> (31. januar 2019): 1. behandling av beslutningsforslag nr. B 66 om lange dyretransporter, sesjonen 2018–19, ft.dk.</p>'
         ].join('\n')
       }
+    },
+
+    'fn-skattekonvention-394-mia-dollar-2026': {
+      sv: {
+        heroAlt: 'FN:s generalförsamlingssal i New York med medlemsländernas bänkrader och talarstolen',
+        heroCap: 'Den 30 november 2026 återupptas förhandlingarna i FN om en bindande global skattekonvention som ska tvinga multinationella koncerner att betala skatt där deras anställda och kunder faktiskt finns. Foto: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>När statsbudgeten förhandlas på Christiansborg kan ett tresiffrigt miljonbelopp fylla dansk press från morgon till kväll i veckor. Men när en ny förhandlingsrunda om en historisk FN-skattekonvention värd 394 miljarder dollar om året inleddes den 30 november 2026 rådde nästan total tystnad i danska etablerade medier.</p>',
+          '<h2>Siffror ur öppna räkenskaper</h2>',
+          '<p>Siffrorna bakom förhandlingarna kommer från en analys av den brittiska forskningsorganisationen Tax Justice Network, granskad av det oberoende journalistnätverket ICIJ den 25 november 2026. Med hjälp av nya EU-krav på land-för-land-rapportering går det nu att mäta exakt var koncernerna tjänar sina pengar — och var de bokför dem.</p>',
+          '<p>Förslaget till FN-konvention vilar på en enkel princip: Multinationella bolag ska beskattas utifrån sina faktiska anställda och sin omsättning i varje land i stället för att flytta vinster genom brevlådebolag. Enbart den förändringen skulle enligt beräkningarna ge världens statskassor 394 miljarder dollar tillbaka varje år.</p>',
+          '<p>För enskilda teknikjättar är kalkylen påtaglig. Enligt studien skulle Microsoft betala över 2,7 miljarder dollar mer i bolagsskatt om året och Apple omkring 1,7 miljarder dollar mer om vinstflyttning till skatteparadis gjordes verkningslös.</p>',
+          '<p>De nya beräkningarna vilar dessutom på en betydligt säkrare grund än tidigare uppskattningar. Efter åratal av motstånd tvingades EU införa regler om offentlig land-för-land-redovisning som kräver att storkoncerner redovisar omsättning, personal och betald skat land för land.</p>',
+          '<h2>Europas dyra dubbelspel</h2>',
+          '<p>Det mest anmärkningsvärda i rapporten är dock inte skatteparadisens förluster, utan vilka som bromsar reformen. En grupp afrikanska stater har drivit fram konventionen i FN i frustration över årtionden av låsta OECD-förhandlingar, medan rika europeiska regeringar upprepade gånger har försökt urvattna eller blockera processen.</p>',
+          '<p>Maktkampen gäller själva rummet där reglerna skrivs. I Parisorganisationen OECD har de rika industriländerna i mer än ett halvt sekel suttit vid bordsändan, medan utvecklingsländerna i FN:s generalförsamling förhandlar på lika villkor med en röst per stat.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="Berlaymont-byggnaden i Bryssel, säte för Europeiska kommissionen">',
+          '<figcaption>EU-länderna väntas sammantaget återvinna över 90 miljarder dollar årligen vid ett uppbrott från bolagens vinstflyttning — men har ändå motarbetat att flytta skattereglerna till FN. Arkivfoto från Bryssel: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>Paradoxen är slående: Enligt Tax Justice Network står EU-länderna själva inför att hämta hem över 90 miljarder dollar extra om året och Storbritannien över 40 miljarder dollar. Endast de mest extrema skatteparadisen förlorar intäkter, medan vanliga välfärdsstater stärker sina offentliga finanser kraftigt.</p>',
+          '<p>Inför ICIJ påpekar danska Tove Ryding, skattekoordinator i det europeiska nätverket Eurodad, att reformen inte är ett nollsummespel mellan nord och syd. Hon framhåller dessutom att små och medelstora företag i dag konkurrerar på ojämlika villkor mot koncerner som flyttar vinster över gränserna.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Nyckeltal: Vad FN-skattekonventionen kan frigöra</h4>',
+          '<p><strong>394 miljarder dollar årligen</strong> globalt · <strong>Över 90 miljarder dollar</strong> årligen till EU-länderna · <strong>16 miljarder dollar</strong> förlorade i Afrika under ett år (motsvarande en fjärdedel av kontinentens offentliga hälsobudgetar) · <strong>2,5 miljarder dollar</strong> extra till Nigeria — fem gånger FN:s nödhjälpsappell för landets nordöstra krisområde.</p>',
+          '</aside>',
+          '<h2>Afrika betalar hälsopriset</h2>',
+          '<p>För utvecklingsländerna handlar skatteflykten om livsviktig samhällsdrift. Afrika förlorade enligt analysen 16 miljarder dollar på vinstflyttning under ett år — ett belopp som motsvarar en fjärdedel av samtliga afrikanska regeringars vårdbudgetar. Får länderna hem sina egna skatteintäkter minskar beroendet av dyra lån och politiskt villkorat bistånd.</p>',
+          '<p>Enbart Nigeria skulle enligt beräkningarna kunna driva in 2,5 miljarder dollar extra om året genom ett bindande FN-avtal. Det motsvarar fem gånger hela FN:s humanitära appell för 2026 till de miljontals människor som drivits på flykt i landets konfliktdrabbade nordöstra del.</p>',
+          '<h2>Dansk debatt i blindo</h2>',
+          '<p>När nyheten ändå knappt syns i danska tv-studior och morgontidningar beror det på en invand vana att behandla skattepolitik som ett rent nationellt kalkylblad. Man debatterar marginella inhemska avgifter men frågar sällan efter Europas förhandlingslinje i New York och Bryssel.</p>',
+          '<p>Därmed går danska väljare och företagare miste om den verkliga maktberättelsen: att europeiska huvudstäder utåt fördömer skatteparadis, men bakom stängda dörrar motarbetar just det verktyg som både kan finansiera välfärd i Europa och ge lokala företag rättvis konkurrens.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25 november 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (av Micah Reddy, inkl. intervju med Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (november 2026): Analys av global bolagsbeskattning och vinstflyttning baserad på offentliga land-för-land-data i EU. · <strong>FN:s mellanstatliga förhandlingskommitté</strong> (30 november 2026): Återupptagna förhandlingar om en ramkonvention för internationellt skattesamarbete.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'The United Nations General Assembly Hall in New York with member-state seating and rostrum',
+        heroCap: 'On 30 November 2026, negotiations resume at the United Nations on a binding global tax convention requiring multinational corporations to pay tax where their staff and customers actually operate. Photo: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Whenever Denmark’s annual budget is negotiated at Christiansborg, a few hundred million kroner can dominate domestic news channels from morning till night for weeks. Yet as a critical round of talks on a $394-billion-a-year UN tax convention opened on 30 November 2026, Danish mainstream outlets remained almost entirely silent.</p>',
+          '<h2>Hard numbers from public filings</h2>',
+          '<p>The figures behind the talks come from a study by the UK-based Tax Justice Network, examined by the International Consortium of Investigative Journalists (ICIJ) on 25 November 2026. Drawing on newly mandatory EU country-by-country disclosures, researchers can now measure precisely where multinationals generate profit — and where they book it.</p>',
+          '<p>The proposed UN convention rests on a straightforward rule: multinational groups should be taxed according to their real workforce and sales in each country rather than shifting profits through shell entities. That single reform would return an estimated $394 billion to public treasuries worldwide every year.</p>',
+          '<p>For individual tech giants, the numbers are stark. Under the study’s model, Microsoft would owe more than $2.7 billion in additional corporate tax annually, while Apple would pay over $1.7 billion more once artificial profit shifting into tax havens is neutralised.</p>',
+          '<p>Crucially, these calculations stand on far firmer ground than earlier estimates. After years of corporate lobbying, EU public country-by-country reporting rules now compel large multinationals to disclose revenue, headcount and tax paid in individual jurisdictions in black and white.</p>',
+          '<h2>Europe’s costly double game</h2>',
+          '<p>Yet the study’s most striking finding is not how much tax havens stand to lose, but who is stalling the reform. African nations spearheaded the UN process after decades of deadlocked talks at the OECD, whereas wealthy European governments have repeatedly sought to dilute or block the convention.</p>',
+          '<p>At heart, the clash is over who gets to write global tax rules. Inside the Paris-based OECD, rich industrial nations have dominated the table for more than half a century; at the UN General Assembly, developing countries negotiate on an equal footing with one vote per state.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="The Berlaymont building in Brussels, headquarters of the European Commission">',
+          '<figcaption>EU member states collectively stand to recover more than $90 billion a year by curbing corporate profit shifting — yet have resisted moving global tax rulemaking to the UN. File photo from Brussels: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>The paradox is glaring: according to the Tax Justice Network, EU member states themselves stand to recoup more than $90 billion a year, and the United Kingdom over $40 billion. Only aggressive tax havens lose revenue, while ordinary welfare states gain substantial fiscal room.</p>',
+          '<p>Speaking to ICIJ, Danish tax expert Tove Ryding of the European network Eurodad emphasised that global tax reform is not a zero-sum contest between North and South. She also noted that domestic small and medium-sized businesses face unfair competition whenever global rivals shift profits offshore.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Key figures: What the proposed UN tax convention could unlock</h4>',
+          '<p><strong>$394 billion a year</strong> globally · <strong>Over $90 billion a year</strong> for EU member states · <strong>$16 billion</strong> lost across Africa in a single year (equal to a quarter of continental public health spending) · <strong>$2.5 billion</strong> recouped by Nigeria — five times the UN’s 2026 humanitarian appeal for its conflict-hit northeast.</p>',
+          '</aside>',
+          '<h2>Africa pays in public health</h2>',
+          '<p>For lower-income nations, corporate tax abuse directly starves essential services. Africa lost $16 billion to profit shifting in 2023 alone — roughly a quarter of all African governments’ combined public healthcare budgets. Recovering domestic tax revenue reduces reliance on high-interest debt and conditional foreign aid.</p>',
+          '<p>Nigeria alone could recoup $2.5 billion a year under a binding UN convention. That sum equals five times the entire 2026 UN humanitarian appeal for millions of people displaced across Nigeria’s conflict-torn northeast.</p>',
+          '<h2>Denmark’s blind spot</h2>',
+          '<p>Why, then, does a story of this magnitude barely register on Danish evening television or front pages? Largely because domestic coverage treats taxation as a closed national spreadsheet — obsessing over minor domestic levies while ignoring Europe’s negotiating stance in New York and Brussels.</p>',
+          '<p>As a result, voters and local businesses miss the real story of power: European capitals publicly denounce tax havens, yet work behind closed doors to stall the very mechanism that could fund European public services and restore fair competition.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25 November 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (by Micah Reddy, including interview with Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (November 2026): Global corporate profit-shifting study using EU country-by-country disclosures. · <strong>UN Intergovernmental Negotiating Committee</strong> (30 November 2026): Resumed negotiations on a UN Framework Convention on International Tax Cooperation.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'FNs generalforsamlingssal i New York med medlemslandenes rekker og talerstolen',
+        heroCap: 'Den 30. november 2026 gjenopptas forhandlingene i FN om en bindende global skattekonvensjon som skal tvinge flernasjonale konserner til å betale skatt der deres ansatte og kunder reelt befinner seg. Foto: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Når det forhandles statsbudsjett på Christiansborg, kan et tresifret millionbeløp fylle dansk presse fra morgen til kveld i ukevis. Men da en ny forhandlingsrunde om en historisk FN-skattekonvensjon til 394 milliarder dollar i året startet 30. november 2026, var det nesten helt stille i danske riksmedier.</p>',
+          '<h2>Tall fra åpne regnskaper</h2>',
+          '<p>Tallene bak forhandlingene stammer fra en analyse fra den britiske forskningsorganisasjonen Tax Justice Network, gjennomgått av det uavhengige journalistnettverket ICIJ 25. november 2026. Ved hjelp av nye EU-krav om land-for-land-regnskaper kan man nå måle nøyaktig hvor konsernene tjener pengene — og hvor de bokfører dem.</p>',
+          '<p>Forslaget til FN-konvensjon bygger på et enkelt prinsipp: Flernasjonale selskaper skal skattlegges etter reelle ansatte og omsetning i hvert land fremfor å flytte overskudd gjennom postkasseselskaper. Alene dette grepet vil ifølge beregningene gi verdens statskasser 394 milliarder dollar tilbake hvert eneste år.</p>',
+          '<p>For enkelte teknologigiganter er regnestykket konkret. Ifølge undersøkelsen ville Microsoft måtte betale over 2,7 milliarder dollar mer i selskapsskatt årlig, mens Apple ville få en ekstraregning på 1,7 milliarder dollar dersom overskuddsflytting til skatteparadiser ble stoppet.</p>',
+          '<p>De nye tallene hviler dessuten på et langt sikrere grunnlag enn tidligere anslag. Etter langvarig press måtte EU innføre regler om offentlig land-for-land-rapportering som tvinger storkonserner til å vise omsetning, ansatte og betalt skatt i hvert enkelt land svart på hvitt.</p>',
+          '<h2>Europas dyre dobbeltspill</h2>',
+          '<p>Det mest oppsiktsvekkende i rapporten er likevel ikke skatteparadisenes tap, men hvem som bremser reformen. En gruppe afrikanske land har drevet konvensjonen frem i FN i frustrasjon over tiår med fastlåste OECD-forhandlinger, mens rike europeiske regjeringer gjentatte ganger har forsøkt å utvanne eller blokkere prosessen.</p>',
+          '<p>Maktkampen gjelder selve rommet der reglene skrives. I Paris-organisasjonen OECD har de rike industrilandene i mer enn et halvt århundre sittet ved bordenden, mens utviklingslandene i FNs generalforsamling forhandler på like fot med én stemme til hver stat.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="Berlaymont-bygningen i Brussel, hovedsete for Europakommisjonen">',
+          '<figcaption>EU-landene står samlet til å gjenvinne over 90 milliarder dollar årlig ved et oppgjør med selskapers overskuddsflytting — men har likevel motarbeidet å flytte skattereglene til FN. Arkivfoto fra Brussel: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>Paradokset er tydelig: Ifølge Tax Justice Network står EU-landene selv til å hente inn over 90 milliarder dollar ekstra i året, og Storbritannia over 40 milliarder dollar. Kun de mest ekstreme skatteparadisene vil tape inntekter, mens vanlige velferdsstater styrker sine offentlige finanser betydelig.</p>',
+          '<p>Overfor ICIJ påpeker danske Tove Ryding, skattekoordinator i det europeiske nettverket Eurodad, at reformen ikke er et nullsumspill mellom nord og sør. Hun fremhever også at små og mellomstore bedrifter i dag konkurrerer på ulike vilkår mot konserner som kan flytte overskudd over grensene.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Nøkkeltall: Hva FN-skattekonvensjonen kan frigjøre</h4>',
+          '<p><strong>394 mrd. dollar årlig</strong> globalt · <strong>Over 90 mrd. dollar</strong> årlig til EU-landene · <strong>16 mrd. dollar</strong> tapt i Afrika på ett år (tilsvarende en fjerdedel av kontinentets offentlige helsebudsjetter) · <strong>2,5 mrd. dollar</strong> ekstra til Nigeria — fem ganger FNs nødhjelpsappell til landets nordøstlige kriseområde.</p>',
+          '</aside>',
+          '<h2>Afrika betaler helseprisen</h2>',
+          '<p>For utviklingslandene handler skatteflukten om livsviktig drift. Afrika mistet ifølge analysen 16 milliarder dollar til overskuddsflytting på ett år — et beløp som tilsvarer en fjerdedel av samtlige afrikanske regjeringers helseutgifter. Får landene sine egne skatteinntekter hjem, reduseres avhengigheten av dyre lån og politisk betinget bistand.</p>',
+          '<p>Alene Nigeria står ifølge beregningene til å kunne inndrive 2,5 milliarder dollar ekstra i året gjennom en bindende FN-avtale. Det tilsvarer fem ganger hele FNs humanitære nødhjelpsappell for 2026 til millionene som er drevet på flukt i landets konfliktrammede nordøstlige region.</p>',
+          '<h2>Dansk debatt i blinde</h2>',
+          '<p>Når saken likevel fyller forsvinnende lite i danske tv-studioer og morgenaviser, skyldes det en inngrodd vane med å behandle skattepolitikk som et rent nasjonalt regneark. Man diskuterer marginale avgifter hjemme, men spør sjelden etter den europeiske forhandlingslinjen i New York og Brussel.</p>',
+          '<p>Dermed går danske velgere og næringsdrivende glipp av den egentlige makthistorien: at europeiske hovedsteder utad fordømmer skatteparadiser, men bak lukkede dører motarbeider verktøyet som både kunne finansiere velferd i Europa og gi lokale bedrifter rettferdig konkurranse.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25. november 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (av Micah Reddy, inkl. intervju med Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (november 2026): Analyse av global selskapsbeskatning og overskuddsflytting basert på offentlige land-for-land-regnskapsdata i EU. · <strong>FNs mellomstatlige forhandlingskomité</strong> (30. november 2026): Gjenopptakelse av forhandlingene om en rammekonvensjon for internasjonalt skattesamarbeid.</p>'
+        ].join('\n')
+      }
+    },
+
+    'dr-congo-glemte-ebola-katastrofe-2026': {
+      sv: {
+        heroAlt: 'FN-personal lossar medicinsk utrustning från transportflygplan i Beni i Nordkivu, Kongo-Kinshasa',
+        heroCap: 'Logistiken i östra Kongo-Kinshasa är pressad till bristningsgränsen av väpnade strider och nedskurna nödhjälpsbudgetar. Arkivfoto från Beni i Nordkivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>När västerländska flygplatser 2014 fruktade enstaka importerade smittfall rensade danska tv-kanaler tablåerna med gula extrainslag. I november 2026 pågår världens näst största ebolaepidemi någonsin i Demokratiska republiken Kongo — och möts i Danmark av en nästan förlamande tystnad.</p>',
+          '<h2>Rekordutbrott i åtta provinser</h2>',
+          '<p>Enligt EU:s smittskyddsmyndighet ECDC hade det per den 25 november 2026 registrerats 12 021 bekräftade fall av Bundibugyo-ebolavirus och 5 904 dödsfall i Kongo-Kinshasa. Det gör utbrottet, som klassades som internationellt hälsonödläge i maj, till det dödligaste i landets historia.</p>',
+          '<p>Smittan har spridit sig till åtta av landets 26 provinser med Ituri och Nordkivu som hårdast drabbade epicentra. Enbart i Ituri har 8 140 människor bekräftats smittade och 3 843 avlidit i 28 hälsozoner, medan Nordkivu räknar 3 181 fall och 1 779 döda.</p>',
+          '<p>Därtill registrerar hälsomyndigheterna fortsatt smittspridning i Haut-Uélé med 561 fall och 240 döda samt i Tshopo med 111 fall och 35 döda. Endast 3 332 patienter har hittills skrivits ut som tillfrisknade under utbrottet, som är landets sjuttonde sedan viruset först upptäcktes där 1976.</p>',
+          '<p>Bekämpningen försvåras kraftigt av att epidemin orsakas av den mer sällsynta Bundibugyo-stammen snarare än den vanligare Zaire-varianten. Läkare och hjälpteam har därför inte kunnat använda samma godkända vaccinlager som bromsade tidigare utbrott i regionen.</p>',
+          '<p>Samtidigt varnar ECDC öppet för att mörkertalet sannolikt är ännu högre. Endast 85,1 procent av kända smittkontakter kunde följas upp i slutet av november, och mindre importerade smittkedjor har redan spårats till bland annat Kenya, där nio fall och två dödsfall registrerades före indämning.</p>',
+          '<h2>Barnen bär den tyngsta bördan</h2>',
+          '<p>Bakom de torra epidemiologiska tabellerna döljer sig en barnkatastrof. En sammanställning från FN:s barnfond UNICEF visar att barn utgör 28 procent av alla bekräftat smittade och hela 35 procent av de registrerade dödsfallen under det pågående utbrottet.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Sjukvårdsarbetare får skyddsglasögon och skyddsdräkt justerade inför inträde på en ebolaavdelning">',
+          '<figcaption>Vårdpersonal arbetar under extrem smittrisk och säkerhetspress på isoleringsavdelningarna samtidigt som minst 94 attacker mot sjukvården har verifierats under utbrottet. Arkivfoto: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Bland smittade barn under fem år är dödligheten enligt UNICEF uppe på skakande 72 procent. Samtidigt dokumenterar WHO och den oberoende nyhetsredaktionen <em>The New Humanitarian</em> att vårdpersonal själva smittas, strejkar över uteblivna löner och utsätts för väpnade överfall.</p>',
+          '<p>Minst 94 attacker mot vårdinrättningar och personal har verifierats i just de zoner där viruset sprids snabbast. Varje gång en klinik beskjuts eller måste evakueras bryter smittspårningen samman i veckor, varefter nya byar drabbas utan tillgång till isolering och vård.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Dokumenterat läge per 25 november 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12 021 bekräftade fall</strong> och <strong>5 904 döda</strong> i Kongo-Kinshasa · <strong>8 provinser</strong> drabbade · <strong>72 % dödlighet</strong> bland smittade barn under 5 år · <strong>94 verifierade attacker</strong> mot sjukvården · <strong>62 % minskning</strong> av det globala livsmedels- och nödhjälpsstödet till världens fem värsta svältzoner sedan 2022.</p>',
+          '</aside>',
+          '<h2>Nödhjälpen skuren in på bara benet</h2>',
+          '<p>Epidemin sammanfaller med en historisk uttorkning av västliga biståndsbudgetar. Enligt FN-organen FAO och WFP har finansieringen för livsmedelssäkerhet och näring i världens fem mest kritiska svältzoner — däribland Sudan, Sydsudan och Somalia — rasat med 62 procent från 5,1 till 2,0 miljarder dollar.</p>',
+          '<p>När både USA och en rad europeiska givarländer skär djupt i det humanitära biståndet märks effekten vid frontlinjen omedelbart. Isoleringscenter saknar basal skyddsutrustning, rent vatten och näringstillskott för försvagade barn medan obetalda lokala vårdarbetare kämpar för sina egna familjers överlevnad.</p>',
+          '<h2>När katastrofen tappar nyhetsvärde</h2>',
+          '<p>Att nästan 6 000 döda kongoleser ändå knappt ger ett enda inslag i danska kvällssändningar blottlägger ett skevt nyhetskriterium. Så länge smittan inte står i en europeisk ankomsthall behandlas både epidemin och kollapsen i den internationella hjälpkedjan som avlägset bakgrundsbrus.</p>',
+          '<p>Men varken virus eller globala försörjningskriser respekterar redaktionella gränser i Köpenhamn. En journalistik som bara riktar kameran mot världen när faran knackar på vår egen ytterdörr sviker sin mest grundläggande uppgift: att förklara verkligheten medan det fortfarande går att agera.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19 &amp; 26 november 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data per 24–25 november 2026). · <strong>UNICEF</strong> (13 november 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (november 2026): Rapportering om attacker mot vårdinrättningar i östra Kongo-Kinshasa. · <strong>FAO &amp; WFP</strong> (november 2026): <em>Hunger Hotspots</em>-rapport om fallet i global nödhjälpsfinansiering.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'UN personnel unload medical supplies from an aircraft in Beni, North Kivu, Democratic Republic of the Congo',
+        heroCap: 'Medical logistics in eastern DR Congo are stretched to breaking point by armed conflict and slashed humanitarian budgets. File photo from Beni, North Kivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>When Western airports feared isolated imported cases back in 2014, Danish broadcasters cleared their schedules for wall-to-wall breaking-news banners. In November 2026, the second-largest Ebola epidemic in human history is unfolding in the Democratic Republic of the Congo — met in Denmark by near-complete media silence.</p>',
+          '<h2>Record outbreak across eight provinces</h2>',
+          '<p>According to the European Centre for Disease Prevention and Control (ECDC), 12,021 confirmed cases of Bundibugyo Ebola virus disease and 5,904 deaths had been recorded in DR Congo as of 25 November 2026. Declared a Public Health Emergency of International Concern in May, it is now the deadliest outbreak in Congolese history.</p>',
+          '<p>Transmission has spread across eight of the country’s 26 provinces, with Ituri and North Kivu bearing the heaviest toll. In Ituri alone, 8,140 confirmed cases and 3,843 deaths span 28 health zones, while North Kivu has recorded 3,181 cases and 1,779 deaths.</p>',
+          '<p>Active chains of transmission also persist in Haut-Uélé, with 561 cases and 240 deaths, and Tshopo, with 111 cases and 35 deaths. Only 3,332 patients have recovered so far in what is DR Congo’s seventeenth Ebola outbreak since the virus was first identified there in 1976.</p>',
+          '<p>Containment has been severely complicated by the fact that the epidemic is driven by the rarer Bundibugyo strain rather than the Zaire species. Front-line teams could not simply deploy existing stockpiles of Zaire-specific vaccines that helped curb earlier outbreaks in the region.</p>',
+          '<p>Meanwhile, ECDC warns openly that under-reporting remains likely. Only 85.1 percent of listed contacts were successfully followed up in late November, and imported transmission chains have already reached neighbouring states including Kenya, where nine cases and two deaths were traced before containment.</p>',
+          '<h2>Children bear the heaviest toll</h2>',
+          '<p>Behind the epidemiological tables lies an acute crisis for children. Figures published by UNICEF in November show that children account for 28 percent of confirmed infections and fully 35 percent of recorded deaths in DR Congo’s current outbreak.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Health worker having protective goggles and suit adjusted before entering an Ebola treatment unit">',
+          '<figcaption>Health staff work under extreme infection risk and security pressure inside isolation wards, as at least 94 attacks on health care have been verified during the outbreak. File photo: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Among infected children under five, the case fatality rate stands at a staggering 72 percent, UNICEF reports. At the same time, WHO and the independent outlet <em>The New Humanitarian</em> document front-line health workers falling ill, striking over unpaid wages and facing armed assaults.</p>',
+          '<p>At least 94 attacks on health facilities and medical staff have been verified in the very zones where the virus is spreading fastest. Each time a clinic comes under fire or evacuates, contact tracing collapses for weeks, leaving surrounding villages without isolation or care.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Documented toll as of 25 November 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12,021 confirmed cases</strong> and <strong>5,904 deaths</strong> in DR Congo · <strong>8 provinces</strong> affected · <strong>72% fatality rate</strong> among infected children under age five · <strong>94 verified attacks</strong> on health care · <strong>62% drop</strong> in global food and nutrition funding for the world’s five worst hunger hotspots since 2022.</p>',
+          '</aside>',
+          '<h2>Humanitarian aid cut to the bone</h2>',
+          '<p>The epidemic coincides with a historic contraction in Western aid budgets. According to UN agencies FAO and WFP, funding for food security and nutrition across the world’s five most critical hunger hotspots — including Sudan, South Sudan and Somalia — has plunged 62 percent, from $5.1 billion to $2.0 billion.</p>',
+          '<p>When both Washington and major European donors slash humanitarian budgets simultaneously, front-line clinics feel the shock immediately. Isolation wards run short of basic protective gear, clean water and therapeutic food for malnourished children while unpaid local nurses struggle to feed their own families.</p>',
+          '<h2>When catastrophe loses news value</h2>',
+          '<p>That nearly 6,000 Congolese deaths barely merit a segment on Danish evening news exposes a skewed editorial standard. So long as the virus is not standing in a European arrivals hall, both the epidemic and the unravelling of global humanitarian relief are treated as distant background noise.</p>',
+          '<p>Yet neither pathogens nor global supply shocks respect newsroom borders in Copenhagen. Journalism that points its cameras at the wider world only when danger knocks on our own front door abandons its most basic duty: explaining reality while action can still save lives.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19 &amp; 26 November 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data as of 24–25 November 2026). · <strong>UNICEF</strong> (13 November 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (November 2026): Reporting on attacks against health facilities in eastern DR Congo. · <strong>FAO &amp; WFP</strong> (November 2026): <em>Hunger Hotspots</em> humanitarian funding figures.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'FN-mannskap losser medisinsk utstyr fra transportfly i Beni i Nord-Kivu, DR Kongo',
+        heroCap: 'Logistikken i det østlige DR Kongo er presset til bristepunktet av væpnede kamper og nedskårne nødhjelpsbudsjetter. Arkivfoto fra Beni i Nord-Kivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>Da vestlige flyplasser i 2014 fryktet enkelte importerte smittetilfeller, ryddet danske tv-stasjoner sendeflaten med gule ekstrasendinger. I november 2026 utspiller verdens nest største ebolaepidemi noensinne seg i Den demokratiske republikken Kongo — og møtes i Danmark av nesten lammende taushet.</p>',
+          '<h2>Rekordutbrudd i åtte provinser</h2>',
+          '<p>Ifølge Det europeiske smittevernbyrået ECDC var det per 25. november 2026 registrert 12 021 bekreftede tilfeller av Bundibugyo-ebolavirus og 5 904 dødsfall i DR Kongo. Det gjør utbruddet, som ble erklært internasjonal folkehelsekrise i mai, til det dødeligste i landets historie.</p>',
+          '<p>Smitten har spredt seg til åtte av landets 26 provinser med Ituri og Nord-Kivu som hardest rammede episentre. Alene i Ituri er 8 140 mennesker bekreftet smittet og 3 843 døde på tvers av 28 helsesoner, mens Nord-Kivu teller 3 181 tilfeller og 1 779 dødsfall.</p>',
+          '<p>I tillegg registrerer helsemyndighetene fortsatt smittekjeder i Haut-Uélé med 561 tilfeller og 240 døde samt i Tshopo med 111 tilfeller og 35 døde. Bare 3 332 pasienter er hittil friskmeldt under utbruddet, som er DR Kongos syttende siden viruset først ble oppdaget i landet i 1976.</p>',
+          '<p>Bekjempelsen vanskeliggjøres kraftig av at epidemien skyldes den sjeldnere Bundibugyo-stammen fremfor den mer utbredte Zaire-varianten. Dermed har leger og hjelpemannskaper ikke kunnet trekke på de samme godkjente vaksinelagrene som bremset tidligere utbrudd i regionen.</p>',
+          '<p>Samtidig advarer ECDC åpent om at mørketallet trolig er enda høyere. Bare 85,1 prosent av de kjente smittekontaktene kunne følges opp i slutten av november, og mindre importerte smittekjeder er allerede registrert i blant annet Kenya, der ni tilfeller og to dødsfall ble sporet før inndemming.</p>',
+          '<h2>Barna bærer den tyngste byrden</h2>',
+          '<p>Bak de tørre epidemiologiske tabellene skjuler det seg en barnekatastrofe. En opptelling fra FNs barnefond UNICEF viser at barn utgjør 28 prosent av alle bekreftet smittede og hele 35 prosent av de registrerte dødsfallene under det nåværende utbruddet i DR Kongo.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Helsearbeider får justert vernebriller og beskyttelsesdrakt før adgang til en ebola-behandlingsenhet">',
+          '<figcaption>Helsepersonell arbeider under ekstrem smitterisiko og sikkerhetspress på isolasjonsavdelingene, mens minst 94 angrep på helsevesenet er verifisert under utbruddet. Arkivfoto: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Blant smittede barn under fem år er dødeligheten ifølge UNICEF oppe i rystende 72 prosent. Samtidig dokumenterer WHO og det uavhengige nyhetsmediet <em>The New Humanitarian</em> at helsearbeidere selv blir smittet, streiker over manglende lønn og rammes av væpnede overfall.</p>',
+          '<p>Minst 94 angrep på helseinstitusjoner og personell er blitt verifisert i nettopp de sonene der viruset sprer seg raskest. Hver gang en klinikk beskytes eller må evakueres, bryter smittesporingen sammen i ukevis, og nye landsbyer rammes uten tilgang til isolasjon og behandling.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Dokumenterte tall per 25. november 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12 021 bekreftede tilfeller</strong> og <strong>5 904 døde</strong> i DR Kongo · <strong>8 provinser</strong> berørt · <strong>72 % dødelighet</strong> blant smittede barn under 5 år · <strong>94 verifiserte angrep</strong> på helsevesenet · <strong>62 % fall</strong> i global mat- og nødhjelpsstøtte til verdens fem verste sultsoner siden 2022.</p>',
+          '</aside>',
+          '<h2>Nødhjelpen skåret til beinet</h2>',
+          '<p>Epidemien faller sammen med en historisk uttørking av vestlige bistandsbudsjetter. Ifølge FN-organisasjonene FAO og WFP er finansieringen til matsikkerhet og ernæring i verdens fem mest kritiske sultsoner — blant annet Sudan, Sør-Sudan og Somalia — falt med 62 prosent fra 5,1 til 2,0 milliarder dollar.</p>',
+          '<p>Når både USA og en rekke europeiske giverland kutter dypt i humanitær bistand, treffer det frontlinjen umiddelbart. Isolasjonssentre mangler grunnleggende smittevernutstyr, rent vann og ernæringstilskudd til svekkede barn, mens ubetalte lokalt ansatte helsearbeidere kjemper for sine egne familiers overlevelse.</p>',
+          '<h2>Når katastrofen mister nyhetsverdi</h2>',
+          '<p>At nesten 6 000 døde kongolesere likevel knapt utløser et innslag i danske kveldssendinger, avslører et skjevt nyhetskriterium. Så lenge smitten ikke står i en europeisk ankomsthall, behandles både epidemien og sammenbruddet i den internasjonale nødhjelpskjeden som fjern bakgrunnsstøy.</p>',
+          '<p>Men verken virus eller globale forsyningskriser respekterer redaksjonelle grenser i København. En journalistikk som bare retter kameraet mot verden når faren banker på vår egen inngangsdør, svikter sin mest grunnleggende oppgave: å forklare virkeligheten mens det fortsatt kan handles.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19. &amp; 26. november 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data per 24.–25. november 2026). · <strong>UNICEF</strong> (13. november 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (november 2026): Rapportering om angrep på helseinstitusjoner i det østlige DR Kongo. · <strong>FAO &amp; WFP</strong> (november 2026): <em>Hunger Hotspots</em>-oppgjørelse over fallet i global nødhjelpsfinansiering.</p>'
+        ].join('\n')
+      }
+    },
+
+    'geneve-autonome-vaaben-draeberrobotter-2026': {
+      sv: {
+        heroAlt: 'Palais des Nations i Genève, säte för FN:s nedrustnings- och vapenkonferenser',
+        heroCap: 'I Palais des Nations i Genève avslutades FN:s sjunde översynskonferens för vapenkonventionen först klockan 04.45 lördag morgon den 21 november 2026 — utan mandat för ett bindande avtal. Foto: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Öppnar man en dansk tidning eller slår på en debatt om artificiell intelligens kretsar samtalet nästan alltid kring samma saker: chattbottar på kommunkontoret, kursrörelser i amerikanska teknikaktier och gymnasieelever som frestas att fuska med uppsatser. Samtidigt skrivs krigets folkrätt om i tysthet i Genève.</p>',
+          '<h2>Övertid bakom stängda dörrar</h2>',
+          '<p>Lördagen den 21 november 2026 klockan 04.45 på morgonen föll klubban vid FN:s sjunde översynskonferens under konventionen om vissa konventionella vapen, CCW. Konferensen samlas bara vart femte år och hade pekats ut som det avgörande fönstret för att sätta rättsliga gränser för dödliga autonoma vapensystem.</p>',
+          '<p>Stödet från världens länder var annars massivt. Månaden innan hade 163 stater röstat ja till förhandlingar i FN:s generalförsamlings första utskott, och i själva salen i Genève krävde över 95 länder omedelbara förhandlingar om ett juridiskt bindande protokoll för mänsklig kontroll över vapenmakt.</p>',
+          '<p>Både FN:s generalsekreterare António Guterres och Internationella rödakorskommittén hade i åratal pekat ut 2026 som absolut tidsgräns för ett globalt regelverk. Kravet från människorättsorganisationer som Human Rights Watch och Amnesty International var tydligt: ett totalförbud mot vapen som väljer ut människor som mål utan mänskligt ingripande.</p>',
+          '<p>Men eftersom CCW kräver full enhällighet bland de 128 deltagarländerna kunde en handfull stora vapenproducerande stater — däribland USA och Ryssland — lägga in ett reellt veto. Stora delar av mötena stängdes dessutom för både journalister, forskare och civilsamhälle efter ryska procedurmanövrer.</p>',
+          '<h2>Två års ny förhalning</h2>',
+          '<p>Resultatet blev enligt konferensordföranden Julien Thoni en urvattnad kompromiss om att bara ägna ytterligare två år åt att »fördjupa« möjliga ramar utan löfte om ett bindande avtal. Hos organisationerna bakom kampanjen Stop Killer Robots och Mines Action Canada möttes utfallet av skarp kritik efter tretton års samtal.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="Militär MQ-9 Reaper-drönare på startbanan vid Creech Air Force Base med berg i bakgrunden">',
+          '<figcaption>Övergången från fjärrstyrda drönare till algoritmisk målsökning rycker snabbt ut på dagens slagfält medan folkrätten hålls kvar i oförpliktande arbetsgrupper. Arkivfoto: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>Som Mines Action Canadas chef Erin Hunt påpekade efter nattmötet väntar inte vapentekniken artigt på diplomatiska arbetsgrupper. Algoritmisk målsökning, där sensorer och mjukvara själva identifierar och angriper mål utan meningsfullt mänskligt godkännande, rycker redan in i pågående konflikter.</p>',
+          '<p>Konsekvenserna för civila syns i konfliktdata från organisationen ACLED. Enbart i Sudan dödade drönarattacker över 880 människor mellan januari och april 2026 och stod under perioden för mer än 80 procent av samtliga registrerade civila dödsfall i kriget.</p>',
+          '<p>Rättsligt lämnar blockaden i Genève ett farligt tomrum i folkrätten. När en algoritm förväxlar en hjälpsändning eller en skolgård med ett militärt mål blir det i praktiken nästan omöjligt att utkräva straffrättsligt ansvar av vare sig befälhavare, programmerare eller vapentillverkare.</p>',
+          '<p>Därför uppmanar koalitionen Stop Killer Robots nu FN:s majoritetsländer att helt lämna det låsta Genèveforumet och inleda en självständig avtalsprocess i generalförsamlingen — precis som stater gjorde när förbuden mot truppminor 1997 och klustervapen 2008 blockerades av stormakterna.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Fakta: Kampen om autonoma vapen i FN (november 2026)</h4>',
+          '<p><strong>163 FN-länder</strong> röstade i oktober 2026 för förhandlingar · <strong>Över 95 stater</strong> krävde ett bindande avtal på mötet i Genève 16–21 november · <strong>Konsensusregeln</strong> i CCW gav några få militärmakter möjlighet att skjuta upp uppgörelsen i ytterligare <strong>två år</strong>.</p>',
+          '</aside>',
+          '<h2>Det ytliga AI-samtalet</h2>',
+          '<p>Just här blir kontrasten mot dansk medierapportering tydlig. Även när internationella vapenförhandlingar nämns kort i nyhetstelegram förklaras räckvidden sällan på djupet: att stater med öppna ögon avvisar en lagbunden gräns för maskiners rätt att fatta beslut om liv och död.</p>',
+          '<h2>Frågan Danmark bör ställa</h2>',
+          '<p>Danmark rustar under dessa år upp för historiska miljardbelopp och investerar tungt i försvarsteknik, sensorer och obemannade system. När offentligheten nöjer sig med småprat om kontors-AI i stället för kritisk journalistik om Genèveförhandlingarna försvagas den demokratiska kontrollen över framtidens krigföring.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>FN:s 7:e översynskonferens för vapenkonventionen (CCW)</strong> (Genève, 16–21 november 2026): Slutmandat presenterat av ordförande Julien Thoni kl. 04.45 den 21 november 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12 november 2026): Gemensamt uttalande inför CCW-konferensen. · <strong>Mines Action Canada</strong> (21 november 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (uttalande av Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Sammanställning av drönarattacker och civila offer i Sudan.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'The Palais des Nations in Geneva, home to United Nations disarmament and arms-control conferences',
+        heroCap: 'At the Palais des Nations in Geneva, the UN’s Seventh Review Conference of the Convention on Certain Conventional Weapons finally adjourned at 4:45 a.m. on Saturday 21 November 2026 — without a mandate for a binding treaty. Photo: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Open a Danish newspaper or tune into a broadcast debate on artificial intelligence, and the discussion almost invariably revolves around the same topics: municipal office chatbots, swings in US tech stocks and high-school essays written by software. Meanwhile, the laws of war are quietly being rewritten in Geneva.</p>',
+          '<h2>All-night talks behind closed doors</h2>',
+          '<p>At 4:45 a.m. on Saturday 21 November 2026, the gavel fell at the UN’s Seventh Review Conference of the Convention on Certain Conventional Weapons (CCW). Convened only once every five years, the conference had been billed as the decisive moment to place binding legal limits on lethal autonomous weapons systems.</p>',
+          '<p>Global support for action was overwhelming. One month earlier, 163 states had voted in favour of action in the UN General Assembly’s First Committee, and inside the Geneva hall itself more than 95 countries called for immediate negotiations on a legally binding protocol ensuring meaningful human control over the use of force.</p>',
+          '<p>Both UN Secretary-General António Guterres and the International Committee of the Red Cross had spent years pointing to 2026 as the firm deadline for international rules. Rights groups including Human Rights Watch and Amnesty International demanded a clear prohibition on weapons that target human beings without human intervention.</p>',
+          '<p>Yet because the CCW operates by strict consensus among its 128 states parties, a handful of major military powers — including the United States and Russia — held an effective veto. Crucial sessions were even closed to journalists, researchers and civil society following procedural objections led by Russia.</p>',
+          '<h2>Two more years of delay</h2>',
+          '<p>According to conference president Julien Thoni, delegates settled at dawn for a watered-down compromise merely to spend another two years “elaborating” elements of a possible instrument, with no guarantee of treaty negotiations. After thirteen years of talks, the Stop Killer Robots coalition and Mines Action Canada condemned the outcome.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="A U.S. Air Force MQ-9 Reaper unmanned aircraft on the runway at Creech Air Force Base">',
+          '<figcaption>The shift from remotely piloted drones toward algorithmic target selection is advancing rapidly on modern battlefields while international law remains stalled in non-binding working groups. File photo: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>As Mines Action Canada executive director Erin Hunt warned after the overnight session, weapons technology does not politely wait for diplomatic committees. Algorithmic targeting — in which sensors and software identify and strike targets without meaningful human approval — is already moving into active war zones.</p>',
+          '<p>The human cost is visible in conflict data compiled by ACLED. In Sudan alone, drone strikes killed more than 880 people between January and April 2026, accounting for over 80 percent of all recorded civilian fatalities from aerial and remote attacks during that period.</p>',
+          '<p>Legally, the Geneva deadlock leaves a perilous accountability gap. When an algorithm mistakes an aid convoy or schoolyard for a military target, establishing criminal responsibility in court — whether for a commander, software engineer or manufacturer — becomes virtually impossible.</p>',
+          '<p>For that reason, the Stop Killer Robots coalition is now urging the UN’s majority of states to bypass the deadlocked Geneva forum altogether and launch an independent treaty process in the General Assembly — just as states did to ban anti-personnel landmines in 1997 and cluster munitions in 2008.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Facts: The UN battle over autonomous weapons (November 2026)</h4>',
+          '<p><strong>163 UN states</strong> backed action in October 2026 · <strong>Over 95 countries</strong> demanded a binding treaty in Geneva on 16–21 November · <strong>CCW consensus rules</strong> enabled a handful of military powers to delay treaty talks by another <strong>two years</strong>.</p>',
+          '</aside>',
+          '<h2>Denmark’s shallow AI conversation</h2>',
+          '<p>Here the contrast with domestic coverage becomes unmistakable. Even when international arms talks earn a brief wire item, audiences rarely hear what is truly at stake: governments consciously refusing to draw a binding legal line against machines deciding who lives and dies.</p>',
+          '<h2>The question Denmark ought to ask</h2>',
+          '<p>Denmark is currently rearming at historic speed, pouring tens of billions of kroner into defence technology, sensors and unmanned systems. When public debate settles for cosy chatter about office chatbots instead of scrutiny of Geneva’s diplomatic chambers, democratic oversight over future warfare suffers.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>Seventh Review Conference of the UN Convention on Certain Conventional Weapons (CCW)</strong> (Geneva, 16–21 November 2026): Final outcome presented by Ambassador Julien Thoni at 04:45 on 21 November 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12 November 2026): Joint briefing ahead of the CCW Review Conference. · <strong>Mines Action Canada</strong> (21 November 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (statement by Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Sudan drone-strike casualty data.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Palais des Nations i Genève, hjemsted for FNs nedrustnings- og våpenkonferanser',
+        heroCap: 'I Palais des Nations i Genève ble FNs syvende tilsynskonferanse for våpenkonvensjonen først avsluttet klokken 04.45 lørdag morgen 21. november 2026 — uten mandat til en bindende traktat. Foto: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Åpner man en dansk avis eller slår på en debatt om kunstig intelligens, handler samtalen nesten alltid om det samme: prateroboter på kommunekontoret, kurssvingninger i amerikanske teknologiaksjer og elever på videregående som fristes til å jukse med stiler. Imens skrives krigens folkerett om i stillhet i Genève.</p>',
+          '<h2>Overtid bak lukkede dører</h2>',
+          '<p>Lørdag 21. november 2026 klokken 04.45 om morgenen falt klubben ved FNs syvende tilsynskonferanse under Konvensjonen om visse konvensjonelle våpen, CCW. Konferansen samles bare hvert femte år og var utpekt som det avgjørende vinduet for å sette rettslige grenser for dødelige autonome våpensystemer.</p>',
+          '<p>Oppslutningen fra verdens land var ellers massiv. Måneden før hadde 163 stater stemt ja til forhandlinger i FNs generalforsamlings første komité, og i selve salen i Genève talte over 95 land for straks å forhandle en juridisk bindende protokoll om menneskelig kontroll over våpenmakt.</p>',
+          '<p>Både FNs generalsekretær António Guterres og Den internasjonale Røde Kors-komiteen hadde i årevis utpekt 2026 som den absolutte tidsfristen for et globalt regelverk. Kravet fra menneskerettighetsorganisasjoner som Human Rights Watch og Amnesty International var klart: et totalforbud mot våpen som utpeker mennesker som mål uten menneskelig inngripen.</p>',
+          '<p>Men fordi CCW krever full enstemmighet blant de 128 deltakerlandene, kunne en håndfull store våpenproduserende stater — blant dem USA og Russland — legge ned reelt veto. Store deler av møtene ble i tillegg lukket for både journalister, forskere og sivilsamfunn etter russiske prosedyremanøvrer.</p>',
+          '<h2>To års ny uthaling</h2>',
+          '<p>Resultatet ble ifølge konferansens leder Julien Thoni et utvannet kompromiss om bare å bruke enda to år på å «utdype» mulige rammer uten løfte om en bindende traktat. Hos organisasjonene bak kampanjen Stop Killer Robots og Mines Action Canada vakte utfallet skarp kritikk etter tretten års tilløp.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="Militær MQ-9 Reaper-drone på rullebanen ved Creech Air Force Base med fjell i bakgrunnen">',
+          '<figcaption>Overgangen fra fjernstyrte droner til algoritmisk målsøking rykker raskt ut på dagens slagmarker mens folkeretten holdes igjen i uforpliktende arbeidsgrupper. Arkivfoto: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>Som direktør Erin Hunt i Mines Action Canada påpekte etter nattmøtet, venter ikke våpenteknologien høflig på diplomatiske arbeidsgrupper. Algoritmisk målsøking, der sensorer og programvare selv utpeker og angriper mål uten meningsfull menneskelig godkjenning, rykker allerede inn i aktive konflikter.</p>',
+          '<p>Konsekvensene for sivile kan leses i konfliktdata fra organisasjonen ACLED. Alene i Sudan drepte droneangrep over 880 mennesker mellom januar og april 2026 og sto i perioden for mer enn 80 prosent av samtlige registrerte sivile dødsfall i krigen.</p>',
+          '<p>Juridisk etterlater blokaden i Genève et farlig tomrom i folkeretten. Når en algoritme forveksler en nødhjelpskonvoi eller en skolegård med et militært mål, blir det i praksis nesten umulig å plassere strafferettslig ansvar hos verken kommandant, programmerer eller våpenprodusent.</p>',
+          '<p>Derfor oppfordrer koalisjonen Stop Killer Robots nå FNs flertallsland til å forlate det fastlåste Genève-forumet helt og åpne en selvstendig traktatprosess i generalforsamlingen — nøyaktig slik stater gjorde da forbudene mot antipersonellminer i 1997 og klasevåpen i 2008 ble blokkert av stormaktene.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Fakta: Kampen om autonome våpen i FN (november 2026)</h4>',
+          '<p><strong>163 FN-land</strong> stemte i oktober 2026 for forhandlinger · <strong>Over 95 stater</strong> støttet en bindende traktat på møtet i Genève 16.–21. november · <strong>Konsensusregelen</strong> i CCW ga få militærmakter mulighet til å utsette oppgjøret i enda <strong>to år</strong>.</p>',
+          '</aside>',
+          '<h2>Den overfladiske KI-praten</h2>',
+          '<p>Nettopp her blir kontrasten til dansk mediedekning tydelig. Selv når internasjonale våpenforhandlinger nevnes kort i nyhetstelegrammer, forklares rekkevidden sjelden i dybden: at stater med åpne øyne avviser en lovfestet grense for maskiners rett til å ta beslutninger om liv og død.</p>',
+          '<h2>Spørsmålet Danmark bør stille</h2>',
+          '<p>Danmark ruster i disse årene opp for historiske milliardbeløp og investerer tungt i forsvarsteknologi, sensorer og ubemannede systemer. Når offentligheten avspises med ufarlig prat om kontor-KI i stedet for kritisk journalistikk om Genève-forhandlingene, svekkes den demokratiske kontrollen med fremtidens krigføring.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>FNs 7. tilsynskonferanse for våpenkonvensjonen (CCW)</strong> (Genève, 16.–21. november 2026): Avsluttende mandat lagt frem av konferanseleder Julien Thoni kl. 04.45 den 21. november 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12. november 2026): Felles erklæring i forkant av CCW-konferansen. · <strong>Mines Action Canada</strong> (21. november 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (uttalelse fra direktør Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Opptelling av droneangrep og sivile tap i Sudan.</p>'
+        ].join('\n')
+      }
+    },
+
+    'icbc-kinesiske-statsbanker-europas-vindmarked-2026': {
+      sv: {
+        heroAlt: 'Havsbaserade vindkraftverk på rad i Nordsjön utanför den europeiska kusten',
+        heroCap: 'Europas havs- och landvindmarknad har blivit centrum för ett industripolitiskt maktspel där kinesiska statsbanker under ett årtionde har finansierat uppköp och expansion. Arkivfoto från Nordsjön: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>När danska ekonomiredaktioner och tv-nyheter uttolkar kristecknen kring Vestas, Ørsted och den europeiska vindbranschen låter förklaringen nästan alltid likadan: stigande räntor, dyrare stål och uppskjutna upphandlingar. En omfattande dokumentläcka visar emellertid att konkurrensen i Europa drivs av ett betydligt mer handfast finansiellt maskineri.</p>',
+          '<h2>4,8 miljoner läckta bankdokument</h2>',
+          '<p>I november 2026 presenterade det internationella journalistkonsortiet ICIJ och 23 mediepartner nya fynd ur granskningen <em>China Capital</em>. Undersökningen bygger på 4,8 miljoner läckta interna dokument från Londonkontoret för Industrial and Commercial Bank of China, ICBC — världens största bank sett till tillgångar.</p>',
+          '<p>Genomgången av interna kreditunderlag mellan 2016 och 2024 avslöjar att ICBC London godkände över 140 miljoner dollar i lån så att kinesiska statsbolag kunde köpa ägarandelar i minst 16 brittiska vindkraftsparker. Parallellt förmedlade banken minst 450 miljoner dollar till kinesiska energibolags verksamhet i Europa.</p>',
+          '<p>Bland de finansierade förvärven återfinns stora havsvindprojekt i Nordsjön utanför Skottlands östkust, däribland ägarandelar i parkerna Inch Cape och Moray East. Lånen gav kinesiska statskoncerner direkt insyn i europeisk projektutveckling, nätanslutning och långsiktig drift av kritisk energiinfrastruktur.</p>',
+          '<p>I mer än hälften av de drygt 200 analyserade låneavtalen lyfte ICBC London finansieringen sida vid sida med andra kinesiska statsbanker. Särskilt Bank of China återkom som fast partner i 102 avtal som tillsammans byggde ett tätt statligt finansieringsnät mitt i Europa.</p>',
+          '<h2>»Grön energis Huawei«</h2>',
+          '<p>Bland nyckelkunderna i handlingarna finns världens största vindkraftstillverkare, Goldwind Science &amp; Technology, som i branschen kallas »grön energis Huawei«. Koncernens globala omsättning passerade 10 miljarder dollar 2025, och bolaget är i dag huvudmål för EU-kommissionens pågående granskning av snedvridande statligt stöd.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="Utsikt mot Londons finansdistrikt City of London och Canary Wharf från Primrose Hill">',
+          '<figcaption>Från finansdistriktet i London fungerade ICBC:s brittiska enheter som brohuvud för hundratals miljoner dollar till strategiska kinesiska energibolag i Europa. Foto: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>När Goldwind 2017 upplevde fallande tillväxt och tröga kundbetalningar noterade ICBC London ändå i en intern promemoria att grön energi åtnjöt starkt politiskt stöd från partistaten. Enligt bankens egna handlingar hade Goldwind redan tillgång till förmånliga lån på omkring 11,5 miljarder dollar från fem kinesiska statsbanker.</p>',
+          '<p>Därtill kom minst 135 miljoner dollar i direkta statliga forskningsbidrag samt en sänkt bolagsskatt på 15 procent jämfört med Kinas normala skattesats på 25 procent. Året därpå sköt ICBC-filialer till ytterligare 110 miljoner dollar i ett lån på 300 miljoner dollar till koncernen.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Huvudfynd ur ICIJ:s »China Capital«-dokument (november 2026)</h4>',
+          '<p><strong>4,8 miljoner interna filer</strong> från ICBC London · <strong>Över 140 miljoner dollar</strong> i lån för uppköp i minst <strong>16 brittiska vindparker</strong> · <strong>11,5 miljarder dollar</strong> i statsbankslån och <strong>15 % särskatt</strong> till vindjätten Goldwind.</p>',
+          '</aside>',
+          '<h2>Lån som osynligt statsstöd</h2>',
+          '<p>Inför ICIJ förklarar professor Victor Shih vid University of California San Diego att statsbankernas utlåning utgör den mest förbisedda pusselbiten i Kinas industristöd. Eftersom långivarna bedömer det som övervägande sannolikt att Peking räddar strategiska bolag i kristider får kinesiska tillverkare kapitalvillkor som ingen privat europeisk konkurrent kan matcha.</p>',
+          '<p>Ekonomiforskaren Justin Ko vid University of Macau pekar i samma granskning på dessa »implicita statsgarantier« som en strukturell konkurrensfördel. Hos branschorganisationen WindEurope varnar talespersonen Christoph Zipf samtidigt för att kinesiska leverantörer erbjuder uppskjutna betalningar på villkor som är direkt förbjudna för europeiska bolag enligt OECD:s regler.</p>',
+          '<h2>Blind fläck i Danmark</h2>',
+          '<p>För ett land som Danmark, där vindteknik är en hörnsten i både export och energipolitik, borde de läckta låneböckerna vara pliktläsning. När europeiska solcellstillverkare tidigare konkurrerades ut på några få år skedde det efter exakt samma statsfinansierade spelbok.</p>',
+          '<p>Ändå nöjer sig stora delar av den inhemska rapporteringen med att läsa kvartalsrapporter isolerat från Pekings finansiella arkitektur. Utan blick för de statliga miljardlånen i London förstår man bara halva den storm som dansk och europeisk vindindustri nu står mitt i.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4 november 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (inkl. intervjuer med professor Victor Shih, UC San Diego, Justin Ko, University of Macau, samt Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19 november 2026): <em>Anatomy of a Chinese loanbook</em> (baserad på 4,8 miljoner interna dokument från ICBC London).</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Offshore wind turbines standing in formation in the North Sea off the European coast',
+        heroCap: 'Europe’s offshore and onshore wind market has become the arena for an industrial power struggle in which Chinese state banks financed acquisitions and expansion over a decade. File photo from the North Sea: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Whenever Danish business pages and evening broadcasts dissect the turbulence surrounding Vestas, Ørsted and Europe’s wind industry, the diagnosis rarely varies: higher interest rates, pricier steel and delayed tenders. A major document leak, however, reveals that competition across Europe is being reshaped by a far more deliberate financial engine.</p>',
+          '<h2>4.8 million leaked bank files</h2>',
+          '<p>In November 2026, the International Consortium of Investigative Journalists (ICIJ) and 23 media partners published new findings from their <em>China Capital</em> investigation. The reporting draws on 4.8 million leaked internal records from the London branch of the Industrial and Commercial Bank of China (ICBC) — the world’s largest lender by assets.</p>',
+          '<p>Internal credit memos between 2016 and 2024 show that ICBC London approved more than $140 million in loans enabling Chinese state-owned enterprises to buy stakes in at least 16 UK wind farms. Over the same period, the bank helped arrange at least $450 million in broader financing for Chinese energy operations across Europe.</p>',
+          '<p>Among the financed deals were stakes in major North Sea offshore wind projects off Scotland’s east coast, including the Inch Cape and Moray East arrays. Those investments gave Chinese state groups hands-on insight into European project development, grid integration and long-term offshore infrastructure management.</p>',
+          '<p>In more than half of the 200-plus loan agreements reviewed by ICIJ, ICBC London co-lent alongside fellow Chinese state-owned banks. Bank of China appeared as a syndicate partner in 102 deals, weaving a dense state-backed lending network right inside Europe’s financial capital.</p>',
+          '<h2>“The Huawei of green energy”</h2>',
+          '<p>One of the standout corporate clients in the files is Goldwind Science &amp; Technology, the world’s largest wind-turbine manufacturer — dubbed inside the sector “the Huawei of green energy”. Goldwind’s global revenue topped $10 billion in 2025, and the company is now a central target of the European Commission’s anti-subsidy probe.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="View toward the City of London and Canary Wharf financial districts from Primrose Hill">',
+          '<figcaption>Operating out of London’s financial district, ICBC’s British arm channelled hundreds of millions of dollars into strategic Chinese energy groups expanding in Europe. Photo: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Even when Goldwind faced slowing growth and delayed customer payments in 2017, an ICBC London credit paper noted that clean energy enjoyed firm policy backing from Beijing. According to the bank’s own records, Goldwind already held roughly $11.5 billion in favourable loans from five Chinese state-backed lenders.</p>',
+          '<p>On top of that came at least $135 million in direct state research grants and a preferential 15 percent corporate tax rate instead of China’s standard 25 percent. A year later, ICBC branches contributed $110 million to a fresh $300 million syndicated loan for the turbine maker.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Key findings from ICIJ’s “China Capital” files (November 2026)</h4>',
+          '<p><strong>4.8 million internal files</strong> from ICBC London · <strong>Over $140 million</strong> lent for stakes in at least <strong>16 UK wind farms</strong> · <strong>$11.5 billion</strong> in state-bank loans and a <strong>15% preferential tax rate</strong> for wind giant Goldwind.</p>',
+          '</aside>',
+          '<h2>Loans as invisible state subsidies</h2>',
+          '<p>Speaking to ICIJ, Professor Victor Shih of the University of California San Diego described state-bank lending as the single most overlooked pillar of China’s industrial subsidies. Because lenders assume Beijing will rescue strategic champions during downturns, Chinese manufacturers obtain capital on terms no private European rival can match.</p>',
+          '<p>Economist Justin Ko of the University of Macau likewise highlighted those “implicit government guarantees” as a structural advantage. Meanwhile, WindEurope spokesperson Christoph Zipf warned that Chinese turbine suppliers offer deferred-payment terms that European manufacturers are legally barred from matching under OECD export-credit rules.</p>',
+          '<h2>Denmark’s missing context</h2>',
+          '<p>For Denmark — where wind technology anchors both industrial exports and national climate strategy — the leaked loan books ought to be essential reading. When Europe’s solar manufacturing sector was wiped out in just a few years, it followed the exact same state-financed playbook.</p>',
+          '<p>Yet much of Denmark’s mainstream business coverage still reads quarterly earnings reports in isolation from Beijing’s financial architecture. Without looking at the state-bank billions flowing through London, voters see only half of the storm confronting Danish and European wind power.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4 November 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (including commentary from Prof. Victor Shih, UC San Diego; Justin Ko, University of Macau; and Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19 November 2026): <em>Anatomy of a Chinese loanbook</em> (by Denise Ajiri, Agustin Armendariz, Jelena Cosic, Jesús Escudero and Delphine Reuter, based on 4.8M leaked ICBC London records).</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Havvindmøller på rekke i Nordsjøen utenfor den europeiske kysten',
+        heroCap: 'Europas hav- og landvindmarked er blitt sentrum for et industripolitisk maktspill der kinesiske statsbanker gjennom et tiår har finansiert oppkjøp og ekspansjon. Arkivfoto fra Nordsjøen: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Når danske næringslivsredaksjoner og tv-nyheter utlegger krisetegnene rundt Vestas, Ørsted og den europeiske vindbransjen, lyder forklaringen nesten alltid likt: stigende renter, dyrere stål og utsatte anbud. En omfattende dokumentlekkasje viser imidlertid at konkurransen i Europa drives av en langt mer håndfast finansiell maskin.</p>',
+          '<h2>4,8 millioner lekkede bankdokumenter</h2>',
+          '<p>I november 2026 la det internasjonale journalistkonsortiet ICIJ og 23 mediepartnere frem nye funn fra undersøkelsen <em>China Capital</em>. Granskningen bygger på 4,8 millioner lekkede interne dokumenter fra London-avdelingen til Industrial and Commercial Bank of China, ICBC — verdens største bank målt i forvaltningskapital.</p>',
+          '<p>Gjennomgangen av interne kredittnotater mellom 2016 og 2024 avslører at ICBC London godkjente over 140 millioner dollar i lån slik at kinesiske statsselskaper kunne kjøpe eierandeler i minst 16 britiske vindparker. Parallelt formidlet banken minst 450 millioner dollar til kinesiske energiselskapers drift i Europa.</p>',
+          '<p>Blant de finansierte oppkjøpene finner man store havvindprosjekter i Nordsjøen utenfor Skottlands østkyst, inkludert eierandeler i parkene Inch Cape og Moray East. Lånene ga kinesiske statskonserner direkte innblikk i europeisk prosjektutvikling, nettilknytning og langsiktig drift av kritisk energiinfrastruktur.</p>',
+          '<p>I mer enn halvparten av de over 200 analyserte låneavtalene løftet ICBC London finansieringen skulder ved skulder med andre kinesiske statsbanker. Særlig Bank of China gikk igjen som fast makker i 102 avtaler som til sammen skapte et tett statlig finansieringsnett midt i Europa.</p>',
+          '<h2>«Grønn energis Huawei»</h2>',
+          '<p>Blant nøkkelkundene i papirene står verdens største vindmølleprodusent, Goldwind Science &amp; Technology, som i bransjen kalles «grønn energis Huawei». Konsernets globale omsetning passerte 10 milliarder dollar i 2025, og selskapet er i dag hovedmål for EU-kommisjonens pågående granskning av konkurransevridende statsstøtte.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="Utsikt mot Londons finansdistrikt City of London og Canary Wharf fra Primrose Hill">',
+          '<figcaption>Fra finansdistriktet i London fungerte ICBCs britiske enheter som brohode for hundrevis av millioner dollar til strategiske kinesiske energiselskaper i Europa. Foto: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Da Goldwind i 2017 opplevde fallende vekst og trege kundebetalinger, noterte ICBC London likevel i et internt notat at grønn energi nøt sterk politisk støtte fra partistaten. Ifølge bankens egne papirer hadde Goldwind allerede tilgang til gunstige lån for rundt 11,5 milliarder dollar fra fem kinesiske statsbanker.</p>',
+          '<p>I tillegg kom minst 135 millioner dollar i direkte statlige forskningsmidler samt en særskilt selskapsskatt på 15 prosent mot Kinas normale sats på 25 prosent. Året etter skjøt ICBC-filialer ytterligere 110 millioner dollar inn i et lån på 300 millioner dollar til konsernet.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Hovedfunn fra ICIJs «China Capital»-dokumenter (november 2026)</h4>',
+          '<p><strong>4,8 mill. interne filer</strong> fra ICBC London · <strong>Over 140 mill. dollar</strong> i lån til oppkjøp i minst <strong>16 britiske vindparker</strong> · <strong>11,5 mrd. dollar</strong> i statsbanklån og <strong>15 % særskatt</strong> til vindgiganten Goldwind.</p>',
+          '</aside>',
+          '<h2>Lån som usynlig statsstøtte</h2>',
+          '<p>Overfor ICIJ forklarer professor Victor Shih ved University of California San Diego at statsbankenes utlån utgjør den mest oversette brikken i Kinas industristøtte. Fordi långiverne regner det som overveiende sannsynlig at Beijing redder strategiske selskaper i krisetider, får kinesiske produsenter kapitalvilkår ingen privat europeisk konkurrent kan matche.</p>',
+          '<p>Økonomen Justin Ko ved University of Macau peker i samme undersøkelse på disse «implisitte statsgarantiene» som et strukturelt konkurransefortrinn. Hos bransjeorganisasjonen WindEurope advarer talsmann Christoph Zipf samtidig om at kinesiske leverandører tilbyr utsatte betalinger på vilkår som er direkte forbudt for europeiske selskaper under OECDs regler.</p>',
+          '<h2>Blindsonen i Danmark</h2>',
+          '<p>For et land som Danmark, der vindteknologi er en hjørnestein i både eksport og energipolitikk, burde de lekkede lånebøkene være pliktlektyre. Da europeiske solcelleprodusenter tidligere ble utkonkurrert på få år, skjedde det etter nøyaktig samme statsfinansierte oppskrift.</p>',
+          '<p>Likevel nøyer store deler av den hjemlige dekningen seg med å lese kvartalsregnskaper isolert fra Beijings finansielle arkitektur. Uten blikk for de statlige milliardlånene i London forstår man bare halvparten av stormen dansk og europeisk vindindustri nå står midt oppe i.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4. november 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (inkl. uttalelser fra professor Victor Shih, UC San Diego, forsker Justin Ko, University of Macau, samt Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19. november 2026): <em>Anatomy of a Chinese loanbook</em> (basert på 4,8 mill. interne dokumenter fra ICBC London).</p>'
+        ].join('\n')
+      }
     }
   };
 
@@ -615,6 +1121,13 @@
       'Solstrålehistorien': ['Solskenshistorien', 'Daily Bright Spot', 'Solskinnshistorien'],
       'Udland & Mirakler': ['Utrikes & Mirakel', 'World & Miracles', 'Utland & Mirakler'],
       'Samfund & Demokrati': ['Samhälle & Demokrati', 'Society & Democracy', 'Samfunn & Demokrati'],
+      'Udland & Økonomi': ['Utrikes & Ekonomi', 'World & Economy', 'Utland & Økonomi'],
+      'Udland & Sundhed': ['Utrikes & Hälsa', 'World & Health', 'Utland & Helse'],
+      'Udland & Sikkerhed': ['Utrikes & Säkerhet', 'World & Security', 'Utland & Sikkerhet'],
+      'Udland & Erhverv': ['Utrikes & Näringsliv', 'World & Business', 'Utland & Næringsliv'],
+      'Undersøgende': ['Granskning', 'Investigation', 'Undersøkende'],
+      'Kulegravning': ['Granskning', 'Investigation', 'Granskning'],
+      'Analyse': ['Analys', 'Analysis', 'Analyse'],
       'Leder': ['Ledare', 'Editorial', 'Leder'],
       'Mirakler': ['Mirakel', 'Miracles', 'Mirakler'],
       'Reportage': ['Reportage', 'Feature', 'Reportasje'],

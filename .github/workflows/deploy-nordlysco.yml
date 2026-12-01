@@ -356,6 +356,14 @@ jobs:
             "https://nordlysco.dk/articles/bill-burr-ai-topchef-solstraale-2026.html" \
             "https://nordlysco.dk/articles/us-and-them-danmark-klogere-end-busreklamer-2026.html" \
             "https://nordlysco.dk/assets/img/us-and-them-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/fn-skattekonvention-394-mia-dollar-2026.html" \
+            "https://nordlysco.dk/assets/img/udland-nov-2026/skat-delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/dr-congo-glemte-ebola-katastrofe-2026.html" \
+            "https://nordlysco.dk/assets/img/udland-nov-2026/ebola-delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/geneve-autonome-vaaben-draeberrobotter-2026.html" \
+            "https://nordlysco.dk/assets/img/udland-nov-2026/geneve-delekort-1200x630.jpg" \
+            "https://nordlysco.dk/articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html" \
+            "https://nordlysco.dk/assets/img/udland-nov-2026/vind-delekort-1200x630.jpg" \
             "https://nordlysco.dk/assets/js/fraser/stoet.js" \
             "https://nordlysco.dk/assets/img/baggrund/kbh-relief-mobil-1x1.webp" \
             "https://nordlysco.dk/assets/img/baggrund/kbh-relief-tablet-4x3.webp" \
@@ -374,15 +382,15 @@ jobs:
           echo ""
           echo "=== Tjekker live forside-HTML og /api/forside-maskine.php ==="
           front=$(curl -s "https://nordlysco.dk/")
-          if echo "$front" | grep -q "us-and-them-danmark-klogere-end-busreklamer-2026.html" && echo "$front" | grep -q "54-timer-under-ruinerne-karachi-2026.html"; then
-            echo "OK: Live index.html har både den nye leder (»Us and Them«) og de seneste forsidehistorier."
+          if echo "$front" | grep -q "fn-skattekonvention-394-mia-dollar-2026.html" && echo "$front" | grep -q "dr-congo-glemte-ebola-katastrofe-2026.html" && echo "$front" | grep -q "geneve-autonome-vaaben-draeberrobotter-2026.html" && echo "$front" | grep -q "icbc-kinesiske-statsbanker-europas-vindmarked-2026.html"; then
+            echo "OK: Live index.html har alle 4 nye internationale kulegravninger på forsiden."
           else
-            echo "::error::Live index.html mangler de nye forsidehistorier!"
+            echo "::error::Live index.html mangler en eller flere af de 4 nye internationale historier!"
             fail=1
           fi
           api=$(curl -s "https://nordlysco.dk/api/forside-maskine.php")
-          if echo "$api" | grep -q '"ok":true' && echo "$api" | grep -q "us-and-them-danmark-klogere-end-busreklamer-2026.html"; then
-            echo "OK: Live /api/forside-maskine.php returnerer 200 JSON med alle artikler."
+          if echo "$api" | grep -q '"ok":true' && echo "$api" | grep -q "fn-skattekonvention-394-mia-dollar-2026.html"; then
+            echo "OK: Live /api/forside-maskine.php returnerer 200 JSON med alle 48 artikler."
           else
             echo "::error::Live /api/forside-maskine.php svarede ikke som forventet: $api"
             fail=1

@@ -628,6 +628,58 @@ def main():
         if not gfm_desk["mastVisible"] or not gfm_desk["secVisible"] or gfm_desk["scrollWidth"] > gfm_desk["innerWidth"] + 1:
             fejl.append(f"GoFundMe-knapper fejlede på desktop: {gfm_desk}")
 
+        # 8. De 4 nye internationale artikler (30. nov. 2026): mobil-layout, 0 billedforvrængning og 4-sprog-paritet
+        nye_udland = [
+            ("fn-skat", "fn-skattekonvention-394-mia-dollar-2026.html"),
+            ("dr-congo-ebola", "dr-congo-glemte-ebola-katastrofe-2026.html"),
+            ("geneve-vaaben", "geneve-autonome-vaaben-draeberrobotter-2026.html"),
+            ("icbc-vind", "icbc-kinesiske-statsbanker-europas-vindmarked-2026.html"),
+        ]
+        for kort_navn, fil_navn in nye_udland:
+            navigate_and_measure(
+                f"{base}/articles/{fil_navn}",
+                390,
+                844,
+                f"{kort_navn}-390x844",
+                screenshot_name=f"mobil-{kort_navn}-390x844.png",
+            )
+            udl_tjek = cdp.eval_js(
+                """(async () => {
+                  const norm = s => (s || '').replace(/\\s+/g, ' ').trim();
+                  const h1 = document.querySelector('.article-head h1');
+                  const body = document.querySelector('article .article-body');
+                  const daH1 = norm(h1 ? h1.textContent : '');
+                  const daTxt = norm(body ? body.textContent : '');
+                  const imgs = Array.from(document.querySelectorAll('article figure img'));
+                  const imgOk = imgs.length === 2 && imgs.every(im => {
+                    if (!im.complete || !im.naturalWidth || !im.naturalHeight) return false;
+                    const r = im.getBoundingClientRect();
+                    if (r.width < 200 || r.height < 80) return false;
+                    const natRatio = im.naturalWidth / im.naturalHeight;
+                    const renRatio = r.width / r.height;
+                    return Math.abs(natRatio - renRatio) / natRatio < 0.04;
+                  });
+                  const sprogRes = {};
+                  for (const sp of ['sv', 'en', 'no', 'da']) {
+                    const btn = document.querySelector(`.lang-btn[data-lang="${sp}"]`);
+                    if (btn) btn.click();
+                    await new Promise(r => setTimeout(r, 120));
+                    sprogRes[sp] = {
+                      h1: norm(h1 ? h1.textContent : '').slice(0, 60),
+                      len: norm(body ? body.textContent : '').length,
+                      figs: document.querySelectorAll('article figure img').length
+                    };
+                  }
+                  const matchesDa = norm(body ? body.textContent : '') === daTxt && norm(h1 ? h1.textContent : '') === daH1;
+                  const diffLangs = sprogRes.sv.h1 !== sprogRes.da.h1 && sprogRes.en.h1 !== sprogRes.da.h1 && sprogRes.no.h1 !== sprogRes.sv.h1;
+                  const fullBodies = ['sv', 'en', 'no'].every(sp => sprogRes[sp].len > 2200 && sprogRes[sp].figs === 2);
+                  return { imgCount: imgs.length, imgOk, diffLangs, fullBodies, matchesDa, sprogRes };
+                })()"""
+            )
+            print(f"[{kort_navn} 4-sprog & billeder] {udl_tjek}")
+            if not udl_tjek["imgOk"] or not udl_tjek["diffLangs"] or not udl_tjek["fullBodies"] or not udl_tjek["matchesDa"]:
+                fejl.append(f"{kort_navn} fejlede billed- eller 4-sprogskontrol: {udl_tjek}")
+
         cdp.close()
 
         (out_dir / "mobil-browsertest-rapport.txt").write_text(

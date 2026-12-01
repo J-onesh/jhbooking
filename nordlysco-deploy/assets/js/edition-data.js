@@ -1,6 +1,54 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+    "category": "Udland & Økonomi · Undersøgende",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/fn-generalforsamling-new-york.jpg",
+    "alt": "FN's Generalforsamlingssal i New York med medlemslandenes rækker og talerstolen",
+    "deck": "Verdens regeringer kan hente 394 milliarder dollar hjem om året ved at lukke multinationale selskabers skattelyhuller i FN. EU står selv til at vinde over 90 milliarder dollar årligt. Alligevel mødes forhandlingerne med europæisk modstand og dansk medietavshed.",
+    "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+    "time": "22:40"
+  },
+  {
+    "title": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+    "category": "Udland & Sundhed · Baggrund",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/monusco-ebola-forsyninger-beni-drc.jpg",
+    "alt": "FN-mandskab aflæsser medicinsk udstyr fra transportfly i Beni i Nord-Kivu, DR Congo",
+    "deck": "Mens danske nyhedsflader bruger timer på indenrigspolitiske drillerier, har historiens næststørste Ebola-udbrud nu kostet 5.904 menneskeliv i DR Congo. Over en tredjedel af de døde er børn. Samtidig rammes klinikker af angreb midt i historiske nødhjælpsnedskæringer.",
+    "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+    "time": "22:25"
+  },
+  {
+    "title": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+    "category": "Udland & Sikkerhed · Analyse",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/palais-des-nations-fn-geneve.jpg",
+    "alt": "Palais des Nations i Genève, hjemsted for FN's nedrustnings- og våbenkonferencer",
+    "deck": "Over 95 lande krævede bindende regler mod autonome våbensystemer under FN-forhandlingerne i Genève i november. Men ved daggry blokerede få militærmagter for en traktat. Imens reduceres kunstig intelligens i dansk mediedebat fortsat til kontorværktøjer og gymnasieopgaver.",
+    "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+    "time": "22:10"
+  },
+  {
+    "title": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+    "category": "Udland & Erhverv · Kulegravning",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/havvindmoeller-nordsoeen-thorntonbank.jpg",
+    "alt": "Havvindmøller på række i Nordsøen ud for den europæiske kyst",
+    "deck": "Fire millioner lækkede dokumenter fra verdens største bank viser, hvordan Beijing systematisk har finansieret kinesiske vindgiganters indtog i Europa. Herhjemme forklares modvinden i dansk vindindustri oftest med renter og råvarepriser. De fortrolige lånebøger tegner et langt dybere billede.",
+    "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+    "time": "21:55"
+  },
+  {
     "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
     "category": "Leder · Samfund & Demokrati",
     "date": "2026-11-30",

@@ -135,6 +135,34 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "udland": [
     {
+      "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+      "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Økonomi · Undersøgende"
+    },
+    {
+      "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+      "titel": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sundhed · Baggrund"
+    },
+    {
+      "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+      "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sikkerhed · Analyse"
+    },
+    {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
+    {
       "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
       "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
       "dato": "2026-11-30",
@@ -200,6 +228,20 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "erhverv": [
     {
+      "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+      "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Økonomi · Undersøgende"
+    },
+    {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
+    {
       "url": "articles/alles-laegehus-lagemangel-2026.html",
       "titel": "Alles Lægehus, lægemanglen og aftalerne: Det står dokumenteret — og det gør ikke",
       "dato": "2026-11-16",
@@ -236,6 +278,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "klima-energi": [
+    {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
     {
       "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
       "titel": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
@@ -317,6 +366,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "tech-ai": [
+    {
+      "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+      "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sikkerhed · Analyse"
+    },
     {
       "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
       "titel": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",

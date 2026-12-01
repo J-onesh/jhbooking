@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEPLOY = path.join(ROOT, "nordlysco-deploy");
-const V = "20261130k";
+const V = "20261130l";
 
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DEPLOY, "assets/js/meta-artikler.js"), "utf8"), sandbox);
@@ -204,7 +204,9 @@ function upgradeCommonHeadAndScripts(html, { ogTitle, ogDesc, ogUrl }) {
 }
 
 /* ---------- 1. index.html ---------- */
-let indexHtml = gitShow("origin/site-snapshot-live:index.html");
+let indexHtml = fs.existsSync(path.join(DEPLOY, "index.html"))
+  ? fs.readFileSync(path.join(DEPLOY, "index.html"), "utf8")
+  : gitShow("origin/site-snapshot-live:index.html");
 indexHtml = upgradeCommonHeadAndScripts(indexHtml, {
   ogTitle: "Nordlys & Co. — Uafhængige nordiske nyheder | Samfund, AI, Erhverv & Klima",
   ogDesc: "Uafhængig journalistik om dansk samfund, politik, AI, erhverv og klima — rapporteret fra København. The Nordlys Dispatch: de fem vigtigste historier i din indbakke kl. 07:30.",
@@ -322,7 +324,9 @@ for (const [fil, emneKey, gitRef] of [
   ["emne-klima-energi.html", "klima-energi", "origin/site-snapshot-live:emne-klima-energi.html"],
   ["emne-kronik-debat.html", "kronik-debat", "origin/site-snapshot-articles:emne-kronik-debat.html"]
 ]) {
-  let emneHtml = gitShow(gitRef);
+  let emneHtml = fs.existsSync(path.join(DEPLOY, fil))
+    ? fs.readFileSync(path.join(DEPLOY, fil), "utf8")
+    : gitShow(gitRef);
   emneHtml = upgradeScriptsAndTicker(emneHtml);
   /* Ensret engelske anførselstegn i evt. ældre manchetter på emne-klima-energi.html så _korrektur.py består */
   emneHtml = emneHtml.replace(/&#x27;/g, "’");

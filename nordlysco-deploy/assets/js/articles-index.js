@@ -1,6 +1,30 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+    "cat": "Udland & Økonomi · Undersøgende",
+    "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+    "tags": "fn skattekonvention 394 milliarder dollar skattely multinationale selskaber overskudsflytning tax justice network icij tove ryding eurodad eu oecd afrika nigeria microsoft apple selskabsskat udland økonomi undersøgende"
+  },
+  {
+    "title": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+    "cat": "Udland & Sundhed · Baggrund",
+    "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+    "tags": "dr congo ebola 5904 døde 12021 smittede bundibugyo ituri nord-kivu beni ecdc who unicef the new humanitarian fao wfp nødhjælp bistand børn sundhed udland afrika baggrund"
+  },
+  {
+    "title": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+    "cat": "Udland & Sikkerhed · Analyse",
+    "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+    "tags": "geneve autonome våben dræberrobotter killer robots fn ccw palais des nations julien thoni human rights watch amnesty stop killer robots mines action canada erin hunt acled sudan droner kunstig intelligens ai folkeret udland sikkerhed"
+  },
+  {
+    "title": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+    "cat": "Udland & Erhverv · Kulegravning",
+    "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+    "tags": "icbc london china capital icij lækkede bankdokumenter kina statsbanker bank of china goldwind vindmøller havvind europa vestas ørsted victor shih justin ko windeurope statsstøtte udland erhverv klima energi"
+  },
+  {
     "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
     "cat": "Leder · Samfund & Demokrati",
     "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",

@@ -6,6 +6,83 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+    "kategori": "Udland & Økonomi · Undersøgende",
+    "dato": "2026-11-30",
+    "tid": "22:40",
+    "min": 4,
+    "billede": "udland-nov-2026/fn-generalforsamling-new-york.jpg",
+    "alt": "FN's Generalforsamlingssal i New York med medlemslandenes rækker og talerstolen",
+    "manchet": "Verdens regeringer kan hente 394 milliarder dollar hjem om året ved at lukke multinationale selskabers skattelyhuller i FN. EU står selv til at vinde over 90 milliarder dollar årligt. Alligevel mødes forhandlingerne med europæisk modstand og dansk medietavshed.",
+    "emner": [
+      "udland",
+      "erhverv",
+      "samfund",
+      "skat",
+      "eu",
+      "fn"
+    ]
+  },
+  {
+    "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+    "kategori": "Udland & Sundhed · Baggrund",
+    "dato": "2026-11-30",
+    "tid": "22:25",
+    "min": 4,
+    "billede": "udland-nov-2026/monusco-ebola-forsyninger-beni-drc.jpg",
+    "alt": "FN-mandskab aflæsser medicinsk udstyr fra transportfly i Beni i Nord-Kivu, DR Congo",
+    "manchet": "Mens danske nyhedsflader bruger timer på indenrigspolitiske drillerier, har historiens næststørste Ebola-udbrud nu kostet 5.904 menneskeliv i DR Congo. Over en tredjedel af de døde er børn. Samtidig rammes klinikker af angreb midt i historiske nødhjælpsnedskæringer.",
+    "emner": [
+      "udland",
+      "samfund",
+      "sundhed",
+      "afrika",
+      "humanitaert"
+    ]
+  },
+  {
+    "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+    "kategori": "Udland & Sikkerhed · Analyse",
+    "dato": "2026-11-30",
+    "tid": "22:10",
+    "min": 4,
+    "billede": "udland-nov-2026/palais-des-nations-fn-geneve.jpg",
+    "alt": "Palais des Nations i Genève, hjemsted for FN's nedrustnings- og våbenkonferencer",
+    "manchet": "Over 95 lande krævede bindende regler mod autonome våbensystemer under FN-forhandlingerne i Genève i november. Men ved daggry blokerede få militærmagter for en traktat. Imens reduceres kunstig intelligens i dansk mediedebat fortsat til kontorværktøjer og gymnasieopgaver.",
+    "emner": [
+      "udland",
+      "tech-ai",
+      "samfund",
+      "folkeret",
+      "sikkerhed"
+    ]
+  },
+  {
+    "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+    "kategori": "Udland & Erhverv · Kulegravning",
+    "dato": "2026-11-30",
+    "tid": "21:55",
+    "min": 4,
+    "billede": "udland-nov-2026/havvindmoeller-nordsoeen-thorntonbank.jpg",
+    "alt": "Havvindmøller på række i Nordsøen ud for den europæiske kyst",
+    "manchet": "Fire millioner lækkede dokumenter fra verdens største bank viser, hvordan Beijing systematisk har finansieret kinesiske vindgiganters indtog i Europa. Herhjemme forklares modvinden i dansk vindindustri oftest med renter og råvarepriser. De fortrolige lånebøger tegner et langt dybere billede.",
+    "emner": [
+      "udland",
+      "klima-energi",
+      "erhverv",
+      "kina",
+      "havvind"
+    ]
+  },
+  {
     "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",

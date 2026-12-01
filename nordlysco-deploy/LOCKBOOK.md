@@ -266,6 +266,23 @@ AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digita
    - Udgivet på `articles/us-and-them-danmark-klogere-end-busreklamer-2026.html` (`549 ord`, rubrik `9 ord / 56 tegn`, manchet `38 ord / 3 sætninger`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `57 ord` — `100 %` grøn i `tools/stilguide-tjek.py`).
    - Kildebelagt med Folketingets forhandlinger (`B 66`, 31. jan. 2019), valgforskning dokumenteret i *Berlingske* (24. jan. 2017) og Pink Floyds *Us and Them* (1973), illustreret med åbne CC BY-SA 4.0-fotos fra Wikimedia Commons (`assets/img/us-and-them-2026/`) og fuldt oversat 1:1 til `sv`/`en`/`no` i `assets/js/sprog-mirakler-2026.js`.
 
+---
+
+## 13. Logbogsopdatering 30.11.2026 (del 5) — 4 internationale kulegravninger & verdenshistorier sat op imod dansk mainstream-tavshed (`?v=20261130l`)
+
+1. **`articles/fn-skattekonvention-394-mia-dollar-2026.html` (`566 ord`):**
+   - *FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst* — kulegravning baseret på ICIJ (25. nov. 2026), Tax Justice Network (EU land-for-land-data), Eurodad (Tove Ryding) og FN-forhandlingernes genoptagelse 30. nov. 2026, sat i kontrast til dansk presses snævre indenrigs-finanslovsdækning.
+2. **`articles/dr-congo-glemte-ebola-katastrofe-2026.html` (`531 ord`):**
+   - *5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen* — dokumenteret med ECDC's situationsrapport pr. 25. nov. 2026 (`12.021` tilfælde, `5.904` døde på tværs af 8 provinser), UNICEF (`35 %` børn blandt døde, `72 %` dødelighed under 5 år), WHO/*The New Humanitarian* (`94` angreb på sundhedsvæsenet) og FAO/WFP (`62 %` fald i nødhjælp til sultzoner), sat op imod den næsten totale medietavshed i dansk aften-tv.
+3. **`articles/geneve-autonome-vaaben-draeberrobotter-2026.html` (`505 ord`):**
+   - *Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter* — analyse af FN's 7. CCW-revisionskonference i Genève (16.–21. nov. 2026), hvor få militærmagter blokerede `>95` landes krav om en bindende traktat mod dødelige autonome våbensystemer (kilder: FN CCW, HRW, Amnesty, Stop Killer Robots, Mines Action Canada og ACLED), sat op imod den overfladiske danske AI-snak om kontorchatbots og gymnasieopgaver.
+4. **`articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html` (`509 ord`):**
+   - *Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked* — gennemgang af ICIJ's *China Capital*-undersøgelse (4. & 19. nov. 2026, `4,8 mio.` lækkede dokumenter fra ICBC London om `>140 mio. dollar` i lån til opkøb i mindst 16 britiske vindparker samt `11,5 mia. dollar` statsbanklån og `15 %` særskat til Goldwind), sat op imod hjemlige erhvervsmediers enøjede fokus på renter og råvarepriser.
+5. **Billedhygiejne, 4-sprogsparitet og SEO (`48` artikler i alt):**
+   - Alle 8 artikelfotos + 4 `1200×630` Open Graph-delekort i `assets/img/udland-nov-2026/` er individuelt licensverificeret (`CC BY`, `CC BY-SA` eller `Public Domain`), visuelt inspiceret mod vandmærker og proportionsfejl og dokumenteret i `assets/img/KILDER.md` og `assets/js/kilder.js`.
+   - Fulde 1:1 redaktionelle oversættelser på `da`/`sv`/`en`/`no` registreret i `assets/js/sprog-mirakler-2026.js`; samtlige feeds opdateret (`sitemap.xml`: `69` URL'er, `news-sitemap.xml`: `48`, `rss.xml`: `48`) og verificeret i `tools/stilguide-tjek.py` + `tools/mobil-browsertest.py`.
+
+
 
 
 

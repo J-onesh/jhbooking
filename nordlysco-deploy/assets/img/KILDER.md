@@ -160,4 +160,60 @@ Alle fotografier anvendt i artiklerne er hentet fra Wikimedia Commons med verifi
 3. **`delekort-1200x630.jpg`** (1200×630 Open Graph / SoMe-delekort)
    - Indeholder proportionalt beskåret udsnit af `movia-bus-vesterbrogade.jpg` med indlejret fotograf- og licenskredit (`Foto: Leif Jørgensen / Wikimedia Commons (CC BY-SA 4.0)`) direkte på kortet.
 
+## `assets/img/udland-nov-2026/` (4 internationale kulegravninger og baggrundsartikler, 30. nov. 2026)
+
+Alle otte fotografier er verificeret med åben licens på Wikimedia Commons eller DVIDS og visuelt kontrolleret mod vandmærker, proportionsforvrængning og beskæringsfejl før publicering:
+
+1. **`fn-generalforsamling-new-york.jpg`** (`1280×720`, proportional 16:9-beskæring) — Hero i `articles/fn-skattekonvention-394-mia-dollar-2026.html`
+   - **Originalfil:** `File:UNGA_Full_view.png`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:UNGA_Full_view.png
+   - **Fotograf:** DinoSoupCanada
+   - **Optagedato:** 22. februar 2023
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`)
+2. **`berlaymont-eu-kommissionen-bruxelles.jpg`** (`960×451`, uforvrænget originalproportion) — Inline-figur i `articles/fn-skattekonvention-394-mia-dollar-2026.html`
+   - **Originalfil:** `File:Berlaymont_building_european_commission.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Berlaymont_building_european_commission.jpg
+   - **Fotograf:** Nuno Nogueira (`Nmnogueira`)
+   - **Optagedato:** 21. juli 2006
+   - **Licens:** Creative Commons Attribution-ShareAlike 2.5 Generic (`CC BY-SA 2.5`)
+3. **`monusco-ebola-forsyninger-beni-drc.jpg`** (`1280×720`, proportional 16:9-beskæring) — Hero i `articles/dr-congo-glemte-ebola-katastrofe-2026.html`
+   - **Originalfil:** `File:MONUSCO_facilitates_delivery_of_medical_logistics_in_Ebola_hit_Beni_02.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:MONUSCO_facilitates_delivery_of_medical_logistics_in_Ebola_hit_Beni_02.jpg
+   - **Fotograf:** MONUSCO / Mamadou Alain Coulibaly
+   - **Optagedato:** 5. august 2018
+   - **Licens:** Creative Commons Attribution-ShareAlike 2.0 Generic (`CC BY-SA 2.0`)
+4. **`ebola-behandlingsenhed-beskyttelsesdragt.jpg`** (`960×640`, uforvrænget 3:2) — Inline-figur i `articles/dr-congo-glemte-ebola-katastrofe-2026.html`
+   - **Originalfil:** `File:Preparing_to_enter_Ebola_treatment_unit_(3).jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Preparing_to_enter_Ebola_treatment_unit_(3).jpg
+   - **Fotograf:** Athalia Christie / CDC Global
+   - **Optagedato:** 27. august 2014
+   - **Licens:** Creative Commons Attribution 2.0 Generic (`CC BY 2.0`)
+5. **`palais-des-nations-fn-geneve.jpg`** (`960×540`, proportional 16:9-beskæring) — Hero i `articles/geneve-autonome-vaaben-draeberrobotter-2026.html`
+   - **Originalfil:** `File:Palais_des_nations.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Palais_des_nations.jpg
+   - **Fotograf:** Yann Forget
+   - **Optagedato:** 13. maj 2005
+   - **Licens:** Creative Commons Attribution-ShareAlike 3.0 Unported (`CC BY-SA 3.0`)
+6. **`mq9-reaper-drone-creech.jpg`** (`960×640`, uforvrænget 3:2) — Inline-figur i `articles/geneve-autonome-vaaben-draeberrobotter-2026.html`
+   - **Originalfil:** VIRIN `250415-F-NV774-1302`
+   - **Kilde:** https://www.dvidshub.net/image/9074479/432nd-wing-accelerates-ace-capabilities-with-rapid-validation
+   - **Fotograf:** Senior Airman Renee Blundon / U.S. Air Force
+   - **Optagedato:** 14. april 2025
+   - **Licens:** Public Domain (U.S. Government Work)
+7. **`havvindmoeller-nordsoeen-thorntonbank.jpg`** (`1280×720`, proportional 16:9-beskæring) — Hero i `articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html`
+   - **Originalfil:** `File:Windmills_D1-D6_(Thornton_Bank)_-_final_construction_phase.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Windmills_D1-D6_(Thornton_Bank)_-_final_construction_phase.jpg
+   - **Fotograf:** Hans Hillewaert
+   - **Optagedato:** 26. september 2008
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`)
+8. **`london-finansdistrikt-primrose-hill.jpg`** (`960×640`, uforvrænget 3:2) — Inline-figur i `articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html`
+   - **Originalfil:** `File:London's_Skyline_from_Primrose_Hill.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:London%27s_Skyline_from_Primrose_Hill.jpg
+   - **Fotograf:** LatteKnowledge
+   - **Optagedato:** 8. maj 2018
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`)
+9. **`skat-delekort-1200x630.jpg`, `ebola-delekort-1200x630.jpg`, `geneve-delekort-1200x630.jpg`, `vind-delekort-1200x630.jpg`** (`1200×630` Open Graph / SoMe-delekort)
+   - Proportionalt beskårne udsnit af de respektive hero-fotografier med indlejret fotograf- og licenskredit direkte på hvert kort.
+
+
 
