@@ -281,6 +281,9 @@ AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digita
 5. **Billedhygiejne, 4-sprogsparitet og SEO (`48` artikler i alt):**
    - Alle 8 artikelfotos + 4 `1200×630` Open Graph-delekort i `assets/img/udland-nov-2026/` er individuelt licensverificeret (`CC BY`, `CC BY-SA` eller `Public Domain`), visuelt inspiceret mod vandmærker og proportionsfejl og dokumenteret i `assets/img/KILDER.md` og `assets/js/kilder.js`.
    - Fulde 1:1 redaktionelle oversættelser på `da`/`sv`/`en`/`no` registreret i `assets/js/sprog-mirakler-2026.js`; samtlige feeds opdateret (`sitemap.xml`: `69` URL'er, `news-sitemap.xml`: `48`, `rss.xml`: `48`) og verificeret i `tools/stilguide-tjek.py` + `tools/mobil-browsertest.py`.
+6. **Forsidelayout — journalistik først (`?v=20261130m`):**
+   - Forsidens tidligere top-banner (`.ad-slot.ad-leaderboard`, `data-forside-ad="top"`) er flyttet væk fra toppen af `<main>` og placeret nede under annonce nr. 2 (`data-forside-ad="midt"` nederst i hovedspalten efter *Klima & Energi*), så læseren altid mødes direkte af karrusellen (`#nl-karrusel-tvaers`) og hovedhistorie `#1` uden en reklame øverst på siden. Håndhæves maskinelt i `tools/mobil-browsertest.py`.
+
 
 
 

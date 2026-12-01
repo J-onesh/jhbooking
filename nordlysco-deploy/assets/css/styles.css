@@ -1886,3 +1886,5 @@ html,body{max-width:100%;overflow-x:clip}
 }
 /* to-farvet navn i header og footer */
 .footer h4 em{font-style:normal;color:#f2c53d}
+.front-grid .ad-leaderboard{width:100%;margin:1rem 0 0;box-sizing:border-box}
+

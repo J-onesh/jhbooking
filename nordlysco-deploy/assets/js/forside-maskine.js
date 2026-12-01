@@ -19,7 +19,7 @@
   /* ---------- Stil til den vandrette karrusel på tværs ---------- */
   var st = document.createElement("style");
   st.textContent =
-    ".nl-tvaers-wrap{width:100%;max-width:1180px;min-width:0;box-sizing:border-box;overflow:hidden;margin:.8rem auto .2rem;padding:0}" +
+    ".nl-tvaers-wrap{width:min(var(--max,1180px),calc(100% - 2rem));max-width:1180px;min-width:0;box-sizing:border-box;overflow:hidden;margin:.85rem auto .2rem;padding:0}" +
     ".nl-tvaers-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.48rem}" +
     ".nl-tvaers-title{font:800 .72rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.11em;text-transform:uppercase;color:#84161c;display:flex;align-items:center;gap:.45rem}" +
     ".nl-tvaers-title::before{content:'';width:8px;height:8px;border-radius:50%;background:#c8102e;display:inline-block;flex:0 0 8px}" +
@@ -38,7 +38,7 @@
     ".nl-tvaers-kat{font:800 .64rem/1.2 var(--sans,sans-serif);letter-spacing:.07em;text-transform:uppercase;color:#84161c}" +
     ".nl-tvaers-body h3{font:700 .92rem/1.28 Georgia,serif;color:#111317;margin:0;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
     ".nl-tvaers-meta{margin-top:auto;padding-top:.3rem;font:600 .68rem/1.2 var(--sans,sans-serif);color:#667080}" +
-    "@media(max-width:640px){.nl-tvaers-wrap{margin:.55rem auto .1rem}.nl-tvaers-nav{display:none}.nl-tvaers-spor{grid-auto-columns:minmax(212px,74vw);gap:.58rem}.nl-tvaers-img{height:112px}.nl-tvaers-body{padding:.58rem .68rem .66rem}.nl-tvaers-body h3{font-size:.86rem;line-height:1.24}}";
+    "@media(max-width:640px){.nl-tvaers-wrap{width:calc(100% - 1.3rem);margin:.65rem auto .15rem}.nl-tvaers-nav{display:none}.nl-tvaers-spor{grid-auto-columns:minmax(212px,74vw);gap:.58rem}.nl-tvaers-img{height:112px}.nl-tvaers-body{padding:.58rem .68rem .66rem}.nl-tvaers-body h3{font-size:.86rem;line-height:1.24}}";
   document.head.appendChild(st);
 
   function esc(s) {
@@ -78,8 +78,8 @@
     var client = (window.NORDLYS_VAEKST && window.NORDLYS_VAEKST.adsense && window.NORDLYS_VAEKST.adsense.client) || "ca-pub-6886037267057484";
 
     var pladser = [
-      { noegle: "top", el: document.querySelector("main > .ad-slot.ad-leaderboard") },
-      { noegle: "midt", el: document.querySelector("#latest .ad-slot.ad-inline, #latest [data-ad-kind='leaderboard']") },
+      { noegle: "top", el: document.querySelector("[data-forside-ad='top'], .ad-slot.ad-leaderboard") },
+      { noegle: "midt", el: document.querySelector("[data-forside-ad='midt'], #latest .ad-slot.ad-inline, #latest [data-ad-kind='leaderboard']") },
       { noegle: "side", el: document.querySelector("aside.rail .ad-slot.ad-rail") }
     ];
 

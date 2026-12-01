@@ -552,7 +552,7 @@
   function upgradePlaceholderAds() {
     /* Opgradér statiske "Denne plads er ledig"-bokse på forsiden og ældre artikler */
     document.querySelectorAll(".ad-slot.ad-inline:not(.ad-house)").forEach(function (box) {
-      if (box.getAttribute("data-vaekst-ad")) return;
+      if (box.getAttribute("data-vaekst-ad") || box.getAttribute("data-forside-ad")) return;
       box.setAttribute("data-vaekst-ad", "1");
       var replacement = buildAdUnit("leaderboard");
       if (replacement && box.parentNode) {

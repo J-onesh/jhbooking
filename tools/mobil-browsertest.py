@@ -296,6 +296,32 @@ def main():
 
         # 1. Forside på 354×784 (eksakt match til brugerens 1080×2352 Android-telefon!) + 390×844 (iPhone)
         navigate_and_measure(f"{base}/?mobiltest=1", 354, 784, "forside-354x784", "mobil-forside-354x784.png", test_scroll=True, test_menu=True)
+        annonce_orden = cdp.eval_js(
+            """(() => {
+              const tvaers = document.getElementById('nl-karrusel-tvaers');
+              const topStory = document.querySelector('.top-story');
+              const adMidt = document.querySelector('[data-forside-ad="midt"], #latest .ad-slot.ad-inline');
+              const adLead = document.querySelector('[data-forside-ad="top"], .ad-slot.ad-leaderboard');
+              const directMainAd = document.querySelector('main > .ad-slot');
+              const y = el => el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;
+              const b = el => el ? Math.round(el.getBoundingClientRect().bottom + window.scrollY) : -1;
+              return {
+                hasDirectMainAd: Boolean(directMainAd),
+                tvaersTop: y(tvaers),
+                topStoryTop: y(topStory),
+                adMidtTop: y(adMidt),
+                adMidtBottom: b(adMidt),
+                adLeadTop: y(adLead)
+              };
+            })()"""
+        )
+        print(f"[forside-354x784 annonce-placering] {annonce_orden}")
+        if (
+            annonce_orden["hasDirectMainAd"]
+            or annonce_orden["adMidtTop"] <= annonce_orden["topStoryTop"]
+            or annonce_orden["adLeadTop"] < annonce_orden["adMidtBottom"] - 2
+        ):
+            fejl.append(f"Forsidens tidligere top-reklame ligger ikke under annonce nr. 2: {annonce_orden}")
         navigate_and_measure(f"{base}/?mobiltest=2", 390, 844, "forside-390x844", None, test_scroll=True, test_menu=False)
 
         # 2. Ny hovedhistorie (Karachi) + Dagens Solstrålehistorie (Bill Burr) på 354×784
