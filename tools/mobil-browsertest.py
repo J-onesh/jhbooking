@@ -424,14 +424,20 @@ def main():
             art_i18n = cdp.eval_js(
                 """(async () => {
                   const body = document.querySelector('article .article-body');
-                  const daText = body ? body.textContent.replace(/\\s+/g, ' ').trim() : '';
+                  const cleanBodyText = el => {
+                    if (!el) return '';
+                    const c = el.cloneNode(true);
+                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, script, style').forEach(n => n.remove());
+                    return (c.textContent || '').replace(/\\s+/g, ' ').trim();
+                  };
+                  const daText = cleanBodyText(body);
                   const daH1 = (document.querySelector('.article-head h1') || {}).textContent?.trim() || '';
                   const res = { daTextLen: daText.length, daH1, langs: {} };
                   for (const l of ['sv', 'en', 'no', 'da']) {
                     const btn = document.querySelector(`.lang-btn[data-lang="${l}"]`);
                     if (btn) btn.click();
                     await new Promise(r => setTimeout(r, 180));
-                    const curText = body ? body.textContent.replace(/\\s+/g, ' ').trim() : '';
+                    const curText = cleanBodyText(body);
                     res.langs[l] = {
                       h1: (document.querySelector('.article-head h1') || {}).textContent?.trim() || '',
                       textLen: curText.length,
@@ -655,10 +661,16 @@ def main():
             udl_tjek = cdp.eval_js(
                 """(async () => {
                   const norm = s => (s || '').replace(/\\s+/g, ' ').trim();
+                  const cleanTxt = el => {
+                    if (!el) return '';
+                    const c = el.cloneNode(true);
+                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, script, style').forEach(n => n.remove());
+                    return norm(c.textContent);
+                  };
                   const h1 = document.querySelector('.article-head h1');
                   const body = document.querySelector('article .article-body');
                   const daH1 = norm(h1 ? h1.textContent : '');
-                  const daTxt = norm(body ? body.textContent : '');
+                  const daTxt = cleanTxt(body);
                   const imgs = Array.from(document.querySelectorAll('article figure img'));
                   const imgOk = imgs.length === 2 && imgs.every(im => {
                     if (!im.complete || !im.naturalWidth || !im.naturalHeight) return false;
@@ -675,11 +687,11 @@ def main():
                     await new Promise(r => setTimeout(r, 120));
                     sprogRes[sp] = {
                       h1: norm(h1 ? h1.textContent : '').slice(0, 60),
-                      len: norm(body ? body.textContent : '').length,
+                      len: cleanTxt(body).length,
                       figs: document.querySelectorAll('article figure img').length
                     };
                   }
-                  const matchesDa = norm(body ? body.textContent : '') === daTxt && norm(h1 ? h1.textContent : '') === daH1;
+                  const matchesDa = cleanTxt(body) === daTxt && norm(h1 ? h1.textContent : '') === daH1;
                   const diffLangs = sprogRes.sv.h1 !== sprogRes.da.h1 && sprogRes.en.h1 !== sprogRes.da.h1 && sprogRes.no.h1 !== sprogRes.sv.h1;
                   const fullBodies = ['sv', 'en', 'no'].every(sp => sprogRes[sp].len > 2200 && sprogRes[sp].figs === 2);
                   return { imgCount: imgs.length, imgOk, diffLangs, fullBodies, matchesDa, sprogRes };
