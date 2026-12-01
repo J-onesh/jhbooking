@@ -18,7 +18,9 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
+import traceback
 import urllib.request
 
 
@@ -130,27 +132,40 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     chrome = find_chrome()
-    proc = subprocess.Popen(
-        [
-            chrome,
-            "--headless=new",
-            "--no-sandbox",
-            "--disable-dev-shm-usage",
-            "--disable-gpu",
-            "--hide-scrollbars",
-            "--remote-debugging-port=9222",
-            "--window-size=390,844",
-            "about:blank",
-        ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-
-    try:
-        ws_url = None
-        for _ in range(40):
+    proc = None
+    ws_url = None
+    stderr_path = out_dir / "chrome-stderr.txt"
+    for attempt in range(1, 4):
+        port = 9221 + attempt
+        prof_dir = tempfile.mkdtemp(prefix=f"nl-chrome-{attempt}-")
+        err_fh = open(stderr_path, "ab")
+        proc = subprocess.Popen(
+            [
+                chrome,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-setuid-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-gpu",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-background-networking",
+                "--remote-allow-origins=*",
+                f"--user-data-dir={prof_dir}",
+                "--hide-scrollbars",
+                f"--remote-debugging-port={port}",
+                "--window-size=390,844",
+                "about:blank",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=err_fh,
+        )
+        err_fh.close()
+        for _ in range(80):
+            if proc.poll() is not None:
+                break
             try:
-                with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=2) as r:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2) as r:
                     tabs = json.loads(r.read().decode("utf-8"))
                     for t in tabs:
                         if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
@@ -160,8 +175,18 @@ def main():
                     break
             except Exception:
                 time.sleep(0.25)
+        if ws_url:
+            break
+        try:
+            proc.terminate()
+            proc.wait(timeout=3)
+        except Exception:
+            proc.kill()
+
+    try:
         if not ws_url:
-            raise RuntimeError("Kunne ikke forbinde til Headless Chrome på port 9222.")
+            err_tail = stderr_path.read_text(encoding="utf-8", errors="replace")[-1500:] if stderr_path.exists() else ""
+            raise RuntimeError(f"Kunne ikke forbinde til Headless Chrome efter 3 forsøg. Stderr: {err_tail}")
 
         cdp = CDPClient(ws_url)
         cdp.call("Page.enable")
@@ -741,12 +766,21 @@ def main():
             sys.exit(1)
 
         print("\nOK: Alle 5 mobil-visninger bestod (0 px vandret overflow, 1-rækkes header, kompakt scroll-header, 0 px Cookiebot, fungerende hamburger-menu)!")
+    except Exception as exc:
+        tb = traceback.format_exc()
+        (out_dir / "mobil-browsertest-rapport.txt").write_text(
+            f"UNDTAGELSE:\n{tb}\n",
+            encoding="utf-8",
+        )
+        print(f"::error::Mobil-browsertest kastede undtagelse: {exc}")
+        raise
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except Exception:
-            proc.kill()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except Exception:
+                proc.kill()
 
 
 if __name__ == "__main__":
