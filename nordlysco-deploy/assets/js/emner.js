@@ -41,6 +41,14 @@ window.NORDLYS_EMNER = [
 
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
+  {
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "titel": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "dato": "2026-12-02",
+    "min": "8",
+    "kategori": "Lokal · Velgørenhed"
+  }
+,
     {
       "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
       "titel": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",

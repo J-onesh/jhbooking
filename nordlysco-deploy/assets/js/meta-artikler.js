@@ -6,6 +6,46 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/jesper-hansen-superliga-rekord-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
+    "kategori": "Sport · Rekord",
+    "dato": "2026-12-02",
+    "tid": "22:00",
+    "min": 9,
+    "billede": "jesper-hansen-2026/parken-delekort-1200x630.jpg",
+    "alt": "Parken i København om aftenen med tændte flomlys over fodboldbanen og røde tribuner",
+    "manchet": "Søndag 29. november 2026 spillede en 41-årig målmand sin 453. Superligakamp — flere end nogen anden i dansk topfodbolds historie. Jesper Hansen slog Rasmus Würtz’ rekord på 452 kampe med en 3-0-sejr ude over Silkeborg og et clean sheet i målet: »Et clean sheet i den kamp, hvor jeg slår rekorden«, sagde han selv. Karrieren har kørt gennem FC Nordsjælland, Lyngby, Frankrig, FC Midtjylland og AGF — og én landskamp er der aldrig blevet af. En solstrålehistorie om vedholdenhed.",
+    "emner": [
+      "sport",
+      "superliga",
+      "agf",
+      "rekord",
+      "solstraale"
+    ]
+  },
+  {
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "kategori": "Lokal · Velgørenhed",
+    "dato": "2026-12-02",
+    "tid": "17:30",
+    "min": 8,
+    "billede": "horsens-varmestue-2026/varmestue-delekort-1200x630.jpg",
+    "alt": "AI-illustration af en varmestue i december med julelys, papirstjerner, dampende suppe og mennesker samlet om et langbord",
+    "manchet": "Elleve kvinder, ét mål på 250.000 kroner og en auktion med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterede Horsens til velgørenhedsmiddag på Café Gran, mødte 77 gæster op og samlede 355.000 kroner til Kirkens Korshærs varmestue — så meget, at hele varmestuens ønskeliste nu kan finansieres: julegaver, varme handsker og ekstra mad i december og starten af det nye år. Historien om en persillesovs, der blev til byens varmeste solstråle.",
+    "emner": [
+      "samfund",
+      "velgoerenhed",
+      "horsens",
+      "varmestue",
+      "jul",
+      "solstraale"
+    ]
+  }
+,
+  {
     "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",

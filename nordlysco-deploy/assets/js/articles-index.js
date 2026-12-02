@@ -1,6 +1,19 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
+    "cat": "Sport · Rekord",
+    "url": "articles/jesper-hansen-superliga-rekord-2026.html",
+    "tags": "jesper hansen agf silkeborg superliga rekord 453 kampe rasmus würtz clean sheet målmand fc nordsjælland lyngby fc midtjylland pokalfinalen 2019 brøndby straffespark evian bastia frankrig vm 2018 schmeichel rønnow lössl landshold parken aarhus solstråle historie sport rekord"
+  },
+  {
+    "title": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "cat": "Lokal · Velgørenhed",
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "tags": "alle fortjener en god jul horsens velgørenhedsmiddag velgørenhed auktion café gran christina egelund antonsen byrådsmedlem kirkens korshærs varmestue 355.000 250.000 77 gæster 70 billetter julegaver varme handsker ekstra mad horsens ny teater anders juel årets bojsen fc horsens lokal samfund solstråle persillesovs"
+  }
+,
+  {
     "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
     "cat": "Samfund & Retsstat · Analyse",
     "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
@@ -10,7 +23,7 @@ window.NORDLYS_INDEX = [
     "title": "Englen bag tossen: Portræt af Jacob Haugaard",
     "cat": "Kultur · Portræt",
     "url": "articles/jacob-haugaard-portraet-2026.html",
-    "tags": "jacob haugaard daniel jacob haugaard portræt tossen Tosse-Jacob finn nøørbygaard jydekompagniet sofamania århus by night haveje kim larsen hammer hammer fedt tuborg squash skvaaas sabae folketinget 23253 stemmer nutella randers fjord margrete auken grøn koncert alexander payne et sted derude erlend loe wedellsborg ilse wilmot alkoholisme waagner birk bærumsvejen hhX risskov kultur underholdning portræt"
+    "tags": "jacob haugaard daniel jacob haugaard portræt tossen Tosse-Jacob finn nørbygaard jydekompagniet sofamania århus by night haveje kim larsen hammer hammer fedt tuborg squash skvaaas sabae folketinget 23253 stemmer nutella randers fjord margrete auken grøn koncert alexander payne et sted derude erlend loe wedellsborg ilse wilmot alkoholisme risskov kultur underholdning portræt"
   },
   {
     "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",

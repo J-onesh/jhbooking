@@ -66,6 +66,52 @@
         d: 'TV 2-dokumentaren \u201cTro, h\u00e5b og voldt\u00e6gt\u201d (Tro, h\u00e5p og voldtekt) fulgte Kiran Vesterholm, som gjennom \u00e5r ble bed\u00f8vet og voldtatt av sin mann \u2014 mens mormonkirkens ledelse kjente til overgrepene og valgte kirkens egen straff i stedet for politiet. Mannen ble til slutt d\u00f8mt. Kirkens taushet ble det aldri. Om et parallelt rettssystem midt i en dansk rettsstat.',
         k: 'Samfunn & Rettstat \u00b7 Analyse'
       }
+    },
+
+    'jesper-hansen-superliga-rekord-2026': {
+      da: {
+        t: '453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg',
+        d: 'Søndag 29. november 2026 spillede en 41-årig målmand sin 453. Superligakamp — flere end nogen anden i dansk topfodbolds historie. Jesper Hansen slog Rasmus Würtz\u2019 rekord på 452 kampe med en 3-0-sejr ude over Silkeborg og et clean sheet i målet: »Et clean sheet i den kamp, hvor jeg slår rekorden«, sagde han selv. Karrieren har kørt gennem FC Nordsjælland, Lyngby, Frankrig, FC Midtjylland og AGF — og én landskamp er der aldrig blevet af. En solstrålehistorie om vedholdenhed.',
+        k: 'Sport · Rekord'
+      },
+      sv: {
+        t: '453 matcher och en nolla: Jesper Hansen slog Superliga-rekordet i Silkeborg',
+        d: 'Söndagen den 29 november 2026 spelade en 41-årig målvakt sin 453:e Superligamatch — fler än någon annan i dansk elitfotbolls historia. Jesper Hansen slog Rasmus Würtz\u2019 rekord på 452 matcher med en 3-0-sejr borta mot Silkeborg och hållit nollan: »Att hålla nollan i den match då jag slår rekordet«, sa han själv. Karriären har gått genom FC Nordsjälland, Lyngby, Frankrike, FC Midtjylland och AGF — och en landskamp blev det aldrig av. En solstrålehistoria om beständighet.',
+        k: 'Sport · Rekord'
+      },
+      en: {
+        t: '453 games and a clean sheet: Jesper Hansen broke the Superliga record in Silkeborg',
+        d: 'On Sunday 29 November 2026, a 41-year-old goalkeeper played his 453rd game in the Superliga — more than anyone else in Danish top-flight football\u2019s history. Jesper Hansen broke Rasmus Würtz\u2019s record of 452 games with a 3-0 away win over Silkeborg and a clean sheet: »A clean sheet in the game where I break the record«, he said himself. The career has run through FC Nordsjælland, Lyngby, France, FC Midtjylland and AGF — and a senior cap never came. A feel-good story about persistence.',
+        k: 'Sport · Record'
+      },
+      no: {
+        t: '453 kamper og et clean sheet: Jesper Hansen slo Superliga-rekorden i Silkeborg',
+        d: 'Søndag 29. november 2026 spilte en 41 år gammel keeper sin 453. kamp i Superligaen — flere enn noen annen i dansk toppfotballs historie. Jesper Hansen slo Rasmus Würtz\u2019 rekord på 452 kamper med en 3-0-seier borte mot Silkeborg og et clean sheet i målet: »Et clean sheet i den kampen der jeg slår rekorden«, sa han selv. Karrieren har gått gjennom FC Nordsjælland, Lyngby, Frankrike, FC Midtjylland og AGF — og en landskamp ble det aldri av. En solstrålehistorie om vedholdenhet.',
+        k: 'Sport · Rekord'
+      }
+    },
+
+    'alle-fortjener-en-god-jul-horsens-2026': {
+      da: {
+        t: '77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste',
+        d: 'Elleve kvinder, ét mål på 250.000 kroner og en auktion med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterede Horsens til velgørenhedsmiddag på Café Gran, mødte 77 gæster op og samlede 355.000 kroner til Kirkens Korshærs varmestue — så meget, at hele varmestuens ønskeliste nu kan finansieres: julegaver, varme handsker og ekstra mad i december og starten af det nye år. Historien om en persillesovs, der blev til byens varmeste solstråle.',
+        k: 'Lokal · Velgørenhed'
+      },
+      sv: {
+        t: '77 gäster och 355 000 kronor: Välgörenhetsmiddagen som infriade hela värmerummets önskelista',
+        d: 'Elva kvinnor, ett mål på 250 000 kronor och en auktion med allt från presentkort till ett diamanthalsband: Då »Alle fortjener en god jul« bjöd in Horsens till välgörenhetsmiddag på Café Gran, mötte 77 gäster upp och samlade in 355 000 kronor till Kirkens Korshærs värmerum — så mycket att hela värmerummets önskelista nu kan finansieras: julklapper, varma vantar och extra mat i december och i början av det nya året. Historien om en persillesovs som blev till stadens varmaste solstråle.',
+        k: 'Lokalt · Välgörenhet'
+      },
+      en: {
+        t: '77 guests and 355,000 kroner: The charity dinner that funded the warming room\u2019s entire wish list',
+        d: 'Eleven women, one target of DKK 250,000 and an auction with everything from gift cards to a diamond necklace: when »Alle fortjener en god jul« (»Everyone deserves a good Christmas«) invited Horsens to a charity dinner at Café Gran, 77 guests turned up and raised DKK 355,000 for Kirkens Korshær\u2019s warming room — enough to fund the warming room\u2019s entire wish list: Christmas presents, warm gloves and extra food in December and into the new year. The story of a parsley soup that became the town\u2019s warmest ray of light.',
+        k: 'Local · Charity'
+      },
+      no: {
+        t: '77 gjester og 355.000 kroner: Veldedighetsmiddagen som innfridde hele varmestuens ønskeliste',
+        d: 'Elleve kvinner, ett mål på 250.000 kroner og en auksjon med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterte Horsens til veldedighetsmiddag på Café Gran, møtte 77 gjester opp og samlet inn 355.000 kroner til Kirkens Korshærs varmestue — så mye at hele varmestuens ønskeliste nå kan finansieres: julegaver, varme hansker og ekstra mat i desember og starten av det nye året. Historien om en persillesupps som ble til byens varmeste solstråle.',
+        k: 'Lokalt · Veldedighet'
+      }
     }
 
   };
@@ -89,7 +135,11 @@
     ['Logbog', { da: 'Logbog', sv: 'Loggbok', en: 'Logbook', no: 'Loggbok' }],
     ['Dokumentation', { da: 'Dokumentation', sv: 'Dokumentation', en: 'Documentation', no: 'Dokumentasjon' }],
     ['Interviewserie', { da: 'Interviewserie', sv: 'Intervjuserie', en: 'Interview series', no: 'Intervjuserie' }],
-    ['Analyse', { da: 'Analyse', sv: 'Analys', en: 'Analysis', no: 'Analyse' }]
+    ['Analyse', { da: 'Analyse', sv: 'Analys', en: 'Analysis', no: 'Analyse' }],
+    ['Sport', { da: 'Sport', sv: 'Sport', en: 'Sport', no: 'Sport' }],
+    ['Rekord', { da: 'Rekord', sv: 'Rekord', en: 'Record', no: 'Rekord' }],
+    ['Lokal', { da: 'Lokal', sv: 'Lokalt', en: 'Local', no: 'Lokalt' }],
+    ['Velgørenhed', { da: 'Velgørenhed', sv: 'Välgörenhet', en: 'Charity', no: 'Veldedighet' }]
   ];
   KAT.forEach(function (par) {
     if (!window.NORDLYS_KAT[par[0]]) window.NORDLYS_KAT[par[0]] = par[1];
