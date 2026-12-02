@@ -7,7 +7,7 @@ window.NORDLYS_INDEX = [
     "tags": "jesper hansen agf silkeborg superliga rekord 453 kampe rasmus würtz clean sheet målmand fc nordsjælland lyngby fc midtjylland pokalfinalen 2019 brøndby straffespark evian bastia frankrig vm 2018 schmeichel rønnow lössl landshold parken aarhus solstråle historie sport rekord"
   },
   {
-    "title": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "title": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
     "cat": "Lokal · Velgørenhed",
     "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
     "tags": "alle fortjener en god jul horsens velgørenhedsmiddag velgørenhed auktion café gran christina egelund antonsen byrådsmedlem kirkens korshærs varmestue 355.000 250.000 77 gæster 70 billetter julegaver varme handsker ekstra mad horsens ny teater anders juel årets bojsen fc horsens lokal samfund solstråle persillesovs"

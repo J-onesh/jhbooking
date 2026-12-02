@@ -93,22 +93,22 @@
 
     'alle-fortjener-en-god-jul-horsens-2026': {
       da: {
-        t: '77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste',
+        t: 'Velgørenhedsmiddag indfriede hele varmestuens ønskeliste',
         d: 'Elleve kvinder, ét mål på 250.000 kroner og en auktion med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterede Horsens til velgørenhedsmiddag på Café Gran, mødte 77 gæster op og samlede 355.000 kroner til Kirkens Korshærs varmestue — så meget, at hele varmestuens ønskeliste nu kan finansieres: julegaver, varme handsker og ekstra mad i december og starten af det nye år. Historien om en persillesovs, der blev til byens varmeste solstråle.',
         k: 'Lokal · Velgørenhed'
       },
       sv: {
-        t: '77 gäster och 355 000 kronor: Välgörenhetsmiddagen som infriade hela värmerummets önskelista',
+        t: 'Välgörenhetsmiddag infriade hela värmerummets önskelista',
         d: 'Elva kvinnor, ett mål på 250 000 kronor och en auktion med allt från presentkort till ett diamanthalsband: Då »Alle fortjener en god jul« bjöd in Horsens till välgörenhetsmiddag på Café Gran, mötte 77 gäster upp och samlade in 355 000 kronor till Kirkens Korshærs värmerum — så mycket att hela värmerummets önskelista nu kan finansieras: julklapper, varma vantar och extra mat i december och i början av det nya året. Historien om en persillesovs som blev till stadens varmaste solstråle.',
         k: 'Lokalt · Välgörenhet'
       },
       en: {
-        t: '77 guests and 355,000 kroner: The charity dinner that funded the warming room\u2019s entire wish list',
+        t: 'Charity dinner funds the warming room\u2019s entire wish list',
         d: 'Eleven women, one target of DKK 250,000 and an auction with everything from gift cards to a diamond necklace: when »Alle fortjener en god jul« (»Everyone deserves a good Christmas«) invited Horsens to a charity dinner at Café Gran, 77 guests turned up and raised DKK 355,000 for Kirkens Korshær\u2019s warming room — enough to fund the warming room\u2019s entire wish list: Christmas presents, warm gloves and extra food in December and into the new year. The story of a parsley soup that became the town\u2019s warmest ray of light.',
         k: 'Local · Charity'
       },
       no: {
-        t: '77 gjester og 355.000 kroner: Veldedighetsmiddagen som innfridde hele varmestuens ønskeliste',
+        t: 'Veldedighetsmiddag innfridde hele varmestuens ønskeliste',
         d: 'Elleve kvinner, ett mål på 250.000 kroner og en auksjon med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterte Horsens til veldedighetsmiddag på Café Gran, møtte 77 gjester opp og samlet inn 355.000 kroner til Kirkens Korshærs varmestue — så mye at hele varmestuens ønskeliste nå kan finansieres: julegaver, varme hansker og ekstra mat i desember og starten av det nye året. Historien om en persillesupps som ble til byens varmeste solstråle.',
         k: 'Lokalt · Veldedighet'
       }

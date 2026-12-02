@@ -13,7 +13,7 @@ window.NORDLYS_EDITION = [
     "time": "22:00"
   },
   {
-    "title": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "title": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
     "category": "Lokal · Velgørenhed",
     "date": "2026-12-02",
     "author": "Jonas Håkansson",

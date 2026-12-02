@@ -27,7 +27,7 @@ window.NORDLYS_META = [
   {
     "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
     "forfatter": "Jonas Håkansson",
-    "titel": "77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste",
+    "titel": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
     "kategori": "Lokal · Velgørenhed",
     "dato": "2026-12-02",
     "tid": "17:30",

@@ -32,7 +32,7 @@ const ARTIKLER = [
   {
     SLUG: 'alle-fortjener-en-god-jul-horsens-2026',
     BODYFIL: 'tools/horsens-body-da.html',
-    TITEL: '77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste',
+    TITEL: 'Velgørenhedsmiddag indfriede hele varmestuens ønskeliste',
     MANCHET: 'Elleve kvinder, ét mål på 250.000 kroner og en auktion med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterede Horsens til velgørenhedsmiddag på Café Gran, mødte 77 gæster op og samlede 355.000 kroner til Kirkens Korshærs varmestue — så meget, at hele varmestuens ønskeliste nu kan finansieres: julegaver, varme handsker og ekstra mad i december og starten af det nye år. Historien om en persillesovs, der blev til byens varmeste solstråle.',
     KICKER: 'Lokal · Velgørenhed',
     DATO_ISO: '2026-12-02T17:30:00+01:00',
@@ -127,10 +127,10 @@ for (const cfg of ARTIKLER) {
   // Ticker: de fire nyeste ×2
   const tk = [
     '    <a href="../articles/jesper-hansen-superliga-rekord-2026.html">453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg</a>',
-    '    <a href="../articles/alle-fortjener-en-god-jul-horsens-2026.html">77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste</a>',
+    '    <a href="../articles/alle-fortjener-en-god-jul-horsens-2026.html">Velgørenhedsmiddag indfriede hele varmestuens ønskeliste</a>',
     '    <a href="../articles/mormonsagen-tro-haab-og-voldtaegt-2026.html">Da kirken blev dommer: Mormonsagen og retsstatens grænse</a>',
     '    <a href="../articles/jesper-hansen-superliga-rekord-2026.html">453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg</a>',
-    '    <a href="../articles/alle-fortjener-en-god-jul-horsens-2026.html">77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste</a>',
+    '    <a href="../articles/alle-fortjener-en-god-jul-horsens-2026.html">Velgørenhedsmiddag indfriede hele varmestuens ønskeliste</a>',
     '    <a href="../articles/mormonsagen-tro-haab-og-voldtaegt-2026.html">Da kirken blev dommer: Mormonsagen og retsstatens grænse</a>'
   ].join(NYLINJE);
   s = erstatMellem(s, '<div class="ticker-viewport"><div class="ticker-track" id="ticker-track">', '</div></div>', '<div class="ticker-viewport"><div class="ticker-track" id="ticker-track">' + NYLINJE + tk + NYLINJE + '  </div></div>');

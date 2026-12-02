@@ -2,6 +2,10 @@
 
 _Kronologisk protokol over faste regler og beslutninger for nordlysco.dk. Nyeste post øverst. Spejlet fra Notion-siden »Nordlys & Co.« (42839d2f-fc04-81b3-8f7c-f0128ca295df). Notion er kilden._
 
+## 2026-12-02 — Rubrikker: kernen først, tallet i støtten
+
+**Beslutning (rubrikker):** Hovedrubrikker skal bære kernen og søgeordene; tal og dokumentation ligger i manchetten eller en underrubrik. Anvendt på Horsens-artiklen, som nu hedder »Velgørenhedsmiddag indfriede hele varmestuens ønskeliste« (77 gæster og 355.000 kroner står i manchetten). Hansen-rubrikken »453 kampe og et clean sheet: …« beholdes bevidst som undtagelse, fordi rekordtallet selv er nyheden. Baggrund: en ekstern vurdering pegede på 6 linjers rubrik i mobilvisningen og manglende søgeord i første del; forslaget om at korte til udelukkende tallene blev forkastet, da rubrikken ville miste emne og kontekst. Rubrikken er opdateret i artikelsiden (title/og/twitter/JSON-LD/h1/ticker), sprogmodulet på alle fire sprog, meta-artikler.js, articles-index.js, edition-data.js, emner.js, rss.xml, sitemap.xml og forsiden.
+
 ## 2026-12-02 — To solstrålehistorier live: Hansen-rekorden øverst, Horsens-middagen på plads 4
 
 **Status 2.12.2026:** Tre udgivelser på 2. december blev ikke logget i Notion dengang og synkroniseres her: portræt af Jacob Haugaard (kurateret på alle fire sprog), ny Udland-sektion på forsiden og mormonsagen-analysen »Da kirken blev dommer: Mormonsagen og retsstatens grænse« (kurateret; hero-billede public domain). Aftenen tilføjede to solstrålehistorier: »453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg« (Sport · Rekord, kl. 22:00) og »77 gæster og 355.000 kroner: Velgørenhedsmiddagen der indfriste hele varmestuens ønskeliste« (Lokal · Velgørenhed, kl. 17:30). Begge er kuraterede på DA/SV/EN/NO (tools/kurateret/<slug>/ med sv.html, en.html, no.html + hero-, heroalt- og note-txt'er) og bygget med tools/byg-solstraale-trin1.js og tools/byg-kurateret-2026-12-02.js (byggeren afviser strukturhul — h2/p-antal skal matche 1:1 med den danske krop).
