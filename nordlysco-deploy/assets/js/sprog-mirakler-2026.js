@@ -1,0 +1,1249 @@
+/* Nordlys & Co. — 4-sproget redaktionelt modul (DA / SV / EN / NO) for
+   artiklerne den 30. november 2026 efter den redaktionelle stilguide:
+     · bill-burr-ai-topchef-solstraale-2026 (Solstrålehistorien, 200–300 ord)
+     · 54-timer-under-ruinerne-karachi-2026 (Baggrund/Reportage, 500–800 ord)
+     · ni-doegn-i-moerket-nepal-tunnel-redning-2026 (Baggrund, 500–800 ord)
+
+   Udfylder både:
+     1) window.NORDLYS_INDHOLD (titel, manchet og kicker på alle fire sprog)
+     2) window.NORDLYS_KAT & window.NORDLYS_FRASER (kicker-ord og faste fraser)
+     3) window.NORDLYS_KURATERET (fulde redaktionelle oversættelser af hele
+        .article-body inkl. samtlige figurer, faktabokse og kildehenvisninger
+        på svensk, engelsk og norsk — 1:1 figur- og strukturparitet). */
+(function () {
+  'use strict';
+
+  var SPROG = ['da', 'sv', 'en', 'no'];
+
+  var ARTIKLER = {
+    'bill-burr-ai-topchef-solstraale-2026': {
+      da: {
+        t: 'Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«',
+        d: 'Standupstjernen har lagt tre årtiers raseri bag sig i terapi og føler sig befriet. Men midt i sin nyfundne ro rammer amerikaneren plet på kontorernes største frygt for kunstig intelligens. Hvorfor er det altid lønmodtagerne, maskinerne skal spare væk?',
+        k: 'Kultur & Samfund · Solstrålehistorien'
+      },
+      sv: {
+        t: 'Bill Burr sågar AI-hypen: »Bygg en konstgjord vd i stället«',
+        d: 'Standupstjärnan har lagt tre årtionden av ilska bakom sig i terapi och känner sig befriad. Men mitt i sitt nyfunna lugn träffar amerikanen mitt i prick i kontorens oro för artificiell intelligens. Varför är det alltid löntagarna som maskinerna ska spara bort?',
+        k: 'Kultur & Samhälle · Solskenshistorien'
+      },
+      en: {
+        t: 'Bill Burr skewers AI hype: “Why not build an artificial CEO?”',
+        d: 'After three decades of trademark rage, the stand-up star found therapy and says he feels liberated. Yet in his newfound calm, Burr lands a direct hit on office workers’ biggest fear about artificial intelligence. Why is it never the boardroom that algorithms replace?',
+        k: 'Culture & Society · Daily Bright Spot'
+      },
+      no: {
+        t: 'Bill Burr spidder KI-hypen: «Lag heller en kunstig toppsjef»',
+        d: 'Standupstjernen har lagt tre tiår med sinne bak seg i terapi og føler seg frigjort. Men midt i sin nyvunne ro treffer amerikaneren spikeren på hodet i kontorenes frykt for kunstig intelligens. Hvorfor er det alltid lønnsmottakerne maskinene skal spare bort?',
+        k: 'Kultur & Samfunn · Solskinnshistorien'
+      }
+    },
+
+    '54-timer-under-ruinerne-karachi-2026': {
+      da: {
+        t: 'Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne',
+        d: 'I over to døgn lå Muhammad Adil fastklemt i mørket under et sammenstyrtet seks-etagers nybyggeri nær Shahrah-e-Faisal. Da redningsfolk hørte en svag stemme i betonen, slukkede de gravemaskinerne og gravede med hænderne. Redningen udløste straks en omfattende korruptionssag.',
+        k: 'Udland & Mirakler · Reportage'
+      },
+      sv: {
+        t: 'Karachi-ras: Svagt rop räddade 28-årig marmorarbetare efter 54 timmar under rasmassorna',
+        d: 'I mer än två dygn låg Muhammad Adil fastklämd i mörkret under ett rasat sexvåningsbygge nära Shahrah-e-Faisal. När räddningsmanskapet hörde en svag röst i betongen stängde de av grävmaskinerna och grävde för hand. Räddningen utlöste genast en omfattande byggskandal.',
+        k: 'Utrikes & Mirakel · Reportage'
+      },
+      en: {
+        t: 'Karachi collapse: Faint cry saves 28-year-old marble worker after 54 hours under rubble',
+        d: 'For over two days, Muhammad Adil lay pinned in darkness beneath a collapsed six-storey building near Shahrah-e-Faisal. Hearing a weak voice under the concrete, rescuers shut off heavy machinery and dug by hand. The rescue immediately triggered a sweeping permit-corruption probe.',
+        k: 'World & Miracles · Feature'
+      },
+      no: {
+        t: 'Karachi-kollaps: Svakt rop reddet 28-årig marmorarbeider etter 54 timer under ruinene',
+        d: 'I over to døgn lå Muhammad Adil fastklemt i mørket under et sammenrast seksetasjes nybygg nær Shahrah-e-Faisal. Da redningsfolk hørte en svak stemme i betongen, slo de av gravemaskinene og gravde med hendene. Redningen utløste straks en omfattende korrupsjonssak.',
+        k: 'Utland & Mirakler · Reportasje'
+      }
+    },
+
+    'ni-doegn-i-moerket-nepal-tunnel-redning-2026': {
+      da: {
+        t: 'Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel',
+        d: 'En lavine af gletsjeris, smeltevand og kampesten forseglede den 26. august 2026 vandkrafttunnelen ved Upper Trishuli-3A med en 50–60 meter tyk mudderprop. På tiende døgn svarede en hvisken pludselig inde fra fjeldet. Redningen chokerede selv erfarne bjergredningsfolk.',
+        k: 'Udland & Mirakler · Baggrund'
+      },
+      sv: {
+        t: 'Nepal-skred: Två arbetare räddade levande efter nio dygn i kraftverkstunnel',
+        d: 'En lavin av glaciäris, smältvatten och klippblock förseglade den 26 augusti 2026 tunneln vid Upper Trishuli-3A med en 50–60 meter tjock lerpropp. På tionde dygnet svarade plötsligt en viskning inifrån berget. Räddningen chockade även erfarna bergsräddare.',
+        k: 'Utrikes & Mirakel · Bakgrund'
+      },
+      en: {
+        t: 'Nepal slide: Two workers pulled alive after nine days inside hydropower tunnel',
+        d: 'An avalanche of glacier ice, meltwater and boulders sealed the Upper Trishuli-3A hydropower tunnel on 26 August 2026 behind a 50-to-60-metre mud plug. On the tenth day, a whisper answered from inside the mountain. The rescue stunned veteran Alpine engineers.',
+        k: 'World & Miracles · Background'
+      },
+      no: {
+        t: 'Nepal-skred: To arbeidere reddet levende ut etter ni døgn i kraftverkstunnel',
+        d: 'Et skred av breis, smeltevann og kampestein forseglet 26. august 2026 vannkrafttunnelen ved Upper Trishuli-3A med en 50–60 meter tykk gjørmepropp. På tiende døgn svarte en hvisking plutselig inne fra fjellet. Redningen sjokkerte selv erfarne fjellredningsfolk.',
+        k: 'Utland & Mirakler · Bakgrunn'
+      }
+    },
+
+    'us-and-them-danmark-klogere-end-busreklamer-2026': {
+      da: {
+        t: '»Us and Them«: Danmark er klogere end banale busreklamer',
+        d: 'Fra os-og-dem-retorik til partier, der tapetserer bybusser med løftet om at holde af dyr, undervurderer Christiansborg ofte vælgerne. Selvfølgelig går næsten alle ind for dyrevelfærd, men en selvfølgelighed på en busbagende er hverken politik eller et gyldigt argument.',
+        k: 'Leder · Samfund & Demokrati'
+      },
+      sv: {
+        t: '»Us and Them«: Danmark är klokare än banala bussreklamer',
+        d: 'Från vi-och-dem-retorik till partier som tapetserar stadsbussar med löftet att tycka om djur underskattar Christiansborg ofta väljarna. Självklart står nästan alla bakom djurskydd, men en självklarhet på en bussbakdel är varken politik eller ett giltigt argument.',
+        k: 'Ledare · Samhälle & Demokrati'
+      },
+      en: {
+        t: '“Us and Them”: Denmark is wiser than banal bus ads',
+        d: 'From us-and-them rhetoric to parties plastering city buses with pledges that they care about animals, Christiansborg routinely underestimates voters. Almost everyone supports animal welfare, of course, but a truism on the back of a bus is neither policy nor an argument.',
+        k: 'Editorial · Society & Democracy'
+      },
+      no: {
+        t: '«Us and Them»: Danmark er klokere enn banale bussreklamer',
+        d: 'Fra oss-og-dem-retorikk til partier som tapetserer bybusser med løftet om å være glad i dyr, undervurderer Christiansborg ofte velgerne. Selvsagt går nesten alle inn for dyrevelferd, men en selvfølgelighet bak på en buss er verken politikk eller et gyldig argument.',
+        k: 'Leder · Samfunn & Demokrati'
+      }
+    },
+
+    'fn-skattekonvention-394-mia-dollar-2026': {
+      da: {
+        t: 'FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst',
+        d: 'Verdens regeringer kan hente 394 milliarder dollar hjem om året ved at lukke multinationale selskabers skattelyhuller i FN. EU står selv til at vinde over 90 milliarder dollar årligt. Alligevel mødes forhandlingerne med europæisk modstand og dansk medietavshed.',
+        k: 'Udland & Økonomi · Undersøgende'
+      },
+      sv: {
+        t: 'FN-uppgörelse om 394 miljarder dollar: Europa bromsar egen miljardvinst',
+        d: 'Världens regeringar kan hämta hem 394 miljarder dollar om året genom att täppa till multinationella bolags skatteparadishål i FN. EU självt väntas vinna över 90 miljarder dollar årligen. Ändå möts förhandlingarna av europeiskt motstånd och dansk medietystnad.',
+        k: 'Utrikes & Ekonomi · Granskning'
+      },
+      en: {
+        t: '$394 billion UN tax showdown: Europe stalls its own multibillion windfall',
+        d: 'Governments worldwide could recover $394 billion a year by closing multinational tax-haven loopholes at the UN. The EU itself stands to gain over $90 billion annually. Yet the talks face European resistance and near-total silence in Danish mainstream media.',
+        k: 'World & Economy · Investigation'
+      },
+      no: {
+        t: 'FN-oppgjør om 394 milliarder dollar: Europa bremser egen milliardgevinst',
+        d: 'Verdens regjeringer kan hente inn 394 milliarder dollar i året ved å tette flernasjonale selskapers skatteparadishull i FN. EU står selv til å vinne over 90 milliarder dollar årlig. Likevel møtes forhandlingene av europeisk motstand og dansk medietaushet.',
+        k: 'Utland & Økonomi · Undersøkende'
+      }
+    },
+
+    'dr-congo-glemte-ebola-katastrofe-2026': {
+      da: {
+        t: '5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen',
+        d: 'Mens danske nyhedsflader bruger timer på indenrigspolitiske drillerier, har historiens næststørste Ebola-udbrud nu kostet 5.904 menneskeliv i DR Congo. Over en tredjedel af de døde er børn. Samtidig rammes klinikker af angreb midt i historiske nødhjælpsnedskæringer.',
+        k: 'Udland & Sundhed · Baggrund'
+      },
+      sv: {
+        t: '5 904 döda i Kongo-Kinshasa: Världens glömda ebolakatastrof i medieskugga',
+        d: 'Medan nordiska nyhetssändningar ägnar timmar åt inrikespolitiskt gnabb har historiens näst största ebolautbrott nu krävt 5 904 liv i Kongo-Kinshasa. Över en tredjedel av de döda är barn, samtidigt som kliniker utsätts för attacker mitt under rekordstora biståndsnedskärningar.',
+        k: 'Utrikes & Hälsa · Bakgrund'
+      },
+      en: {
+        t: '5,904 dead in DR Congo: The world’s forgotten Ebola disaster in the shadows',
+        d: 'While Danish broadcasts spend hours on minor domestic spats, history’s second-largest Ebola outbreak has claimed 5,904 lives in DR Congo. More than a third of the dead are children, as clinics face armed attacks amid historic global aid cuts.',
+        k: 'World & Health · Background'
+      },
+      no: {
+        t: '5 904 døde i DR Kongo: Verdens glemte ebolakatastrofe i skyggen',
+        d: 'Mens danske nyhetsflater bruker timer på innenrikspolitiske krangler, har historiens nest største ebolautbrudd nå kostet 5 904 menneskeliv i DR Kongo. Over en tredjedel av de døde er barn, samtidig som klinikker angripes midt i historiske nødhjelpskutt.',
+        k: 'Utland & Helse · Bakgrunn'
+      }
+    },
+
+    'geneve-autonome-vaaben-draeberrobotter-2026': {
+      da: {
+        t: 'Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter',
+        d: 'Over 95 lande krævede bindende regler mod autonome våbensystemer under FN-forhandlingerne i Genève i november. Men ved daggry blokerede få militærmagter for en traktat. Imens reduceres kunstig intelligens i dansk mediedebat fortsat til kontorværktøjer og gymnasieopgaver.',
+        k: 'Udland & Sikkerhed · Analyse'
+      },
+      sv: {
+        t: 'Klockan 04.45 i Genève sköt stormakterna upp förbud mot mördarrobotar',
+        d: 'Över 95 länder krävde bindande regler mot autonoma vapensystem vid FN-förhandlingarna i Genève i november. Men i gryningen blockerade några få militärmakter ett avtal — medan dansk AI-debatt fortsätter att kretsa kring kontorsverktyg och gymnasieuppsatser.',
+        k: 'Utrikes & Säkerhet · Analys'
+      },
+      en: {
+        t: 'At 4:45 a.m. in Geneva, major powers stalled a ban on killer robots',
+        d: 'More than 95 countries demanded binding rules against lethal autonomous weapons at November’s UN talks in Geneva. At dawn, a handful of military powers blocked treaty negotiations — while Danish AI coverage remains fixated on office chatbots and homework.',
+        k: 'World & Security · Analysis'
+      },
+      no: {
+        t: 'Klokken 04.45 i Genève utsatte stormaktene forbud mot drapsroboter',
+        d: 'Over 95 land krevde bindende regler mot autonome våpensystemer under FN-forhandlingene i Genève i november. Men ved daggry blokkerte noen få militærmakter en traktat — mens dansk KI-debatt fortsatt reduseres til kontorverktøy og skolestiler.',
+        k: 'Utland & Sikkerhet · Analyse'
+      }
+    },
+
+    'icbc-kinesiske-statsbanker-europas-vindmarked-2026': {
+      da: {
+        t: 'Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked',
+        d: 'Fire millioner lækkede dokumenter fra verdens største bank viser, hvordan Beijing systematisk har finansieret kinesiske vindgiganters indtog i Europa. Herhjemme forklares modvinden i dansk vindindustri oftest med renter og råvarepriser. De fortrolige lånebøger tegner et langt dybere billede.',
+        k: 'Udland & Erhverv · Kulegravning'
+      },
+      sv: {
+        t: 'Läckta bankfiler avslöjar Kinas statliga miljardlån på Europas vindmarknad',
+        d: 'Fyra miljoner läckta dokument från världens största bank visar hur Peking systematiskt har finansierat kinesiska vindjättars intåg i Europa. I Danmark förklaras motvinden för vindindustrin oftast med räntor och råvarupriser — låneböckerna ger en betydligt djupare bild.',
+        k: 'Utrikes & Näringsliv · Granskning'
+      },
+      en: {
+        t: 'Leaked bank files reveal China’s state-backed billions in Europe’s wind market',
+        d: 'Nearly five million leaked files from the world’s largest bank show how Beijing systematically financed Chinese wind giants’ expansion across Europe. In Denmark, wind-sector headwinds are routinely blamed on interest rates and steel prices. The loan books tell a deeper story.',
+        k: 'World & Business · Investigation'
+      },
+      no: {
+        t: 'Lekkede bankfiler avslører Kinas statlige milliardlån i Europas vindmarked',
+        d: 'Fire millioner lekkede dokumenter fra verdens største bank viser hvordan Beijing systematisk har finansiert kinesiske vindgiganters inntog i Europa. I Danmark forklares motvinden i vindindustrien oftest med renter og råvarepriser — lånebøkene tegner et langt dypere bilde.',
+        k: 'Utland & Næringsliv · Granskning'
+      }
+    }
+  };
+
+  var KURATERET = {
+    'bill-burr-ai-topchef-solstraale-2026': {
+      sv: {
+        heroAlt: 'Komikern Bill Burr leende med mikrofon i handen',
+        heroCap: 'Efter mer än tre årtionden som amerikansk standups mest högljudda skeptiker har 58-årige Bill Burr lagt ilskan bakom sig i terapi — utan att tappa blicken för vardagens absurditeter. Foto: Gage Skidmore / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.da">CC BY-SA 2.0</a> (beskuren).',
+        bodyHtml: [
+          '<p>I mer än trettio år har 58-årige Bill Burr haft världens kanske mest lönsamma blodtryck. Från källarscenen på Comedy Cellar i New York till utsålda arenor har komikern förvandlat vardagens frustrationer till en högljudd konstart som fick publiken att vika sig av skratt.</p>',
+          '<h2>Slut på vreden</h2>',
+          '<p>I en öppen intervju med magasinet <em>Rolling Stone</em> i höst berättar komikern dock att han har lagt rollen som »den arge mannen« på hyllan. Genom terapi och självinsikt tog han sig ur den mörka spiralen — och upptäckte till sin lättnad att humorn överlevde.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/comedy-cellar-new-york.jpg?v=20261130g" alt="Den upplysta skylten över trappan ned till standupklubben Comedy Cellar i Greenwich Village i New York">',
+          '<figcaption>Nedgången till den legendariska standupklubben Comedy Cellar i Greenwich Village i New York, där Bill Burr och en hel generation amerikanska komiker har slipat sina skarpaste poänger. Foto: Ajay Suresh / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.da">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>»Jag kände mig befriad«, säger Bill Burr till <em>Rolling Stone</em> om ögonblicket då han insåg att han inte längre behövde ilskan som bränsle på scenen. Just det nya lugnet gör kontrasten ännu roligare när samtalet glider in på teknikbranschens ständiga löften om artificiell intelligens.</p>',
+          '<h2>Röda och blå slipsar</h2>',
+          '<p>För medan storföretagen förutspår att algoritmer snart ska ta över tangentborden från kontorsanställda, kundtjänst och skribenter vänder Burr på kalkylen med en torr kommentar: »Ingen har bett om det här. Kanske vill vd:arna ha AI för att de aldrig har velat betala någon lön.«</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/bill-burr-standup-scene.jpg?v=20261130g" alt="Bill Burr på standupscen med mikrofon och stativ i Massachusetts">',
+          '<figcaption>Bill Burr på scen i hemstaten Massachusetts. Om en algoritm kan fatta felfria beslut utan semesterersättning frågar sig komikern torrt varför styrelserna inte börjar högst upp. Foto: Galatz / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Och om en dator nu kan fatta så lysande beslut utan semesterlön eller lunchrast, varför börjar styrelserna inte högst upp i ledningsgruppen och bygger en AI-vd? Enligt Burr är vi alldeles för upptagna med att bråka om »röda slipsar och blå slipsar«.</p>',
+          '<p>Bakom skämtet döljer sig dagens verkliga solskenspoäng: När vi lägger ned telefonen en stund och ser upp från skärmen upptäcker de flesta vanliga människor snabbt att de faktiskt spelar i samma lag.</p>',
+          '<hr>',
+          '<h3>Källor och dokumentation</h3>',
+          '<ul>',
+          '<li><strong>Rolling Stone</strong> (22 september 2026): <em>Bill Burr: ‘I Didn’t Want to Be the Angry Guy’</em> — porträttintervju om terapi, standup och komikerns kritik av teknikbranschens AI-iver.</li>',
+          '<li><strong>The Boston Globe</strong> (22 september 2026): <em>Bill Burr talks letting go of anger, ‘The Social Reckoning,’ and corporate AI in Rolling Stone</em> — genomgång av intervjun samt Burrs citat om »red ties and blue ties« och en AI-vd.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Comedian Bill Burr smiling with a microphone in hand',
+        heroCap: 'After more than three decades as American stand-up’s loudest sceptic, 58-year-old Bill Burr has set aside his anger through therapy — without losing his eye for everyday absurdity. Photo: Gage Skidmore / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.en">CC BY-SA 2.0</a> (cropped).',
+        bodyHtml: [
+          '<p>For more than thirty years, 58-year-old Bill Burr owned perhaps the most lucrative blood pressure in show business. From the basement stage of New York’s Comedy Cellar to sold-out arenas, he turned everyday frustrations into a roaring comedic art form.</p>',
+          '<h2>Leaving rage behind</h2>',
+          '<p>In a candid interview with <em>Rolling Stone</em> this autumn, however, the comedian says he has retired the role of “the angry guy”. Through therapy and self-reflection, he stepped out of that dark spiral — and discovered to his relief that the laughs remained.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/comedy-cellar-new-york.jpg?v=20261130g" alt="Illuminated marquee sign above the stairs to the Comedy Cellar in Greenwich Village, New York">',
+          '<figcaption>The entrance to the legendary Comedy Cellar in Greenwich Village, New York, where Bill Burr and a generation of stand-up comics honed their sharpest material. Photo: Ajay Suresh / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.en">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>“I felt liberated,” Burr told <em>Rolling Stone</em> of the moment he realised he no longer needed anger as stage fuel. That newfound calm only sharpens the contrast when the conversation turns to Silicon Valley’s relentless promises around artificial intelligence.</p>',
+          '<h2>Red ties, blue ties</h2>',
+          '<p>While corporations announce that algorithms will soon replace office staff, customer service agents and writers, Burr flips the equation with one dry observation: “Nobody wants it. Maybe CEOs want AI because they don’t want to pay anybody. They’ve never wanted to pay anybody.”</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/bill-burr-standup-scene.jpg?v=20261130g" alt="Bill Burr performing stand-up on stage in Massachusetts">',
+          '<figcaption>Bill Burr on stage in his home state of Massachusetts. If an algorithm can make flawless decisions without holiday pay, he deadpans, why not start in the corner suite? Photo: Galatz / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>And if software can truly make such brilliant strategic calls without bonuses or lunch breaks, why don’t corporate boards start at the top floor and build an AI CEO? Too many people, Burr argues, are busy shouting over “red ties and blue ties”.</p>',
+          '<p>Beneath the punchline sits today’s genuine bright spot: once ordinary people put down their phones and look up from the feed, most quickly realise they were on the same team all along.</p>',
+          '<hr>',
+          '<h3>Sources and documentation</h3>',
+          '<ul>',
+          '<li><strong>Rolling Stone</strong> (22 September 2026): <em>Bill Burr: ‘I Didn’t Want to Be the Angry Guy’</em> — feature interview on therapy, stand-up comedy and corporate AI hype.</li>',
+          '<li><strong>The Boston Globe</strong> (22 September 2026): <em>Bill Burr talks letting go of anger, ‘The Social Reckoning,’ and corporate AI in Rolling Stone</em> — coverage of Burr’s remarks on “red ties and blue ties” and building an AI CEO.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Komikeren Bill Burr smilende med mikrofon i hånden',
+        heroCap: 'Etter mer enn tre tiår som amerikansk standups mest høylytte skeptiker har 58-årige Bill Burr lagt sinnet bak seg i terapi — uten å miste blikket for hverdagens absurditeter. Foto: Gage Skidmore / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.da">CC BY-SA 2.0</a> (beskåret).',
+        bodyHtml: [
+          '<p>I mer enn tretti år har 58-årige Bill Burr hatt verdens kanskje mest innbringende blodtrykk. Fra kjellerscenen på Comedy Cellar i New York til utsolgte arenaer har komikeren gjort hverdagens små og store frustrasjoner til en høylytt kunstart.</p>',
+          '<h2>Slutt på sinnet</h2>',
+          '<p>I et åpenhjertig intervju med magasinet <em>Rolling Stone</em> i høst forteller komikeren likevel at han har lagt rollen som «den sinte mannen» på hylla. Gjennom terapi og selvinnsikt slapp han ut av den mørke spiralen — og oppdaget til sin lettelse at humoren overlevde.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/comedy-cellar-new-york.jpg?v=20261130g" alt="Det opplyste skiltet over trappen ned til standupklubben Comedy Cellar i Greenwich Village i New York">',
+          '<figcaption>Nedgangen til den legendariske standupklubben Comedy Cellar i Greenwich Village i New York, der Bill Burr og en hel generasjon amerikanske komikere har slipt sine skarpeste poenger. Foto: Ajay Suresh / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.da">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>«Jeg følte meg frigjort», sier Bill Burr til <em>Rolling Stone</em> om øyeblikket da han innså at han ikke lenger trengte raseriet som drivstoff på scenen. Nettopp den nye roen gjør kontrasten enda morsommere når samtalen dreier inn på teknologibransjens løfter om kunstig intelligens.</p>',
+          '<h2>Røde og blå slips</h2>',
+          '<p>For mens storkonsern varsler at algoritmer snart skal overta tastaturene fra kontorfolk, kundeservice og skribenter, snur Burr regnestykket på hodet med ett tørt spørsmål: «Ingen har bedt om dette. Kanskje vil toppsjefene ha KI fordi de aldri har hatt lyst til å betale noen lønn.»</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/bill-burr-2026/bill-burr-standup-scene.jpg?v=20261130g" alt="Bill Burr på standupscenen med mikrofon og stativ i Massachusetts">',
+          '<figcaption>Bill Burr på scenen i hjemstaten Massachusetts. Hvis en algoritme kan ta feilfrie beslutninger uten feriepenger, spør komikeren tørt hvorfor styrene ikke starter i toppetasjen. Foto: Galatz / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Og hvis en datamaskin virkelig kan ta så strålende avgjørelser uten feriepenger eller lunsjpause, hvorfor begynner ikke styrene helt øverst på direktørgangen og bygger en KI-toppsjef? Ifølge Burr har vi altfor travelt med å krangle om «røde slips og blå slips».</p>',
+          '<p>Bak punchlinen gjemmer dagens egentlige solskinnspoeng seg: Når vi legger bort telefonen et øyeblikk og ser opp fra skjermen, oppdager de fleste vanlige folk raskt at de faktisk spiller på samme lag.</p>',
+          '<hr>',
+          '<h3>Kilder og dokumentasjon</h3>',
+          '<ul>',
+          '<li><strong>Rolling Stone</strong> (22. september 2026): <em>Bill Burr: ‘I Didn’t Want to Be the Angry Guy’</em> — portrettintervju om terapi, standup og komikerens kritikk av teknologibransjens KI-begeistring.</li>',
+          '<li><strong>The Boston Globe</strong> (22. september 2026): <em>Bill Burr talks letting go of anger, ‘The Social Reckoning,’ and corporate AI in Rolling Stone</em> — gjennomgang av intervjuet og Burrs uttalelser om «red ties and blue ties» samt en KI-toppsjef.</li>',
+          '</ul>'
+        ].join('\n')
+      }
+    },
+
+    '54-timer-under-ruinerne-karachi-2026': {
+      sv: {
+        heroAlt: 'Trafik och flervåningshus längs huvudleden Shahrah-e-Faisal i Karachi nära Baloch Colony',
+        heroCap: 'Huvudleden Shahrah-e-Faisal i Karachi — några hundra meter från Baloch Colony och bostadskvarteret KAECHS Block 4, där ett nybyggt sexvåningshus rasade samman den 25 november 2026. Foto: کراچی (srsly) / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.da">CC BY-SA 2.0</a> (beskuren).',
+        bodyHtml: [
+          '<p class="lead"><em>När sirenerna på fredagseftermiddagen den 27 november dämpades i de smala sidogatorna bakom Baloch Colony i Karachi hade sökinsatsen redan pågått i mer än två dygn. Dammet låg kvar över tomten i Block 4 och hoppet höll på att falna bakom avspärrningen när en röst plötsligt hördes nere från mörkret.</em></p>',
+          '<h2>Sex våningar gav vika</h2>',
+          '<p>Onsdagen den 25 november 2026 klockan 14.56 inkom de första nödsamtalen från bostadsområdet KAECHS Block 4 nära huvudleden Shahrah-e-Faisal. På en tomt på omkring 500 kvadratmeter arbetade mellan 40 och 45 hantverkare invändigt i ett nyuppfört sexvåningshus.</p>',
+          '<p>Inne i ett av köken stod den 28-årige marmorarbetaren Muhammad Adil tillsammans med kollegorna Asim och Jibran och monterade stenskivor när bärande pelare plötsligt gav vika. Bjälklagen föll samman i tunga skikt av armerad betong där endast snedkilade balkar skapade en trång luftficka över golvet.</p>',
+          '<p>Under det första dygnet lyckades räddningsmanskapet föra ut 14 skadade arbetare till Jinnah Postgraduate Medical Centre (JPMC), medan tre omkomna bärgades samma kväll. Resten av arbetslaget låg kvar under tusentals ton krossat murverk och stål.</p>',
+          '<aside class="factbox" aria-label="Överblick över räddningsinsatsen i Karachi">',
+          '<h3>54 timmar under betongen — kortfattat</h3>',
+          '<ul>',
+          '<li><strong>25 november 2026 kl. 14.56:</strong> Sexvåningsbygge i Block 4, KAECHS vid Baloch Colony i Karachi, rasar med 40–45 hantverkare på plats.</li>',
+          '<li><strong>26 november:</strong> Rescue 1122 Sindh, Karachis brandkår (KMC) och Chhipa-stiftelsen begränsar tunga grävmaskiner för att skona möjliga luftfickor.</li>',
+          '<li><strong>27 november — timme 54:</strong> Specialstyrka hör svaga rop, gräver sig in för hand och drar ut 28-årige Muhammad Adil levande och utan benbrott.</li>',
+          '<li><strong>28 november:</strong> Dödssiffran stiger till 11 bekräftade omkomna medan 10–11 arbetare fortfarande saknas under de nedersta skikten.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>Grävmaskinerna stoppades</h2>',
+          '<p>Efter det första dygnet ställs räddningsledare inför sitt svåraste dilemma. Tunga grävmaskiner flyttar betong snabbt, men ett enda felaktigt ryck i en balk kan få instabila våningsplan att sätta sig och krossa hålrum där överlevande ännu andas.</p>',
+          '<p>Specialenheten från Rescue 1122 Sindh valde därför tillsammans med stadens brandmän att hålla tunga maskiner borta från de känsligaste partierna. I stället arbetade sig lagen metodiskt ned med skärbrännare, handverktyg, hinkar och fasta lyssningspauser i tystnad.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/usar-redningshold-ruiner.jpg?v=20261130g" alt="Specialutbildade stadsräddningsarbetare vid ett rasat flervåningshus">',
+          '<figcaption>Specialutbildade stadsräddningslag arbetar vid rasade betongkonstruktioner med lyssningspauser och skonsam handgrävning så att luftfickor inte kollapsar. Arkivfoto: Gabriel / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.da">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Tålamodet gav utdelning mitt på fredagen. Under en lyssningspaus uppfattade räddningsarbetarna dämpade rop på hjälp, kapade armeringsjärnet bit för bit och öppnade efter 54 timmar en smal passage in till det mörka utrymme där Muhammad Adil låg fastklämd utan vatten.</p>',
+          '<h2>»Gud har räddat honom«</h2>',
+          '<p>När den 28-årige arbetaren lyftes ut i dagsljuset på båren var han vid fullt medvetande och höjde handen mot de väntande familjerna. Samtidigt som han tackade Gud för livet berättade han genast att kollegorna Asim och Jibran också hade gett livstecken i mörkret.</p>',
+          '<p>På akutsjukhuset JPMC kunde akutchefen dr Irfan Siddiqui kort därefter lämna ett sällsynt besked efter mer än två dygn under sex våningar betong: Adil hade inte ett enda benbrott. Han sattes genast på intensiv vätskebehandling och erbjöds krispsykologiskt stöd.</p>',
+          '<p>Katastrofläkare fruktar annars det så kallade <em>crush</em>-syndromet vid långvariga instängningar, där slaggprodukter från sammanpressade muskler sköljer ut i blodomloppet när betongen lyfts bort. Snabb vätsketerapi var därför avgörande för att skydda njurar och cirkulation.</p>',
+          '<h2>Byggärende slutade i gripanden</h2>',
+          '<p>Parallellt med räddningen avslöjade handlingar från byggnadsmyndigheten Sindh Building Control Authority (SBCA) en grov avvikelse på adressen. Bygglovet från den 10 mars 2026 gällde enbart källare, bottenvåning och en övervåning — men på under ett år hade sex fulla våningar uppförts.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/boligblokke-karachi.jpg?v=20261130g" alt="Täta bostadshus i flera våningar runt en smal gård i Karachi">',
+          '<figcaption>Tät flervåningsbebyggelse i Karachi (Gulshan-e-Iqbal). Efter raset förseglade myndigheterna över två dussin närliggande fastigheter med olovliga påbyggnader. Foto: RealKnockout / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Enligt pakistanska medier hade myndigheterna tidigare försökt stoppa extravåningarna, men byggherren hade bromsat rivningen med ett tillfälligt domstolsföreläggande medan bygget fortsatte. Polisen delgav tio personer misstanke om vållande till annans död, grep fyra och förseglade över två dussin grannfastigheter.</p>',
+          '<p>Lördagen den 28 november steg dödssiffran till 11 bekräftade omkomna medan 10–11 arbetare alltjämt saknades. Mitt i den människoskapade tragedin står räddningen av Muhammad Adil kvar som beviset på vad en enda lyssningspaus och ett svagt rop kan betyda.</p>',
+          '<hr>',
+          '<h3>Källor och dokumentation</h3>',
+          '<ul>',
+          '<li><strong>HUM News English</strong> (27–28 november 2026): <em>54 hours under rubble: Karachi building collapse survivor rescued alive</em> — uppgifter från Rescue 1122 Sindh, JPMC (dr Irfan Siddiqui) och Muhammad Adil.</li>',
+          '<li><strong>Daily Times Pakistan</strong> &amp; <strong>Dawn</strong> (25–28 november 2026): Rapportering från Block 4, KAECHS vid Baloch Colony, polisens förundersökning (FIR) och gripanden.</li>',
+          '<li><strong>Abb Takk News</strong> (28 november 2026): Uppdaterade dödssiffror samt SBCA-handlingar om bygglovet från den 10 mars 2026.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Traffic and multi-storey buildings along Shahrah-e-Faisal in Karachi near Baloch Colony',
+        heroCap: 'Karachi’s main artery Shahrah-e-Faisal — a few hundred metres from Baloch Colony and KAECHS Block 4, where a six-storey building collapsed on 25 November 2026. Photo: کراچی (srsly) / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.en">CC BY-SA 2.0</a> (cropped).',
+        bodyHtml: [
+          '<p class="lead"><em>When sirens fell quiet in the narrow lanes behind Baloch Colony on Friday afternoon, 27 November, the search had already lasted more than two days. Concrete dust still hung over Block 4 and hope behind the police cordon was fading when a voice suddenly sounded from the dark below.</em></p>',
+          '<h2>Six storeys gave way</h2>',
+          '<p>At 2.56 p.m. on Wednesday 25 November 2026, emergency calls poured in from KAECHS Block 4 near Shahrah-e-Faisal. On a plot of roughly 500 square metres, between 40 and 45 tradesmen were completing interior work inside a newly built six-storey structure.</p>',
+          '<p>Inside one of the kitchens, 28-year-old marble worker Muhammad Adil stood alongside colleagues Asim and Jibran fitting stone slabs when load-bearing columns suddenly failed. Floor slabs pancaked in heavy layers of reinforced concrete, leaving only wedged beams to form a narrow air pocket.</p>',
+          '<p>Within the first 24 hours, rescue crews brought 14 injured workers to Jinnah Postgraduate Medical Centre (JPMC), while three bodies were recovered the same evening. Dozens more remained buried beneath thousands of tonnes of masonry and twisted steel.</p>',
+          '<aside class="factbox" aria-label="Overview of the Karachi rescue">',
+          '<h3>54 hours beneath the concrete — key facts</h3>',
+          '<ul>',
+          '<li><strong>25 November 2026, 14:56:</strong> Six-storey building under completion in Block 4, KAECHS near Baloch Colony, collapses with 40–45 workers on site.</li>',
+          '<li><strong>26 November:</strong> Rescue 1122 Sindh, KMC firefighters and the Chhipa Foundation hold back heavy excavators to protect survival voids.</li>',
+          '<li><strong>27 November — hour 54:</strong> Hearing faint cries, urban rescue specialists dig in by hand and pull 28-year-old Muhammad Adil out alive without fractures.</li>',
+          '<li><strong>28 November:</strong> Confirmed fatalities rise to 11, with 10–11 workers still missing beneath the lowest slabs.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>Excavators ordered to halt</h2>',
+          '<p>After the first day of a building collapse, incident commanders face their hardest choice. Heavy cranes clear concrete quickly, yet one wrong pull on a beam can shift unstable slabs and crush the pockets where survivors are still breathing.</p>',
+          '<p>Sindh’s Urban Search and Rescue unit under Rescue 1122 therefore joined municipal firefighters in keeping heavy plant off the most delicate sections. Teams instead worked down methodically with cutting torches, hand tools, bucket chains and silent listening pauses.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/usar-redningshold-ruiner.jpg?v=20261130g" alt="Urban Search and Rescue specialists working on a collapsed concrete structure">',
+          '<figcaption>Urban Search and Rescue specialists rely on listening pauses and careful hand digging so survival voids beneath collapsed floor slabs do not fail. File photo: Gabriel / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.en">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>That discipline paid off midday Friday. During a quiet check, rescuers picked up muffled cries for help, cut through rebar piece by piece and after 54 hours opened a narrow crawlway into the dark void where Muhammad Adil lay pinned without water.</p>',
+          '<h2>“God saved him”</h2>',
+          '<p>Carried into daylight on a stretcher, the 28-year-old worker was fully conscious and raised a hand toward waiting relatives. Thanking God for surviving, he immediately told rescuers that his colleagues Asim and Jibran had also called out in the dark.</p>',
+          '<p>At JPMC emergency department, head physician Dr Irfan Siddiqui soon delivered rare news after more than two days beneath six storeys of concrete: Adil had suffered not a single bone fracture. Doctors began immediate intravenous fluid therapy and trauma counselling.</p>',
+          '<p>Disaster physicians watch closely for crush syndrome after prolonged entrapment, when toxins from compressed muscle flood the bloodstream once weight is lifted. Rapid fluid resuscitation was vital to protect Adil’s kidneys and circulation.</p>',
+          '<h2>Permit probe leads to arrests</h2>',
+          '<p>Alongside the rescue, records from the Sindh Building Control Authority (SBCA) exposed a stark breach on the plot. The building plan approved on 10 March 2026 authorised only a basement, ground floor and one upper storey — yet six full storeys had risen within months.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/boligblokke-karachi.jpg?v=20261130g" alt="Dense multi-storey residential blocks in Karachi">',
+          '<figcaption>Dense apartment blocks in Karachi (Gulshan-e-Iqbal). Following the collapse, inspectors sealed more than two dozen nearby buildings carrying unauthorised extra floors. Photo: RealKnockout / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>According to Pakistani media, regulators had previously moved to demolish the illegal upper floors, but the developer obtained an interim court stay order while construction continued. Police charged ten suspects with culpable homicide, arrested four and sealed over two dozen neighbouring sites.</p>',
+          '<p>By Saturday 28 November, confirmed deaths reached 11 while 10–11 workers remained missing. Amid a preventable tragedy, Muhammad Adil’s survival stands as proof of what one listening pause and a faint cry beneath the rubble can achieve.</p>',
+          '<hr>',
+          '<h3>Sources and documentation</h3>',
+          '<ul>',
+          '<li><strong>HUM News English</strong> (27–28 November 2026): <em>54 hours under rubble: Karachi building collapse survivor rescued alive</em> — Rescue 1122 Sindh, JPMC (Dr Irfan Siddiqui) and survivor statements.</li>',
+          '<li><strong>Daily Times Pakistan</strong> &amp; <strong>Dawn</strong> (25–28 November 2026): Reporting from KAECHS Block 4 near Baloch Colony, police FIR, arrests and building closures.</li>',
+          '<li><strong>Abb Takk News</strong> (28 November 2026): Updated casualty figures and SBCA records on the 10 March 2026 permit.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Trafikk og boligblokker langs hovedfartsåren Shahrah-e-Faisal i Karachi nær Baloch Colony',
+        heroCap: 'Hovedfartsåren Shahrah-e-Faisal i Karachi — få hundre meter fra Baloch Colony og KAECHS Block 4, der et seksetasjes nybygg raste sammen 25. november 2026. Foto: کراچی (srsly) / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.da">CC BY-SA 2.0</a> (beskåret).',
+        bodyHtml: [
+          '<p class="lead"><em>Da sirenene fredag ettermiddag 27. november ble dempet i de smale sidegatene bak Baloch Colony i Karachi, hadde leteaksjonen allerede vart i mer enn to døgn. Støvet hang fortsatt over tomten i Block 4, og håpet var i ferd med å svinne bak sperringene da en stemme plutselig lød nede fra mørket.</em></p>',
+          '<h2>Seks etasjer ga etter</h2>',
+          '<p>Onsdag 25. november 2026 klokken 14.56 kom de første nødanropene fra boligområdet KAECHS Block 4 tett ved hovedveien Shahrah-e-Faisal. På en tomt på rundt 500 kvadratmeter var mellom 40 og 45 håndverkere i gang med innvendig arbeid på et nybygg i seks etasjer.</p>',
+          '<p>Inne på et av kjøkkenene sto den 28-årige marmorarbeideren Muhammad Adil sammen med kollegene Asim og Jibran og monterte steinplater da bærende søyler plutselig ga etter. Etasjeskillene falt sammen i tunge lag av armert betong, der bare skjevt fastkilte bjelker skapte en smal luftlomme.</p>',
+          '<p>I løpet av det første døgnet klarte redningsmannskapet å hente ut 14 skadde arbeidere til Jinnah Postgraduate Medical Centre (JPMC), mens tre omkomne ble hentet ut samme kveld. Resten av arbeidslaget lå fortsatt begravet under flere tusen tonn murverk og stål.</p>',
+          '<aside class="factbox" aria-label="Oversikt over redningsaksjonen i Karachi">',
+          '<h3>54 timer under betongen — kort fortalt</h3>',
+          '<ul>',
+          '<li><strong>25. november 2026 kl. 14.56:</strong> Seksetasjes nybygg i Block 4, KAECHS ved Baloch Colony i Karachi, raser sammen med 40–45 håndverkere på plassen.</li>',
+          '<li><strong>26. november:</strong> Rescue 1122 Sindh, Karachis brannvesen (KMC) og Chhipa-stiftelsen holder igjen tunge gravemaskiner for å skåne mulige luftlommer.</li>',
+          '<li><strong>27. november — time 54:</strong> Spesialmannskap hører svake rop, graver seg inn for hånd og trekker 28-årige Muhammad Adil levende og uten benbrudd ut i lyset.</li>',
+          '<li><strong>28. november:</strong> Dødstallet stiger til 11 bekreftede omkomne, mens 10–11 arbeidere fortsatt savnes under de nederste lagene.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>Gravemaskinene ble stanset</h2>',
+          '<p>Etter det første døgnet står redningsledere i sitt vanskeligste dilemma. Tunge gravemaskiner fjerner betong raskt, men ett feil trekk i en bjelke kan få ustabile dekker til å sette seg og knuse hulrommene der overlevende ennå puster.</p>',
+          '<p>Spesialenheten fra Rescue 1122 Sindh valgte derfor i samspill med kommunens brannfolk å holde de store maskinene tilbake på de mest følsomme seksjonene. I stedet arbeidet lagene seg metodisk ned med skjærebrennere, håndverktøy, bøtter og faste lyttepauser i stillhet.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/usar-redningshold-ruiner.jpg?v=20261130g" alt="Spesialutdannede byredningsfolk ved et sammenrast etasjebygg">',
+          '<figcaption>Spesialutdannede byredningslag arbeider ved sammenraste betongkonstruksjoner med faste lyttepauser og skånsom håndgraving slik at luftlommer ikke bryter sammen. Arkivfoto: Gabriel / Flickr via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/deed.da">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Tålmodigheten bar frukter midt på fredagen. Under en lyttepause fanget redningsfolkene opp dempede rop om hjelp, skar armeringsjernet fri bit for bit og åpnet etter 54 timer en smal passasje inn til det mørke rommet der Muhammad Adil lå fastklemt uten vann.</p>',
+          '<h2>«Gud har reddet ham»</h2>',
+          '<p>Da den 28-årige arbeideren ble løftet ut i dagslyset på båren, var han ved full bevissthet og løftet hånden mot de ventende familiene. Mens han takket Gud for livet, fortalte han straks at kollegene Asim og Jibran også hadde gitt livstegn i mørket.</p>',
+          '<p>På akuttsykehuset JPMC kunne akuttleder dr. Irfan Siddiqui kort etter overbringe en sjelden beskjed etter mer enn to døgn under seks etasjer betong: Adil hadde ingen benbrudd overhodet. Han ble straks satt på tett væskebehandling og tilbudt krisepsykologisk hjelp.</p>',
+          '<p>Katastrofeleger frykter nettopp det såkalte <em>crush</em>-syndromet ved langvarige innesperringer, der avfallsstoffer fra sammenpressede muskler skyller ut i blodet når betongen løftes bort. Rask væsketerapi var derfor avgjørende for å beskytte nyrer og kretsløp.</p>',
+          '<h2>Byggesak endte i pågripelser</h2>',
+          '<p>Parallelt med redningen avslørte dokumenter fra bygningsmyndigheten Sindh Building Control Authority (SBCA) et grovt misforhold på adressen. Byggetillatelsen fra 10. mars 2026 ga kun lov til kjeller, første etasje og én andreetasje — men på under ett år var seks fulle etasjer reist.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/karachi-redning-2026/boligblokke-karachi.jpg?v=20261130g" alt="Tette boligblokker i flere etasjer i Karachi">',
+          '<figcaption>Tett etasjebebyggelse i Karachi (Gulshan-e-Iqbal). Etter kollapsen forseglet myndighetene over to dusin nærliggende eiendommer med ulovlige ekstraetasjer. Foto: RealKnockout / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Ifølge pakistanske medier hadde myndighetene tidligere forsøkt å stanse de ulovlige etasjene, men byggherren bremset rivingen med en midlertidig rettsordre mens byggingen fortsatte. Politiet siktet ti personer for uaktsomt drap, pågrep fire og forseglet over to dusin nabobygg.</p>',
+          '<p>Lørdag 28. november steg dødstallet til 11 bekreftede omkomne, mens 10–11 arbeidere fortsatt var savnet. Midt i den menneskeskapte tragedien står redningen av Muhammad Adil igjen som beviset på hva én lyttepause og et svakt rop kan bety.</p>',
+          '<hr>',
+          '<h3>Kilder og dokumentasjon</h3>',
+          '<ul>',
+          '<li><strong>HUM News English</strong> (27.–28. november 2026): <em>54 hours under rubble: Karachi building collapse survivor rescued alive</em> — opplysninger fra Rescue 1122 Sindh, JPMC (dr. Irfan Siddiqui) og Muhammad Adil.</li>',
+          '<li><strong>Daily Times Pakistan</strong> &amp; <strong>Dawn</strong> (25.–28. november 2026): Rapportering fra Block 4, KAECHS ved Baloch Colony, politiets straffesak (FIR) og pågripelser.</li>',
+          '<li><strong>Abb Takk News</strong> (28. november 2026): Oppdaterte tapstall og SBCA-dokumenter om byggetillatelsen fra 10. mars 2026.</li>',
+          '</ul>'
+        ].join('\n')
+      }
+    },
+
+    'ni-doegn-i-moerket-nepal-tunnel-redning-2026': {
+      sv: {
+        heroAlt: 'Ingång till ett underjordiskt vattenkraftverk i Rasuwa-distriktet i Nepal',
+        heroCap: 'Ingången till en underjordisk vattenkraftsanläggning i Rasuwa-distriktet i norra Nepal — samma branta bergsdal där två arbetare i september 2026 drogs ut levande från Upper Trishuli-3A efter nio dygn bakom rasmassor. Foto: Nirmal Dulal / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.da">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p class="lead"><em>I tunnelräddningens historia går en oskriven gräns kring det femte dygnet där kyla, syrebrist och stigande vatten nästan alltid segrar. Vid Upper Trishuli-3A i norra Nepal hade nio hela dygn passerat när soldater fredag morgon den 4 september 2026 ropade in i en smal spricka — och fick svar.</em></p>',
+          '<h2>Förseglad bakom sextio meter</h2>',
+          '<p>Katastrofen började högt ovan trädgränsen på gränsen mellan Nepal och Tibet onsdag morgon den 26 augusti 2026. Ett våldsamt glaciär- och bergsskred utlöste en störtflod genom Rasuwa-dalen som Nepals utrikesminister Shisir Khanal kallade en »Himalaya-tsunami«.</p>',
+          '<p>Flodvågen slet med sig broar, vägar och minst tolv vattenkraftsanläggningar. I Nepal och Tibet räknade myndigheter och nyhetsbyråer kort därefter mellan 1 280 och 1 308 bekräftade omkomna samt mellan 5 083 och över 5 600 saknade i höglandet.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/vandkraft-reservoir-rasuwa.jpg?v=20261130g" alt="Vattenmagasin och tunnelinlopp i Rasuwa-distriktet i Nepal">',
+          '<figcaption>Vattenreservoar och tunnelinlopp i Rasuwa-distriktet. Enligt branschföreningen IPPAN saknades omkring 900 vattenkraftsarbetare vid tolv anläggningar efter flodvågen den 26 augusti 2026. Foto: Shree Krishna Dhital / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.da">CC BY-SA 3.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Vid Upper Trishuli-3A hann den 30-årige förmannen Sanjay Sah precis varna 40–45 kollegor, sekunder innan slam, stenblock och trädstammar slog in i tunnelmynningen och släckte allt ljus.</p>',
+          '<p>När strömmen slet bort kablar, lampor och ventilationsrör pressades de två mekaniska arbetarna längre in i berget där tunnelprofilen steg svagt uppåt. Den lilla höjdskillnaden hindrade smältvattnet från att fylla kammaren ända upp till taket.</p>',
+          '<aside class="factbox" aria-label="Tidslinje för tunnelräddningen vid Upper Trishuli-3A">',
+          '<h3>Nio dygn under berget — överblick</h3>',
+          '<ul>',
+          '<li><strong>26 augusti 2026:</strong> Glaciär- och bergsskred sänder en störtflod genom Rasuwa-distriktet och spärrar Upper Trishuli-3A med en 50–60 meter djup lerpropp.</li>',
+          '<li><strong>27 augusti – 3 september:</strong> Nepals armé under brigadgeneral Raja Ram Basnet arbetar med experter från Indien, Kina och Sydkorea samt tunnelexperten Arnold Dix.</li>',
+          '<li><strong>4 september 2026:</strong> Vid genombrottet hörs svaret <em>»hunchha«</em> ur mörkret. Sanjay Sah (30) och Kabir Maharjan (45) räddas ut och flygs till Katmandu.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>Ett ord ur mörkret</h2>',
+          '<p>Vattenmassornas tryck hade pressat lera, sten och snott stål till en 50 till 60 meter tjock propp. Den var nästan hård som våt betong men så instabil att grov sprängning kunde utlösa nya skred eller dränka luftfickor längre in.</p>',
+          '<p>Tillsammans med den internationelle tunnelexperten Arnold Dix — känd från Silkyara-räddningen i Indien 2023 — grävde nepalesiska militäringenjörer sig meter för meter genom spärren trots regn och förstörda tillfartsvägar.</p>',
+          '<p>Genombrottet kom fredag morgon den 4 september. När räddningsmanskapet fick upp en öppning och ropade in i mörkret att hjälpen var framme hördes ett hest <em>»hunchha«</em> — »ja« — tillbaka från bergväggen.</p>',
+          '<p>Inne i mörkret hade männen tappat all känsla för dag och natt vid en konstant bergstemperatur på 12 till 15 grader. Utan ficklampor, klockor eller torra kläder höll de sig tätt ihop på en smal klipphylla ovanför smältvattnet.</p>',
+          '<h2>Överlevde på droppvatten</h2>',
+          '<p>Kort därefter bars 30-årige Sanjay Sah ut på ryggen av en soldat och höjde handen mot de gråtande anhöriga. Strax bakom följde den 45-årige arbetsledaren Kabir Maharjan på bår med händerna samlade i bönshälsningen <em>namaste</em>.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/nepals-haer-helikopter-redning.jpg?v=20261130g" alt="Soldater ur Nepals armé vid en Mi-17-helikopter i Katmandu">',
+          '<figcaption>Soldater ur Nepals armé vid en Mi-17-helikopter i Katmandu. Eftersom vägar och broar i ravinen spolats bort flögs båda överlevande direkt till sjukhus i huvudstaden. Arkivfoto: Ministry of Defence, Government of India / Wikimedia Commons, <a href="https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf">GODL-India</a>.</figcaption>',
+          '</figure>',
+          '<p>Båda flögs med helikopter till Katmandu, där Maharjan lades in på intensivvård för uppvärmning medan Sahs tillstånd snabbt var stabilt. Från sjuksängen berättade Sah att de överlevt på kalla droppar från berget, en hög luftficka och oavbrutna <em>maha mantra</em>-böner.</p>',
+          '<p>På sjukhuset i Katmandu väntade Kabir Maharjans bror Amir Maharjan och svägerskan Lakshmi Naini, som i nio dygn fruktat att syret i tunneln tagit slut. Återföreningen kablades ut världen över som bilden av räddningsmiraklet i Rasuwa.</p>',
+          '<h2>Varning för Himalayas glaciärer</h2>',
+          '<p>Nepals energiminister Biraj Bhakta Shrestha hyllade räddningen med orden: »Så länge det finns andetag finns det hopp!« Samtidigt uppgav kraftverksföreningen IPPAN att uppemot 557 personer fortfarande saknades enbart kring Trishuli-3A.</p>',
+          '<p>Över tolv översvämmade kraftverk i dalgången bedömde branschföreningen att omkring 900 energiarbetare saknades totalt — varav uppemot 500 i underjordiska tunnlar där tillfartsvägarna låg begravda under lera och stenblock.</p>',
+          '<p>För geologer står augustikatastrofen som en skarp varning om hur sårbara Himalayas tunnelkraftverk är när varmare temperaturer försvagar glaciärer och permafrost. Och mitt i sorgen förblev det viskade <em>»hunchha«</em> beviset på varför räddningslag gräver vidare långt efter sista frist.</p>',
+          '<hr>',
+          '<h3>Källor och dokumentation</h3>',
+          '<ul>',
+          '<li><strong>Agence France-Presse (AFP) / France 24</strong> (4 september 2026): <em>Two trapped tunnel workers rescued in Nepal \'miracle\'</em> — uppgifter från Upper Trishuli-3A, brigadgeneral Raja Ram Basnet, Biraj Bhakta Shrestha och Arnold Dix.</li>',
+          '<li><strong>Associated Press (AP) / The Boston Globe</strong> (4 september 2026): Intervjuer och sjukhusuppgifter om Sanjay Sah (30) och Kabir Maharjan (45) samt utrikesminister Shisir Khanals uttalanden.</li>',
+          '<li><strong>Gulf News</strong> &amp; <strong>IPPAN</strong> (4–5 september 2026): Sammanställningar över drabbade vattenkraftverk samt intervallet i de officiella döds- och saknadsiffrorna.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Entrance to an underground hydropower facility carved into rock in Rasuwa District, Nepal',
+        heroCap: 'Portal to an underground hydropower station in Rasuwa District in northern Nepal — the steep valley where two workers were pulled alive from Upper Trishuli-3A in September 2026 after nine days trapped behind rock debris. Photo: Nirmal Dulal / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p class="lead"><em>In tunnel rescue history, an unwritten threshold falls around day five, when cold, oxygen loss and rising water almost always prevail. At Upper Trishuli-3A in northern Nepal, nine full days had passed when soldiers shouted into a narrow breach on Friday morning, 4 September 2026 — and heard an answer.</em></p>',
+          '<h2>Sealed behind sixty metres</h2>',
+          '<p>The disaster began high above the tree line along the Nepal–Tibet border on Wednesday morning, 26 August 2026. A massive glacier and rockslide unleashed a torrent down the Rasuwa valley that Foreign Minister Shisir Khanal called a “Himalayan tsunami”.</p>',
+          '<p>The surge swept away bridges, roads and at least twelve hydropower stations. Across Nepal and Tibet, officials and news agencies soon counted between 1,280 and 1,308 confirmed dead and between 5,083 and over 5,600 missing in the highlands.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/vandkraft-reservoir-rasuwa.jpg?v=20261130g" alt="Hydropower reservoir and tunnel intake surrounded by steep slopes in Rasuwa District, Nepal">',
+          '<figcaption>Reservoir and tunnel intake in Rasuwa District. According to Nepal’s power producers’ association IPPAN, around 900 hydropower workers went missing across twelve sites after the 26 August 2026 surge. Photo: Shree Krishna Dhital / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>.</figcaption>',
+          '</figure>',
+          '<p>At Upper Trishuli-3A, 30-year-old mechanical foreman Sanjay Sah barely shouted a warning to 40–45 colleagues seconds before mud, boulders and tree trunks slammed into the portal and snuffed out all light.</p>',
+          '<p>As the flood ripped out cables, lamps and ventilation ducts, the two mechanical workers were driven deeper into the mountain where the tunnel rose on a slight gradient. That modest elevation kept icy meltwater from filling the chamber to the roof.</p>',
+          '<aside class="factbox" aria-label="Timeline of the Upper Trishuli-3A tunnel rescue">',
+          '<h3>Nine days beneath the mountain — overview</h3>',
+          '<ul>',
+          '<li><strong>26 August 2026:</strong> Glacier and rockslide sends a flash flood down Rasuwa District, sealing Upper Trishuli-3A behind a 50–60-metre mud plug.</li>',
+          '<li><strong>27 August – 3 September:</strong> Nepal’s Army under Brig. Gen. Raja Ram Basnet works alongside specialists from India, China and South Korea and tunnel expert Arnold Dix.</li>',
+          '<li><strong>4 September 2026:</strong> Rescuers hear <em>“hunchha”</em> from the dark; Sanjay Sah (30) and Kabir Maharjan (45) are brought out alive and flown to Kathmandu.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>One word from the dark</h2>',
+          '<p>The force of the flood had compacted silt, cobbles and twisted steel into a 50-to-60-metre plug. Nearly as hard as wet concrete, it remained unstable enough that heavy blasting risked triggering fresh slides or flooding air pockets deeper inside.</p>',
+          '<p>Working alongside international tunnelling specialist Arnold Dix — known globally from India’s 2023 Silkyara rescue — Nepali military engineers cut metre by metre through the blockage despite rain and washed-out mountain roads.</p>',
+          '<p>Breakthrough came on Friday morning, 4 September. When vanguard rescuers opened a gap and called into the darkness in Nepali that help had arrived, a hoarse <em>“hunchha”</em> — “okay” — echoed back from the rock wall.</p>',
+          '<p>Inside pitch darkness, the pair had lost all sense of day and night in constant mountain temperatures of 12 to 15 degrees Celsius. Without torches, watches or dry clothes, they huddled together on a narrow rock ledge above the meltwater.</p>',
+          '<h2>Surviving on seepage water</h2>',
+          '<p>Moments later, 30-year-old Sanjay Sah was carried into daylight on a soldier’s back, raising a hand toward weeping relatives. Right behind came 45-year-old supervisor Kabir Maharjan on a stretcher, palms pressed together in a silent <em>namaste</em>.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/nepals-haer-helikopter-redning.jpg?v=20261130g" alt="Nepali Army soldiers beside an Mi-17 helicopter in Kathmandu">',
+          '<figcaption>Nepali Army personnel beside an Mi-17 helicopter in Kathmandu. With gorge roads and bridges swept away, both survivors were airlifted straight to hospital in the capital. File photo: Ministry of Defence, Government of India / Wikimedia Commons, <a href="https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf">GODL-India</a>.</figcaption>',
+          '</figure>',
+          '<p>Both men were airlifted to Kathmandu, where Maharjan entered intensive care for rewarming while Sah was quickly declared stable. From his hospital bed, Sah explained they survived on cold rock seepage, a high air pocket and continuous <em>maha mantra</em> prayers.</p>',
+          '<p>Waiting at the Kathmandu hospital were Kabir Maharjan’s brother Amir Maharjan and sister-in-law Lakshmi Naini, who had feared for nine days that oxygen inside the tunnel had long run out. Their reunion soon became the defining image of Rasuwa’s miracle.</p>',
+          '<h2>Warning for Himalayan glaciers</h2>',
+          '<p>Energy Minister Biraj Bhakta Shrestha hailed the rescue with the words: “As long as there is breath, there is hope!” Yet Nepal’s power producers’ association IPPAN reported up to 557 people still missing around Trishuli-3A alone.</p>',
+          '<p>Across twelve flooded hydropower sites in the valley, the industry body estimated roughly 900 energy workers missing in total — up to 500 inside underground tunnels whose access roads remained buried beneath mud and fallen rock.</p>',
+          '<p>For geologists, the August disaster stands as a stark warning of how exposed Himalayan tunnel plants are as warming weakens glaciers and permafrost. Amid the grief, that whispered <em>“hunchha”</em> proved why rescue crews keep digging long past every textbook limit.</p>',
+          '<hr>',
+          '<h3>Sources and documentation</h3>',
+          '<ul>',
+          '<li><strong>Agence France-Presse (AFP) / France 24</strong> (4 September 2026): <em>Two trapped tunnel workers rescued in Nepal \'miracle\'</em> — Upper Trishuli-3A dispatch quoting Brig. Gen. Raja Ram Basnet, Biraj Bhakta Shrestha and Arnold Dix.</li>',
+          '<li><strong>Associated Press (AP) / The Boston Globe</strong> (4 September 2026): Hospital interviews on Sanjay Sah (30) and Kabir Maharjan (45) and statements by Foreign Minister Shisir Khanal.</li>',
+          '<li><strong>Gulf News</strong> &amp; <strong>IPPAN</strong> (4–5 September 2026): Assessments of damaged hydropower projects and official casualty ranges across Nepal and Tibet.</li>',
+          '</ul>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Inngang til et underjordisk vannkraftverk i Rasuwa-distriktet i Nepal',
+        heroCap: 'Inngangen til et underjordisk vannkraftanlegg i Rasuwa-distriktet i Nord-Nepal — samme bratte fjelldal der to arbeidere i september 2026 ble trukket levende ut fra Upper Trishuli-3A etter ni døgn bak steinmasser. Foto: Nirmal Dulal / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.da">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p class="lead"><em>I tunnelredningens historie går det en uskreven grense rundt det femte døgnet, der kulde, oksygenmangel og stigende vann nesten alltid vinner. Ved Upper Trishuli-3A i Nord-Nepal var ni hele døgn passert da soldater fredag morgen 4. september 2026 ropte inn i en smal spalte — og fikk svar.</em></p>',
+          '<h2>Forseglet bak seksti meter</h2>',
+          '<p>Katastrofen startet høyt over tregrensen på grensen mellom Nepal og Tibet onsdag morgen 26. august 2026. Et voldsomt bre- og fjellskred utløste en styrtflom gjennom Rasuwa-dalen som Nepals utenriksminister Shisir Khanal kalte en «Himalaya-tsunami».</p>',
+          '<p>Flombølgen rev med seg broer, veier og minst tolv vannkraftanlegg. På tvers av Nepal og Tibet talte myndigheter og nyhetsbyråer kort etter mellom 1 280 og 1 308 bekreftede omkomne samt mellom 5 083 og over 5 600 savnede i høylandet.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/vandkraft-reservoir-rasuwa.jpg?v=20261130g" alt="Vannmagasin og tunnelinnløp i Rasuwa-distriktet i Nepal">',
+          '<figcaption>Vannmagasin og tunnelinnløp i Rasuwa-distriktet. Ifølge bransjeforeningen IPPAN var rundt 900 vannkraftarbeidere savnet ved tolv anlegg etter flombølgen 26. august 2026. Foto: Shree Krishna Dhital / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.da">CC BY-SA 3.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Ved Upper Trishuli-3A rakk den 30-årige formannen Sanjay Sah akkurat å varsle 40–45 kolleger, sekunder før slam, kampestein og trestammer slo inn i tunnelåpningen og slukket alt lys.</p>',
+          '<p>Mens strømmen rev med seg kabler, lysarmaturer og ventilasjonsrør, ble de to mekaniske arbeiderne presset lenger inn i fjellet der tunnelprofilen steg svakt oppover. Den lille høydeforskjellen hindret smeltevannet i å fylle kammeret helt opp til taket.</p>',
+          '<aside class="factbox" aria-label="Tidslinje for tunnelredningen ved Upper Trishuli-3A">',
+          '<h3>Ni døgn under fjellet — oversikt</h3>',
+          '<ul>',
+          '<li><strong>26. august 2026:</strong> Bre- og fjellskred sender en styrtflom gjennom Rasuwa-distriktet og sperrer Upper Trishuli-3A med en 50–60 meter dyp gjørmepropp.</li>',
+          '<li><strong>27. august – 3. september:</strong> Nepals hær under brigadegeneral Raja Ram Basnet arbeider sammen med eksperter fra India, Kina og Sør-Korea samt tunnelekspert Arnold Dix.</li>',
+          '<li><strong>4. september 2026:</strong> Ved gjennombruddet lyder svaret <em>«hunchha»</em> fra mørket. Sanjay Sah (30) og Kabir Maharjan (45) reddes ut og flys til Katmandu.</li>',
+          '</ul>',
+          '</aside>',
+          '<h2>Ett ord fra mørket</h2>',
+          '<p>Vannmassenes trykk hadde presset gjørme, rullestein og vridd stål sammen til en 50 til 60 meter tykk propp. Den var nesten hard som våt betong, men så ustabil at grov sprengning kunne utløse nye skred eller oversvømme luftlommer lenger inne.</p>',
+          '<p>Sammen med den internasjonale tunneleksperten Arnold Dix — kjent fra Silkyara-redningen i India i 2023 — gravde nepalske militæringeniører seg meter for meter gjennom sperringen tross regn og ødelagte tilførselsveier.</p>',
+          '<p>Gjennombruddet kom fredag morgen 4. september. Da redningsfolkene fikk åpnet et hull og ropte inn i mørket på nepalsk at hjelpen var fremme, lød et hest <em>«hunchha»</em> — «ja» — tilbake fra fjellveggen.</p>',
+          '<p>Inne i mørket hadde mennene mistet enhver følelse av dag og natt ved en konstant fjelltemperatur på 12 til 15 grader. Uten lommelykter, klokker eller tørre klær holdt de seg tett sammen på en smal fjellhylle over smeltevannet.</p>',
+          '<h2>Overlevde på sivevann</h2>',
+          '<p>Kort etter ble 30-årige Sanjay Sah båret ut på ryggen av en soldat og løftet hånden mot de gråtende pårørende. Like bak fulgte den 45-årige arbeidslederen Kabir Maharjan på båre med hendene samlet i bønnehilsenen <em>namaste</em>.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/nepal-tunnel-2026/nepals-haer-helikopter-redning.jpg?v=20261130g" alt="Soldater fra Nepals hær ved et Mi-17-helikopter i Katmandu">',
+          '<figcaption>Soldater fra Nepals hær ved et Mi-17-helikopter i Katmandu. Fordi veier og broer i juvet var skylt bort, ble begge overlevende fløyet direkte til sykehus i hovedstaden. Arkivfoto: Ministry of Defence, Government of India / Wikimedia Commons, <a href="https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf">GODL-India</a>.</figcaption>',
+          '</figure>',
+          '<p>Begge ble fløyet med helikopter til Katmandu, der Maharjan kom på intensivavdeling for oppvarming mens Sahs tilstand raskt var stabil. Fra sykesengen fortalte Sah at de overlevde på kalde sivedråper fra fjellet, en høy luftlomme og uavbrutte <em>maha mantra</em>-bønner.</p>',
+          '<p>På sykehuset i Katmandu ventet Kabir Maharjans bror Amir Maharjan og svigerinnen Lakshmi Naini, som i ni døgn hadde fryktet at oksygenet i tunnelen for lengst var brukt opp. Gjenforeningen gikk få timer senere verden rundt som bildet på redningsmirakelet i Rasuwa.</p>',
+          '<h2>Advarsel om Himalayas breer</h2>',
+          '<p>Nepals energiminister Biraj Bhakta Shrestha hyllet redningen med ordene: «Så lenge det er pust, er det håp!» Samtidig opplyste kraftverksforeningen IPPAN at opptil 557 personer fortsatt var savnet bare rundt Trishuli-3A.</p>',
+          '<p>På tvers av tolv oversvømte kraftverk i dalføret anslo bransjeforeningen at rundt 900 energiarbeidere totalt var savnet — opptil 500 i underjordiske tunneler der tilførselsveiene fortsatt lå begravet under gjørme og steinras.</p>',
+          '<p>For geologer står augustkatastrofen som et alvorlig varsel om hvor sårbare Himalayas hundrevis av tunnelkraftverk er når varmere vintre og somre svekker breer og permafrost. Og midt i sorgen forble det hviskede <em>«hunchha»</em> beviset på hvorfor redningsfolk graver videre lenge etter siste frist.</p>',
+          '<hr>',
+          '<h3>Kilder og dokumentasjon</h3>',
+          '<ul>',
+          '<li><strong>Agence France-Presse (AFP) / France 24</strong> (4. september 2026): <em>Two trapped tunnel workers rescued in Nepal \'miracle\'</em> — opplysninger fra Upper Trishuli-3A, brigadegeneral Raja Ram Basnet, Biraj Bhakta Shrestha og Arnold Dix.</li>',
+          '<li><strong>Associated Press (AP) / The Boston Globe</strong> (4. september 2026): Intervjuer og sykehusopplysninger om Sanjay Sah (30) og Kabir Maharjan (45) samt utenriksminister Shisir Khanals uttalelser.</li>',
+          '<li><strong>Gulf News</strong> &amp; <strong>IPPAN</strong> (4.–5. september 2026): Oversikter over rammede vannkraftverk samt intervallet i de offisielle tapstallene.</li>',
+          '</ul>'
+        ].join('\n')
+      }
+    },
+
+    'us-and-them-danmark-klogere-end-busreklamer-2026': {
+      sv: {
+        heroAlt: 'Köpenhamnsk Movia-linje 7A på Vesterbrogade mellan hyreshus och cyklister',
+        heroCap: 'Stadsbussarna i gatubilden har i åratal använts som rullande reklampelare för politiska enfrågeslogans som nästan ingen kan säga emot. Arkivfoto från Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskuren).',
+        bodyHtml: [
+          '<p><em>Ledare. Texten ger uttryck för redaktionens hållning.</em></p>',
+          '<p>När Pink Floyd 1973 gav ut »Us and Them« på albumet <em>The Dark Side of the Moon</em> satte Roger Waters och Richard Wright ton till maktens äldsta hantverk: konsten att dra ett kritstreck mellan helt vanliga människor och få dem att tro att grannen på andra sidan är fienden.</p>',
+          '<h2>En sång om klyftor</h2>',
+          '<p>Mer än ett halvt sekel senare lever receptet vidare i dansk politik. Varje gång ett komplicerat samhällsproblem pressas in i en rå berättelse om »vi« och »dem« bygger man inte ett starkare land. Man ber bara medborgarna att se ned på hela befolkningsgrupper i stället för att kräva dokumenterade lösningar.</p>',
+          '<p>Men i Danmark är vi klokare än så. De allra flesta danskar möter dagligen kollegor, grannar, hantverkare och sjuksköterskor oavsett bakgrund utan att hetsas upp av förenklade fiendebilder. Vi behöver inte nöja oss med billig retorik som gör medmänniskor till statister i en evig värderingsstrid.</p>',
+          '<p>När ett parti talar ned till bestämda befolkningsgrupper på förmiddagen och målar glansbilder på eftermiddagen urholkas tilliten till det offentliga samtalet. Väljarna märker snabbt att konflikten sällan löser ett enda problem i sjukvården, skolan eller rättsstaten, utan främst tjänar nästa opinionsmätning.</p>',
+          '<h2>Reklamen bak på bussen</h2>',
+          '<p>Samma underskattning av väljarna syns när den hårda uppdelningen plötsligt kläs i ofarlig trevnad. Många minns en bussreklam från Dansk Folkeparti där hela budskapet i praktiken löd att partiet står på djurens sida. Tanken infinner sig direkt vid hållplatsen: Det gör jag också — men jag röstar inte på Dansk Folkeparti för det.</p>',
+          '<p>Greppet är långt ifrån slumpmässigt. När valforskaren Kasper Møller Hansen vid Köpenhamns universitet i <em>Berlingske</em> granskade partiernas annonsutgifter var Dansk Folkeparti Folketingets klart mest annonserande parti med kampanjer på tåg, affischer och stadsbussar om bland annat djurskydd och äldremat. Partiets egen Søren Søndergaard kallade öppet linjen för en »feelgoodkampanj«.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="Folketingssalen på Christiansborg sedd uppifrån med talarstolen och ledamöternas platser">',
+          '<figcaption>I Folketingssalen på Christiansborg har avståndet mellan bussreklamernas löften och den konkreta lagstiftningen flera gånger påtalats — bland annat under debatten om långa djurtransporter riksdagsåret 2018–19. Foto: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskuren).</figcaption>',
+          '</figure>',
+          '<h2>Känslor på skattebetalarnas nota</h2>',
+          '<p>Även i själva Folketingssalen har motsägelsen väckt uppmärksamhet. Under första behandlingen av beslutsförslag B 66 om långa djurtransporter 2018–19 påpekades det direkt från talarstolen att kattungar på Dansk Folkepartis bussreklamer klingar ihåligt när man samtidigt röstar om skarpa tidsgränser för transporter inom EU.</p>',
+          '<p>För vem står egentligen i morgonregnet vid en dansk busshållplats och hoppas att hundar, katter eller kalvar ska ha ett eländigt liv? Nästan ingen. Man kunde lika gärna köpa bakstammen på linje 7A och med versaler förkunna att partiet går in för frisk luft och nybakat morgonbröd på söndagar.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort förklarat: Banalitetens politiska kalkyl</h4>',
+          '<p>Danska partier får årligen offentligt partistöd per avgiven röst utan krav på utredningsarbete eller lagförberedelse. När pengarna läggs på rullande självklarheter i gatubilden blandas vanlig mänsklig anständighet medvetet ihop med partipolitiskt stöd.</p>',
+          '</aside>',
+          '<h2>Väljarna genomskådar tricket</h2>',
+          '<p>Summa summarum är mekanismen lätt att genomskåda: När ett parti försöker skörda röster på en självklarhet som nästan varje medborgare kan känna igen sig i liknar det ett försök till billigt köpta röster — dessutom betalt med väljarnas egna skattekronor via partistödet.</p>',
+          '<p>Just därför är fri och oberoende journalistik med öppna, korsrefererade källor så avgörande i en tid av skarp politisk marknadsföring. När reklambyråerna krymper komplexa lagförslag till tre vänliga ord på en bussruta är det pressens uppgift att öppna utskottsbetänkandena, granska omröstningarna och visa vad som faktiskt står på raderna under.</p>',
+          '<p>Att tycka om djur är vanlig anständighet, inte ett partiprogram och absolut ingen fribiljett till att sälja resten av butiken med klyftor mellan befolkningsgrupper. Den danska demokratin är starkast när vi insisterar på källor, nyanser och sakliga argument — och låter de banala bussreklamerna rulla vidare utan vår röst.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): »Us and Them« (text av Roger Waters, musik av Richard Wright), utgiven på <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24 januari 2017): <em>DF er det mest annoncerende parti</em> — intervju med valforskaren Kasper Møller Hansen (Köpenhamns universitet) och folketingsledamoten Søren Søndergaard (DF). · <strong>Folketingets forhandlinger</strong> (31 januari 2019): 1:a behandlingen av beslutsförslag nr B 66 om långa djurtransporter, samlingen 2018–19, ft.dk.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Copenhagen Movia bus route 7A on Vesterbrogade between apartment buildings and cyclists',
+        heroCap: 'For years, city buses in Denmark have served as rolling billboards for single-line political slogans almost nobody could possibly disagree with. File photo from Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (cropped).',
+        bodyHtml: [
+          '<p><em>Editorial. This column expresses the view of the editorial board.</em></p>',
+          '<p>When Pink Floyd released “Us and Them” on <em>The Dark Side of the Moon</em> in 1973, Roger Waters and Richard Wright set music to power’s oldest craft: drawing a chalk line between ordinary people and convincing them that the neighbour on the other side is the enemy.</p>',
+          '<h2>A song about division</h2>',
+          '<p>More than half a century later, that formula remains alive in Danish politics. Every time a complex civic challenge is squeezed into a crude tale of “us” and “them”, nobody builds a stronger country. Voters are merely asked to look down on entire groups of fellow citizens instead of demanding documented solutions.</p>',
+          '<p>Yet Denmark is wiser than that. Most Danes work alongside colleagues, neighbours, tradespeople and nurses of every background each day without falling for caricatured enemies. We do not need to settle for cheap rhetoric that turns fellow residents into props in a permanent culture war.</p>',
+          '<p>When a party talks down to specific communities in the morning and hands out feel-good postcards in the afternoon, public trust erodes. Citizens quickly notice that manufactured division rarely fixes a single hospital ward, classroom or courtroom — it mostly serves the next opinion poll.</p>',
+          '<h2>The slogan on the bus</h2>',
+          '<p>The same underestimation of voters appears when hard division is suddenly wrapped in cosy, harmless warmth. Many Danes will recall a bus advertisement from the Danish People’s Party (Dansk Folkeparti) whose entire message boiled down to being in favour of animals. Standing at the bus stop, one thought immediately springs to mind: So am I — yet I am not in favour of the Danish People’s Party.</p>',
+          '<p>That tactic is anything but accidental. When election researcher Kasper Møller Hansen of the University of Copenhagen examined party ad spending in <em>Berlingske</em>, the Danish People’s Party stood out as parliament’s heaviest advertiser by far, plastering trains, billboards and city buses with campaigns on animal welfare and elderly meals. Party MP Søren Søndergaard openly described the approach as a “feel-good campaign”.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="The chamber of the Danish Parliament, Folketinget, at Christiansborg Palace in Copenhagen">',
+          '<figcaption>Inside the chamber of Folketinget at Christiansborg Palace, lawmakers have repeatedly pointed out the gap between feel-good bus slogans and actual parliamentary votes — including during the 2018–19 debate on long-distance animal transport. Photo: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (cropped).</figcaption>',
+          '</figure>',
+          '<h2>Sentiment on the public tab</h2>',
+          '<p>Even from the rostrum of Folketinget itself, the contradiction drew sharp remarks. During the first reading of parliamentary motion B 66 on long-distance livestock transport in the 2018–19 session, speakers noted directly that kittens on Danish People’s Party bus ads ring hollow when parliament actually votes on strict transport limits inside the EU.</p>',
+          '<p>After all, who stands in the Tuesday morning rain at a Danish bus stop hoping that dogs, cats or calves have a miserable day? Virtually nobody. A party might just as well rent the back of bus 7A to announce in bold capitals that it strongly supports fresh air and warm Sunday rolls.</p>',
+          '<aside class="faktaboks">',
+          '<h4>In brief: The arithmetic of political banality</h4>',
+          '<p>Danish parties receive annual tax-funded state subsidies per vote cast, with no obligation to spend the money on policy research or legislative drafting. Turning those public funds into rolling truisms deliberately blurs the line between basic human decency and partisan endorsement.</p>',
+          '</aside>',
+          '<h2>Voters see through the trick</h2>',
+          '<p>Summa summarum, the mechanism is transparent: trying to harvest ballots with a truism that virtually every citizen already recognises in themselves looks suspiciously like trying to buy cheap votes — paid for, ironically, with taxpayers’ own public party subsidies.</p>',
+          '<p>That is precisely why independent journalism built on open, cross-referenced sources matters when political marketing grows louder. When ad agencies shrink complex legislation into three friendly words on a bus window, a free press is there to open committee reports, check roll-call votes and show what is actually written underneath.</p>',
+          '<p>Caring about animals is basic decency, not a party platform — and certainly not a free pass to sell the rest of the shop’s divisive politics. Danish democracy is strongest when we insist on sources, nuance and real arguments, and let banal bus ads roll past without our vote.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): “Us and Them” (lyrics by Roger Waters, music by Richard Wright), <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24 January 2017): <em>DF er det mest annoncerende parti</em> — interview with Prof. Kasper Møller Hansen (University of Copenhagen) and MP Søren Søndergaard (DF) on bus, rail and outdoor ad spending. · <strong>Proceedings of Folketinget</strong> (31 January 2019): First reading of parliamentary motion B 66 on long-distance animal transport, 2018–19 session, ft.dk.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Københavnsk Movia-linje 7A på Vesterbrogade mellom bygårder og syklister',
+        heroCap: 'Bybussene i gatebildet er i årevis blitt brukt som rullende reklamesøyler for politiske enkeltslagord som nesten ingen kan være uenig i. Arkivfoto fra Vesterbrogade: Leif Jørgensen / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskåret).',
+        bodyHtml: [
+          '<p><em>Leder. Teksten gir uttrykk for redaksjonens holdning.</em></p>',
+          '<p>Da Pink Floyd i 1973 ga ut «Us and Them» på albumet <em>The Dark Side of the Moon</em>, satte Roger Waters og Richard Wright lyd på maktens eldste håndverk: kunsten å trekke en krittstrek mellom helt vanlige mennesker og innbille dem at naboen på den andre siden er fienden.</p>',
+          '<h2>En sang om skiller</h2>',
+          '<p>Mer enn et halvt århundre senere lever oppskriften videre i dansk politikk. Hver gang en komplisert samfunnsoppgave presses ned i en rå fortelling om «oss» og «dem», bygger man ikke et sterkere land. Man ber bare innbyggerne om å se ned på hele befolkningsgrupper i stedet for å kreve dokumenterte løsninger.</p>',
+          '<p>Men i Danmark er vi klokere enn det. De aller fleste dansker møter hver dag kolleger, naboer, håndverkere og sykepleiere på tvers av bakgrunn uten å la seg hisse opp av karikerte fiendebilder. Vi trenger ikke la oss avspise med billig retorikk som gjør medborgere til statister i en evig verdikamp.</p>',
+          '<p>Når et parti snakker ned til bestemte befolkningsgrupper om formiddagen og maler glansbilder om ettermiddagen, undergraves tilliten til den offentlige samtalen. Velgerne oppdager raskt at konflikten sjelden løser et eneste problem på sykehusene, i skolen eller i rettsstaten, men først og fremst tjener neste meningsmåling.</p>',
+          '<h2>Reklamen bak på bussen</h2>',
+          '<p>Den samme undervurderingen av velgerne viser seg når den harde oppdelingen plutselig pakkes inn i ufarlig kos. Mange vil huske en bussreklame fra Dansk Folkeparti der hele budskapet i praksis lød at partiet går inn for dyrene. Tanken melder seg umiddelbart på holdeplassen: Det gjør da jeg også — men jeg går ikke inn for Dansk Folkeparti av den grunn.</p>',
+          '<p>Grepet er langt fra tilfeldig. Da valgforsker Kasper Møller Hansen ved Københavns Universitet i <em>Berlingske</em> gjennomgikk partienes annonsebruk, var Dansk Folkeparti Folketingets suverent mest annonserende parti med kampanjer på tog, plakater og bybusser om blant annet dyrevelferd og eldremat. Partiets egen Søren Søndergaard kalte åpent linjen en «feelgoodkampanje».</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/us-and-them-2026/folketingssalen-christiansborg.jpg?v=20261130j" alt="Folketingssalen på Christiansborg sett ovenfra med talerstolen og representantenes plasser">',
+          '<figcaption>I Folketingssalen på Christiansborg er avstanden mellom bussreklamenes løfter og den konkrete lovgivningen flere ganger blitt påtalt — blant annet under forhandlingene om lange dyretransporter i sesjonen 2018–19. Foto: Antony-22 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a> (beskåret).</figcaption>',
+          '</figure>',
+          '<h2>Følelser på offentlig regning</h2>',
+          '<p>Også i selve Folketingssalen har selvmotsigelsen vakt oppsikt. Under førstegangsbehandlingen av beslutningsforslag B 66 om lange dyretransporter i folketingsåret 2018–19 ble det direkte bemerket fra talerstolen at kattunger på Dansk Folkepartis bussreklamer klinger hult når det samtidig skal stemmes over konkrete tidsgrenser i EU.</p>',
+          '<p>For hvem står egentlig i morgenregnet på en dansk bussholdeplass og ønsker at hunder, katter eller kalver skal ha et elendig liv? Nesten ingen. Man kunne like gjerne kjøpt bakenden på linje 7A og skrevet med store bokstaver at partiet går inn for frisk luft og varme rundstykker om søndagen.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort fortalt: Banalitetens politiske regnestykke</h4>',
+          '<p>Danske partier mottar hvert år offentlig partistøtte per avgitt stemme uten krav om utredningsarbeid eller lovforberedelse. Når midlene brukes på rullende selvfølgeligheter i bybildet, forveksles vanlig menneskelig anstendighet bevisst med partipolitisk støtte.</p>',
+          '</aside>',
+          '<h2>Velgerne gjennomskuer trikset</h2>',
+          '<p>Summa summarum er mekanismen lett å gjennomskue: Når et parti forsøker å høste stemmer på en selvfølgelighet som nesten alle borgere kjenner seg igjen i, minner det mistenkelig om et forsøk på billig kjøpte stemmer — attpåtil betalt med velgernes egne skattekroner gjennom partistøtten.</p>',
+          '<p>Nettopp derfor er fri og uavhengig journalistikk med åpne, kryssrefererte kilder så avgjørende i en tid med skarp politisk markedsføring. Når reklamebyråene reduserer komplekse lovforslag til tre vennlige ord på en bussrute, er det pressens oppgave å åpne komitéinnstillingene, sjekke voteringene og vise hva som faktisk står på linjene under.</p>',
+          '<p>Å være glad i dyr er vanlig anstendighet, ikke et partiprogram, og slett ikke et frikort til å selge resten av butikken med splittelse mellom befolkningsgrupper. Det danske folkestyret står sterkest når vi insisterer på kilder, nyanser og saklige argumenter — og lar de banale bussreklamene kjøre videre uten vår stemme.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>Pink Floyd</strong> (1973): «Us and Them» (tekst av Roger Waters, musikk av Richard Wright), utgitt på <em>The Dark Side of the Moon</em>, Harvest Records. · <strong>Berlingske</strong> (24. januar 2017): <em>DF er det mest annoncerende parti</em> — intervju med valgforsker Kasper Møller Hansen (Københavns Universitet) og folketingsmedlem Søren Søndergaard (DF). · <strong>Folketingets forhandlinger</strong> (31. januar 2019): 1. behandling av beslutningsforslag nr. B 66 om lange dyretransporter, sesjonen 2018–19, ft.dk.</p>'
+        ].join('\n')
+      }
+    },
+
+    'fn-skattekonvention-394-mia-dollar-2026': {
+      sv: {
+        heroAlt: 'FN:s generalförsamlingssal i New York med medlemsländernas bänkrader och talarstolen',
+        heroCap: 'Den 30 november 2026 återupptas förhandlingarna i FN om en bindande global skattekonvention som ska tvinga multinationella koncerner att betala skatt där deras anställda och kunder faktiskt finns. Foto: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>När statsbudgeten förhandlas på Christiansborg kan ett tresiffrigt miljonbelopp fylla dansk press från morgon till kväll i veckor. Men när en ny förhandlingsrunda om en historisk FN-skattekonvention värd 394 miljarder dollar om året inleddes den 30 november 2026 rådde nästan total tystnad i danska etablerade medier.</p>',
+          '<h2>Siffror ur öppna räkenskaper</h2>',
+          '<p>Siffrorna bakom förhandlingarna kommer från en analys av den brittiska forskningsorganisationen Tax Justice Network, granskad av det oberoende journalistnätverket ICIJ den 25 november 2026. Med hjälp av nya EU-krav på land-för-land-rapportering går det nu att mäta exakt var koncernerna tjänar sina pengar — och var de bokför dem.</p>',
+          '<p>Förslaget till FN-konvention vilar på en enkel princip: Multinationella bolag ska beskattas utifrån sina faktiska anställda och sin omsättning i varje land i stället för att flytta vinster genom brevlådebolag. Enbart den förändringen skulle enligt beräkningarna ge världens statskassor 394 miljarder dollar tillbaka varje år.</p>',
+          '<p>För enskilda teknikjättar är kalkylen påtaglig. Enligt studien skulle Microsoft betala över 2,7 miljarder dollar mer i bolagsskatt om året och Apple omkring 1,7 miljarder dollar mer om vinstflyttning till skatteparadis gjordes verkningslös.</p>',
+          '<p>De nya beräkningarna vilar dessutom på en betydligt säkrare grund än tidigare uppskattningar. Efter åratal av motstånd tvingades EU införa regler om offentlig land-för-land-redovisning som kräver att storkoncerner redovisar omsättning, personal och betald skat land för land.</p>',
+          '<h2>Europas dyra dubbelspel</h2>',
+          '<p>Det mest anmärkningsvärda i rapporten är dock inte skatteparadisens förluster, utan vilka som bromsar reformen. En grupp afrikanska stater har drivit fram konventionen i FN i frustration över årtionden av låsta OECD-förhandlingar, medan rika europeiska regeringar upprepade gånger har försökt urvattna eller blockera processen.</p>',
+          '<p>Maktkampen gäller själva rummet där reglerna skrivs. I Parisorganisationen OECD har de rika industriländerna i mer än ett halvt sekel suttit vid bordsändan, medan utvecklingsländerna i FN:s generalförsamling förhandlar på lika villkor med en röst per stat.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="Berlaymont-byggnaden i Bryssel, säte för Europeiska kommissionen">',
+          '<figcaption>EU-länderna väntas sammantaget återvinna över 90 miljarder dollar årligen vid ett uppbrott från bolagens vinstflyttning — men har ändå motarbetat att flytta skattereglerna till FN. Arkivfoto från Bryssel: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>Paradoxen är slående: Enligt Tax Justice Network står EU-länderna själva inför att hämta hem över 90 miljarder dollar extra om året och Storbritannien över 40 miljarder dollar. Endast de mest extrema skatteparadisen förlorar intäkter, medan vanliga välfärdsstater stärker sina offentliga finanser kraftigt.</p>',
+          '<p>Inför ICIJ påpekar danska Tove Ryding, skattekoordinator i det europeiska nätverket Eurodad, att reformen inte är ett nollsummespel mellan nord och syd. Hon framhåller dessutom att små och medelstora företag i dag konkurrerar på ojämlika villkor mot koncerner som flyttar vinster över gränserna.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Nyckeltal: Vad FN-skattekonventionen kan frigöra</h4>',
+          '<p><strong>394 miljarder dollar årligen</strong> globalt · <strong>Över 90 miljarder dollar</strong> årligen till EU-länderna · <strong>16 miljarder dollar</strong> förlorade i Afrika under ett år (motsvarande en fjärdedel av kontinentens offentliga hälsobudgetar) · <strong>2,5 miljarder dollar</strong> extra till Nigeria — fem gånger FN:s nödhjälpsappell för landets nordöstra krisområde.</p>',
+          '</aside>',
+          '<h2>Afrika betalar hälsopriset</h2>',
+          '<p>För utvecklingsländerna handlar skatteflykten om livsviktig samhällsdrift. Afrika förlorade enligt analysen 16 miljarder dollar på vinstflyttning under ett år — ett belopp som motsvarar en fjärdedel av samtliga afrikanska regeringars vårdbudgetar. Får länderna hem sina egna skatteintäkter minskar beroendet av dyra lån och politiskt villkorat bistånd.</p>',
+          '<p>Enbart Nigeria skulle enligt beräkningarna kunna driva in 2,5 miljarder dollar extra om året genom ett bindande FN-avtal. Det motsvarar fem gånger hela FN:s humanitära appell för 2026 till de miljontals människor som drivits på flykt i landets konfliktdrabbade nordöstra del.</p>',
+          '<h2>Dansk debatt i blindo</h2>',
+          '<p>När nyheten ändå knappt syns i danska tv-studior och morgontidningar beror det på en invand vana att behandla skattepolitik som ett rent nationellt kalkylblad. Man debatterar marginella inhemska avgifter men frågar sällan efter Europas förhandlingslinje i New York och Bryssel.</p>',
+          '<p>Därmed går danska väljare och företagare miste om den verkliga maktberättelsen: att europeiska huvudstäder utåt fördömer skatteparadis, men bakom stängda dörrar motarbetar just det verktyg som både kan finansiera välfärd i Europa och ge lokala företag rättvis konkurrens.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25 november 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (av Micah Reddy, inkl. intervju med Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (november 2026): Analys av global bolagsbeskattning och vinstflyttning baserad på offentliga land-för-land-data i EU. · <strong>FN:s mellanstatliga förhandlingskommitté</strong> (30 november 2026): Återupptagna förhandlingar om en ramkonvention för internationellt skattesamarbete.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'The United Nations General Assembly Hall in New York with member-state seating and rostrum',
+        heroCap: 'On 30 November 2026, negotiations resume at the United Nations on a binding global tax convention requiring multinational corporations to pay tax where their staff and customers actually operate. Photo: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Whenever Denmark’s annual budget is negotiated at Christiansborg, a few hundred million kroner can dominate domestic news channels from morning till night for weeks. Yet as a critical round of talks on a $394-billion-a-year UN tax convention opened on 30 November 2026, Danish mainstream outlets remained almost entirely silent.</p>',
+          '<h2>Hard numbers from public filings</h2>',
+          '<p>The figures behind the talks come from a study by the UK-based Tax Justice Network, examined by the International Consortium of Investigative Journalists (ICIJ) on 25 November 2026. Drawing on newly mandatory EU country-by-country disclosures, researchers can now measure precisely where multinationals generate profit — and where they book it.</p>',
+          '<p>The proposed UN convention rests on a straightforward rule: multinational groups should be taxed according to their real workforce and sales in each country rather than shifting profits through shell entities. That single reform would return an estimated $394 billion to public treasuries worldwide every year.</p>',
+          '<p>For individual tech giants, the numbers are stark. Under the study’s model, Microsoft would owe more than $2.7 billion in additional corporate tax annually, while Apple would pay over $1.7 billion more once artificial profit shifting into tax havens is neutralised.</p>',
+          '<p>Crucially, these calculations stand on far firmer ground than earlier estimates. After years of corporate lobbying, EU public country-by-country reporting rules now compel large multinationals to disclose revenue, headcount and tax paid in individual jurisdictions in black and white.</p>',
+          '<h2>Europe’s costly double game</h2>',
+          '<p>Yet the study’s most striking finding is not how much tax havens stand to lose, but who is stalling the reform. African nations spearheaded the UN process after decades of deadlocked talks at the OECD, whereas wealthy European governments have repeatedly sought to dilute or block the convention.</p>',
+          '<p>At heart, the clash is over who gets to write global tax rules. Inside the Paris-based OECD, rich industrial nations have dominated the table for more than half a century; at the UN General Assembly, developing countries negotiate on an equal footing with one vote per state.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="The Berlaymont building in Brussels, headquarters of the European Commission">',
+          '<figcaption>EU member states collectively stand to recover more than $90 billion a year by curbing corporate profit shifting — yet have resisted moving global tax rulemaking to the UN. File photo from Brussels: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>The paradox is glaring: according to the Tax Justice Network, EU member states themselves stand to recoup more than $90 billion a year, and the United Kingdom over $40 billion. Only aggressive tax havens lose revenue, while ordinary welfare states gain substantial fiscal room.</p>',
+          '<p>Speaking to ICIJ, Danish tax expert Tove Ryding of the European network Eurodad emphasised that global tax reform is not a zero-sum contest between North and South. She also noted that domestic small and medium-sized businesses face unfair competition whenever global rivals shift profits offshore.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Key figures: What the proposed UN tax convention could unlock</h4>',
+          '<p><strong>$394 billion a year</strong> globally · <strong>Over $90 billion a year</strong> for EU member states · <strong>$16 billion</strong> lost across Africa in a single year (equal to a quarter of continental public health spending) · <strong>$2.5 billion</strong> recouped by Nigeria — five times the UN’s 2026 humanitarian appeal for its conflict-hit northeast.</p>',
+          '</aside>',
+          '<h2>Africa pays in public health</h2>',
+          '<p>For lower-income nations, corporate tax abuse directly starves essential services. Africa lost $16 billion to profit shifting in 2023 alone — roughly a quarter of all African governments’ combined public healthcare budgets. Recovering domestic tax revenue reduces reliance on high-interest debt and conditional foreign aid.</p>',
+          '<p>Nigeria alone could recoup $2.5 billion a year under a binding UN convention. That sum equals five times the entire 2026 UN humanitarian appeal for millions of people displaced across Nigeria’s conflict-torn northeast.</p>',
+          '<h2>Denmark’s blind spot</h2>',
+          '<p>Why, then, does a story of this magnitude barely register on Danish evening television or front pages? Largely because domestic coverage treats taxation as a closed national spreadsheet — obsessing over minor domestic levies while ignoring Europe’s negotiating stance in New York and Brussels.</p>',
+          '<p>As a result, voters and local businesses miss the real story of power: European capitals publicly denounce tax havens, yet work behind closed doors to stall the very mechanism that could fund European public services and restore fair competition.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25 November 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (by Micah Reddy, including interview with Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (November 2026): Global corporate profit-shifting study using EU country-by-country disclosures. · <strong>UN Intergovernmental Negotiating Committee</strong> (30 November 2026): Resumed negotiations on a UN Framework Convention on International Tax Cooperation.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'FNs generalforsamlingssal i New York med medlemslandenes rekker og talerstolen',
+        heroCap: 'Den 30. november 2026 gjenopptas forhandlingene i FN om en bindende global skattekonvensjon som skal tvinge flernasjonale konserner til å betale skatt der deres ansatte og kunder reelt befinner seg. Foto: DinoSoupCanada / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Når det forhandles statsbudsjett på Christiansborg, kan et tresifret millionbeløp fylle dansk presse fra morgen til kveld i ukevis. Men da en ny forhandlingsrunde om en historisk FN-skattekonvensjon til 394 milliarder dollar i året startet 30. november 2026, var det nesten helt stille i danske riksmedier.</p>',
+          '<h2>Tall fra åpne regnskaper</h2>',
+          '<p>Tallene bak forhandlingene stammer fra en analyse fra den britiske forskningsorganisasjonen Tax Justice Network, gjennomgått av det uavhengige journalistnettverket ICIJ 25. november 2026. Ved hjelp av nye EU-krav om land-for-land-regnskaper kan man nå måle nøyaktig hvor konsernene tjener pengene — og hvor de bokfører dem.</p>',
+          '<p>Forslaget til FN-konvensjon bygger på et enkelt prinsipp: Flernasjonale selskaper skal skattlegges etter reelle ansatte og omsetning i hvert land fremfor å flytte overskudd gjennom postkasseselskaper. Alene dette grepet vil ifølge beregningene gi verdens statskasser 394 milliarder dollar tilbake hvert eneste år.</p>',
+          '<p>For enkelte teknologigiganter er regnestykket konkret. Ifølge undersøkelsen ville Microsoft måtte betale over 2,7 milliarder dollar mer i selskapsskatt årlig, mens Apple ville få en ekstraregning på 1,7 milliarder dollar dersom overskuddsflytting til skatteparadiser ble stoppet.</p>',
+          '<p>De nye tallene hviler dessuten på et langt sikrere grunnlag enn tidligere anslag. Etter langvarig press måtte EU innføre regler om offentlig land-for-land-rapportering som tvinger storkonserner til å vise omsetning, ansatte og betalt skatt i hvert enkelt land svart på hvitt.</p>',
+          '<h2>Europas dyre dobbeltspill</h2>',
+          '<p>Det mest oppsiktsvekkende i rapporten er likevel ikke skatteparadisenes tap, men hvem som bremser reformen. En gruppe afrikanske land har drevet konvensjonen frem i FN i frustrasjon over tiår med fastlåste OECD-forhandlinger, mens rike europeiske regjeringer gjentatte ganger har forsøkt å utvanne eller blokkere prosessen.</p>',
+          '<p>Maktkampen gjelder selve rommet der reglene skrives. I Paris-organisasjonen OECD har de rike industrilandene i mer enn et halvt århundre sittet ved bordenden, mens utviklingslandene i FNs generalforsamling forhandler på like fot med én stemme til hver stat.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/berlaymont-eu-kommissionen-bruxelles.jpg?v=20261130l" alt="Berlaymont-bygningen i Brussel, hovedsete for Europakommisjonen">',
+          '<figcaption>EU-landene står samlet til å gjenvinne over 90 milliarder dollar årlig ved et oppgjør med selskapers overskuddsflytting — men har likevel motarbeidet å flytte skattereglene til FN. Arkivfoto fra Brussel: Nuno Nogueira / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>',
+          '</figure>',
+          '<p>Paradokset er tydelig: Ifølge Tax Justice Network står EU-landene selv til å hente inn over 90 milliarder dollar ekstra i året, og Storbritannia over 40 milliarder dollar. Kun de mest ekstreme skatteparadisene vil tape inntekter, mens vanlige velferdsstater styrker sine offentlige finanser betydelig.</p>',
+          '<p>Overfor ICIJ påpeker danske Tove Ryding, skattekoordinator i det europeiske nettverket Eurodad, at reformen ikke er et nullsumspill mellom nord og sør. Hun fremhever også at små og mellomstore bedrifter i dag konkurrerer på ulike vilkår mot konserner som kan flytte overskudd over grensene.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Nøkkeltall: Hva FN-skattekonvensjonen kan frigjøre</h4>',
+          '<p><strong>394 mrd. dollar årlig</strong> globalt · <strong>Over 90 mrd. dollar</strong> årlig til EU-landene · <strong>16 mrd. dollar</strong> tapt i Afrika på ett år (tilsvarende en fjerdedel av kontinentets offentlige helsebudsjetter) · <strong>2,5 mrd. dollar</strong> ekstra til Nigeria — fem ganger FNs nødhjelpsappell til landets nordøstlige kriseområde.</p>',
+          '</aside>',
+          '<h2>Afrika betaler helseprisen</h2>',
+          '<p>For utviklingslandene handler skatteflukten om livsviktig drift. Afrika mistet ifølge analysen 16 milliarder dollar til overskuddsflytting på ett år — et beløp som tilsvarer en fjerdedel av samtlige afrikanske regjeringers helseutgifter. Får landene sine egne skatteinntekter hjem, reduseres avhengigheten av dyre lån og politisk betinget bistand.</p>',
+          '<p>Alene Nigeria står ifølge beregningene til å kunne inndrive 2,5 milliarder dollar ekstra i året gjennom en bindende FN-avtale. Det tilsvarer fem ganger hele FNs humanitære nødhjelpsappell for 2026 til millionene som er drevet på flukt i landets konfliktrammede nordøstlige region.</p>',
+          '<h2>Dansk debatt i blinde</h2>',
+          '<p>Når saken likevel fyller forsvinnende lite i danske tv-studioer og morgenaviser, skyldes det en inngrodd vane med å behandle skattepolitikk som et rent nasjonalt regneark. Man diskuterer marginale avgifter hjemme, men spør sjelden etter den europeiske forhandlingslinjen i New York og Brussel.</p>',
+          '<p>Dermed går danske velgere og næringsdrivende glipp av den egentlige makthistorien: at europeiske hovedsteder utad fordømmer skatteparadiser, men bak lukkede dører motarbeider verktøyet som både kunne finansiere velferd i Europa og gi lokale bedrifter rettferdig konkurranse.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (25. november 2026): <em>New study shows proposed UN tax convention could see countries recover nearly $400 billion in taxes</em> (av Micah Reddy, inkl. intervju med Tove Ryding, Eurodad). · <strong>Tax Justice Network</strong> (november 2026): Analyse av global selskapsbeskatning og overskuddsflytting basert på offentlige land-for-land-regnskapsdata i EU. · <strong>FNs mellomstatlige forhandlingskomité</strong> (30. november 2026): Gjenopptakelse av forhandlingene om en rammekonvensjon for internasjonalt skattesamarbeid.</p>'
+        ].join('\n')
+      }
+    },
+
+    'dr-congo-glemte-ebola-katastrofe-2026': {
+      sv: {
+        heroAlt: 'FN-personal lossar medicinsk utrustning från transportflygplan i Beni i Nordkivu, Kongo-Kinshasa',
+        heroCap: 'Logistiken i östra Kongo-Kinshasa är pressad till bristningsgränsen av väpnade strider och nedskurna nödhjälpsbudgetar. Arkivfoto från Beni i Nordkivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>När västerländska flygplatser 2014 fruktade enstaka importerade smittfall rensade danska tv-kanaler tablåerna med gula extrainslag. I november 2026 pågår världens näst största ebolaepidemi någonsin i Demokratiska republiken Kongo — och möts i Danmark av en nästan förlamande tystnad.</p>',
+          '<h2>Rekordutbrott i åtta provinser</h2>',
+          '<p>Enligt EU:s smittskyddsmyndighet ECDC hade det per den 25 november 2026 registrerats 12 021 bekräftade fall av Bundibugyo-ebolavirus och 5 904 dödsfall i Kongo-Kinshasa. Det gör utbrottet, som klassades som internationellt hälsonödläge i maj, till det dödligaste i landets historia.</p>',
+          '<p>Smittan har spridit sig till åtta av landets 26 provinser med Ituri och Nordkivu som hårdast drabbade epicentra. Enbart i Ituri har 8 140 människor bekräftats smittade och 3 843 avlidit i 28 hälsozoner, medan Nordkivu räknar 3 181 fall och 1 779 döda.</p>',
+          '<p>Därtill registrerar hälsomyndigheterna fortsatt smittspridning i Haut-Uélé med 561 fall och 240 döda samt i Tshopo med 111 fall och 35 döda. Endast 3 332 patienter har hittills skrivits ut som tillfrisknade under utbrottet, som är landets sjuttonde sedan viruset först upptäcktes där 1976.</p>',
+          '<p>Bekämpningen försvåras kraftigt av att epidemin orsakas av den mer sällsynta Bundibugyo-stammen snarare än den vanligare Zaire-varianten. Läkare och hjälpteam har därför inte kunnat använda samma godkända vaccinlager som bromsade tidigare utbrott i regionen.</p>',
+          '<p>Samtidigt varnar ECDC öppet för att mörkertalet sannolikt är ännu högre. Endast 85,1 procent av kända smittkontakter kunde följas upp i slutet av november, och mindre importerade smittkedjor har redan spårats till bland annat Kenya, där nio fall och två dödsfall registrerades före indämning.</p>',
+          '<h2>Barnen bär den tyngsta bördan</h2>',
+          '<p>Bakom de torra epidemiologiska tabellerna döljer sig en barnkatastrof. En sammanställning från FN:s barnfond UNICEF visar att barn utgör 28 procent av alla bekräftat smittade och hela 35 procent av de registrerade dödsfallen under det pågående utbrottet.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Sjukvårdsarbetare får skyddsglasögon och skyddsdräkt justerade inför inträde på en ebolaavdelning">',
+          '<figcaption>Vårdpersonal arbetar under extrem smittrisk och säkerhetspress på isoleringsavdelningarna samtidigt som minst 94 attacker mot sjukvården har verifierats under utbrottet. Arkivfoto: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Bland smittade barn under fem år är dödligheten enligt UNICEF uppe på skakande 72 procent. Samtidigt dokumenterar WHO och den oberoende nyhetsredaktionen <em>The New Humanitarian</em> att vårdpersonal själva smittas, strejkar över uteblivna löner och utsätts för väpnade överfall.</p>',
+          '<p>Minst 94 attacker mot vårdinrättningar och personal har verifierats i just de zoner där viruset sprids snabbast. Varje gång en klinik beskjuts eller måste evakueras bryter smittspårningen samman i veckor, varefter nya byar drabbas utan tillgång till isolering och vård.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Dokumenterat läge per 25 november 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12 021 bekräftade fall</strong> och <strong>5 904 döda</strong> i Kongo-Kinshasa · <strong>8 provinser</strong> drabbade · <strong>72 % dödlighet</strong> bland smittade barn under 5 år · <strong>94 verifierade attacker</strong> mot sjukvården · <strong>62 % minskning</strong> av det globala livsmedels- och nödhjälpsstödet till världens fem värsta svältzoner sedan 2022.</p>',
+          '</aside>',
+          '<h2>Nödhjälpen skuren in på bara benet</h2>',
+          '<p>Epidemin sammanfaller med en historisk uttorkning av västliga biståndsbudgetar. Enligt FN-organen FAO och WFP har finansieringen för livsmedelssäkerhet och näring i världens fem mest kritiska svältzoner — däribland Sudan, Sydsudan och Somalia — rasat med 62 procent från 5,1 till 2,0 miljarder dollar.</p>',
+          '<p>När både USA och en rad europeiska givarländer skär djupt i det humanitära biståndet märks effekten vid frontlinjen omedelbart. Isoleringscenter saknar basal skyddsutrustning, rent vatten och näringstillskott för försvagade barn medan obetalda lokala vårdarbetare kämpar för sina egna familjers överlevnad.</p>',
+          '<h2>När katastrofen tappar nyhetsvärde</h2>',
+          '<p>Att nästan 6 000 döda kongoleser ändå knappt ger ett enda inslag i danska kvällssändningar blottlägger ett skevt nyhetskriterium. Så länge smittan inte står i en europeisk ankomsthall behandlas både epidemin och kollapsen i den internationella hjälpkedjan som avlägset bakgrundsbrus.</p>',
+          '<p>Men varken virus eller globala försörjningskriser respekterar redaktionella gränser i Köpenhamn. En journalistik som bara riktar kameran mot världen när faran knackar på vår egen ytterdörr sviker sin mest grundläggande uppgift: att förklara verkligheten medan det fortfarande går att agera.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19 &amp; 26 november 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data per 24–25 november 2026). · <strong>UNICEF</strong> (13 november 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (november 2026): Rapportering om attacker mot vårdinrättningar i östra Kongo-Kinshasa. · <strong>FAO &amp; WFP</strong> (november 2026): <em>Hunger Hotspots</em>-rapport om fallet i global nödhjälpsfinansiering.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'UN personnel unload medical supplies from an aircraft in Beni, North Kivu, Democratic Republic of the Congo',
+        heroCap: 'Medical logistics in eastern DR Congo are stretched to breaking point by armed conflict and slashed humanitarian budgets. File photo from Beni, North Kivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>When Western airports feared isolated imported cases back in 2014, Danish broadcasters cleared their schedules for wall-to-wall breaking-news banners. In November 2026, the second-largest Ebola epidemic in human history is unfolding in the Democratic Republic of the Congo — met in Denmark by near-complete media silence.</p>',
+          '<h2>Record outbreak across eight provinces</h2>',
+          '<p>According to the European Centre for Disease Prevention and Control (ECDC), 12,021 confirmed cases of Bundibugyo Ebola virus disease and 5,904 deaths had been recorded in DR Congo as of 25 November 2026. Declared a Public Health Emergency of International Concern in May, it is now the deadliest outbreak in Congolese history.</p>',
+          '<p>Transmission has spread across eight of the country’s 26 provinces, with Ituri and North Kivu bearing the heaviest toll. In Ituri alone, 8,140 confirmed cases and 3,843 deaths span 28 health zones, while North Kivu has recorded 3,181 cases and 1,779 deaths.</p>',
+          '<p>Active chains of transmission also persist in Haut-Uélé, with 561 cases and 240 deaths, and Tshopo, with 111 cases and 35 deaths. Only 3,332 patients have recovered so far in what is DR Congo’s seventeenth Ebola outbreak since the virus was first identified there in 1976.</p>',
+          '<p>Containment has been severely complicated by the fact that the epidemic is driven by the rarer Bundibugyo strain rather than the Zaire species. Front-line teams could not simply deploy existing stockpiles of Zaire-specific vaccines that helped curb earlier outbreaks in the region.</p>',
+          '<p>Meanwhile, ECDC warns openly that under-reporting remains likely. Only 85.1 percent of listed contacts were successfully followed up in late November, and imported transmission chains have already reached neighbouring states including Kenya, where nine cases and two deaths were traced before containment.</p>',
+          '<h2>Children bear the heaviest toll</h2>',
+          '<p>Behind the epidemiological tables lies an acute crisis for children. Figures published by UNICEF in November show that children account for 28 percent of confirmed infections and fully 35 percent of recorded deaths in DR Congo’s current outbreak.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Health worker having protective goggles and suit adjusted before entering an Ebola treatment unit">',
+          '<figcaption>Health staff work under extreme infection risk and security pressure inside isolation wards, as at least 94 attacks on health care have been verified during the outbreak. File photo: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Among infected children under five, the case fatality rate stands at a staggering 72 percent, UNICEF reports. At the same time, WHO and the independent outlet <em>The New Humanitarian</em> document front-line health workers falling ill, striking over unpaid wages and facing armed assaults.</p>',
+          '<p>At least 94 attacks on health facilities and medical staff have been verified in the very zones where the virus is spreading fastest. Each time a clinic comes under fire or evacuates, contact tracing collapses for weeks, leaving surrounding villages without isolation or care.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Documented toll as of 25 November 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12,021 confirmed cases</strong> and <strong>5,904 deaths</strong> in DR Congo · <strong>8 provinces</strong> affected · <strong>72% fatality rate</strong> among infected children under age five · <strong>94 verified attacks</strong> on health care · <strong>62% drop</strong> in global food and nutrition funding for the world’s five worst hunger hotspots since 2022.</p>',
+          '</aside>',
+          '<h2>Humanitarian aid cut to the bone</h2>',
+          '<p>The epidemic coincides with a historic contraction in Western aid budgets. According to UN agencies FAO and WFP, funding for food security and nutrition across the world’s five most critical hunger hotspots — including Sudan, South Sudan and Somalia — has plunged 62 percent, from $5.1 billion to $2.0 billion.</p>',
+          '<p>When both Washington and major European donors slash humanitarian budgets simultaneously, front-line clinics feel the shock immediately. Isolation wards run short of basic protective gear, clean water and therapeutic food for malnourished children while unpaid local nurses struggle to feed their own families.</p>',
+          '<h2>When catastrophe loses news value</h2>',
+          '<p>That nearly 6,000 Congolese deaths barely merit a segment on Danish evening news exposes a skewed editorial standard. So long as the virus is not standing in a European arrivals hall, both the epidemic and the unravelling of global humanitarian relief are treated as distant background noise.</p>',
+          '<p>Yet neither pathogens nor global supply shocks respect newsroom borders in Copenhagen. Journalism that points its cameras at the wider world only when danger knocks on our own front door abandons its most basic duty: explaining reality while action can still save lives.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19 &amp; 26 November 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data as of 24–25 November 2026). · <strong>UNICEF</strong> (13 November 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (November 2026): Reporting on attacks against health facilities in eastern DR Congo. · <strong>FAO &amp; WFP</strong> (November 2026): <em>Hunger Hotspots</em> humanitarian funding figures.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'FN-mannskap losser medisinsk utstyr fra transportfly i Beni i Nord-Kivu, DR Kongo',
+        heroCap: 'Logistikken i det østlige DR Kongo er presset til bristepunktet av væpnede kamper og nedskårne nødhjelpsbudsjetter. Arkivfoto fra Beni i Nord-Kivu: MONUSCO / Mamadou Alain Coulibaly / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.',
+        bodyHtml: [
+          '<p>Da vestlige flyplasser i 2014 fryktet enkelte importerte smittetilfeller, ryddet danske tv-stasjoner sendeflaten med gule ekstrasendinger. I november 2026 utspiller verdens nest største ebolaepidemi noensinne seg i Den demokratiske republikken Kongo — og møtes i Danmark av nesten lammende taushet.</p>',
+          '<h2>Rekordutbrudd i åtte provinser</h2>',
+          '<p>Ifølge Det europeiske smittevernbyrået ECDC var det per 25. november 2026 registrert 12 021 bekreftede tilfeller av Bundibugyo-ebolavirus og 5 904 dødsfall i DR Kongo. Det gjør utbruddet, som ble erklært internasjonal folkehelsekrise i mai, til det dødeligste i landets historie.</p>',
+          '<p>Smitten har spredt seg til åtte av landets 26 provinser med Ituri og Nord-Kivu som hardest rammede episentre. Alene i Ituri er 8 140 mennesker bekreftet smittet og 3 843 døde på tvers av 28 helsesoner, mens Nord-Kivu teller 3 181 tilfeller og 1 779 dødsfall.</p>',
+          '<p>I tillegg registrerer helsemyndighetene fortsatt smittekjeder i Haut-Uélé med 561 tilfeller og 240 døde samt i Tshopo med 111 tilfeller og 35 døde. Bare 3 332 pasienter er hittil friskmeldt under utbruddet, som er DR Kongos syttende siden viruset først ble oppdaget i landet i 1976.</p>',
+          '<p>Bekjempelsen vanskeliggjøres kraftig av at epidemien skyldes den sjeldnere Bundibugyo-stammen fremfor den mer utbredte Zaire-varianten. Dermed har leger og hjelpemannskaper ikke kunnet trekke på de samme godkjente vaksinelagrene som bremset tidligere utbrudd i regionen.</p>',
+          '<p>Samtidig advarer ECDC åpent om at mørketallet trolig er enda høyere. Bare 85,1 prosent av de kjente smittekontaktene kunne følges opp i slutten av november, og mindre importerte smittekjeder er allerede registrert i blant annet Kenya, der ni tilfeller og to dødsfall ble sporet før inndemming.</p>',
+          '<h2>Barna bærer den tyngste byrden</h2>',
+          '<p>Bak de tørre epidemiologiske tabellene skjuler det seg en barnekatastrofe. En opptelling fra FNs barnefond UNICEF viser at barn utgjør 28 prosent av alle bekreftet smittede og hele 35 prosent av de registrerte dødsfallene under det nåværende utbruddet i DR Kongo.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/ebola-behandlingsenhed-beskyttelsesdragt.jpg?v=20261130l" alt="Helsearbeider får justert vernebriller og beskyttelsesdrakt før adgang til en ebola-behandlingsenhet">',
+          '<figcaption>Helsepersonell arbeider under ekstrem smitterisiko og sikkerhetspress på isolasjonsavdelingene, mens minst 94 angrep på helsevesenet er verifisert under utbruddet. Arkivfoto: Athalia Christie / CDC Global / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Blant smittede barn under fem år er dødeligheten ifølge UNICEF oppe i rystende 72 prosent. Samtidig dokumenterer WHO og det uavhengige nyhetsmediet <em>The New Humanitarian</em> at helsearbeidere selv blir smittet, streiker over manglende lønn og rammes av væpnede overfall.</p>',
+          '<p>Minst 94 angrep på helseinstitusjoner og personell er blitt verifisert i nettopp de sonene der viruset sprer seg raskest. Hver gang en klinikk beskytes eller må evakueres, bryter smittesporingen sammen i ukevis, og nye landsbyer rammes uten tilgang til isolasjon og behandling.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Dokumenterte tall per 25. november 2026 (ECDC, WHO &amp; UNICEF)</h4>',
+          '<p><strong>12 021 bekreftede tilfeller</strong> og <strong>5 904 døde</strong> i DR Kongo · <strong>8 provinser</strong> berørt · <strong>72 % dødelighet</strong> blant smittede barn under 5 år · <strong>94 verifiserte angrep</strong> på helsevesenet · <strong>62 % fall</strong> i global mat- og nødhjelpsstøtte til verdens fem verste sultsoner siden 2022.</p>',
+          '</aside>',
+          '<h2>Nødhjelpen skåret til beinet</h2>',
+          '<p>Epidemien faller sammen med en historisk uttørking av vestlige bistandsbudsjetter. Ifølge FN-organisasjonene FAO og WFP er finansieringen til matsikkerhet og ernæring i verdens fem mest kritiske sultsoner — blant annet Sudan, Sør-Sudan og Somalia — falt med 62 prosent fra 5,1 til 2,0 milliarder dollar.</p>',
+          '<p>Når både USA og en rekke europeiske giverland kutter dypt i humanitær bistand, treffer det frontlinjen umiddelbart. Isolasjonssentre mangler grunnleggende smittevernutstyr, rent vann og ernæringstilskudd til svekkede barn, mens ubetalte lokalt ansatte helsearbeidere kjemper for sine egne familiers overlevelse.</p>',
+          '<h2>Når katastrofen mister nyhetsverdi</h2>',
+          '<p>At nesten 6 000 døde kongolesere likevel knapt utløser et innslag i danske kveldssendinger, avslører et skjevt nyhetskriterium. Så lenge smitten ikke står i en europeisk ankomsthall, behandles både epidemien og sammenbruddet i den internasjonale nødhjelpskjeden som fjern bakgrunnsstøy.</p>',
+          '<p>Men verken virus eller globale forsyningskriser respekterer redaksjonelle grenser i København. En journalistikk som bare retter kameraet mot verden når faren banker på vår egen inngangsdør, svikter sin mest grunnleggende oppgave: å forklare virkeligheten mens det fortsatt kan handles.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ECDC — European Centre for Disease Prevention and Control</strong> (19. &amp; 26. november 2026): <em>Communicable Disease Threats Report — Ebola disease outbreak caused by Bundibugyo virus, Multi-country, 2026</em> (data per 24.–25. november 2026). · <strong>UNICEF</strong> (13. november 2026): <em>Fast facts: Ebola outbreak toll on children six months into the response</em>. · <strong>WHO &amp; The New Humanitarian</strong> (november 2026): Rapportering om angrep på helseinstitusjoner i det østlige DR Kongo. · <strong>FAO &amp; WFP</strong> (november 2026): <em>Hunger Hotspots</em>-oppgjørelse over fallet i global nødhjelpsfinansiering.</p>'
+        ].join('\n')
+      }
+    },
+
+    'geneve-autonome-vaaben-draeberrobotter-2026': {
+      sv: {
+        heroAlt: 'Palais des Nations i Genève, säte för FN:s nedrustnings- och vapenkonferenser',
+        heroCap: 'I Palais des Nations i Genève avslutades FN:s sjunde översynskonferens för vapenkonventionen först klockan 04.45 lördag morgon den 21 november 2026 — utan mandat för ett bindande avtal. Foto: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Öppnar man en dansk tidning eller slår på en debatt om artificiell intelligens kretsar samtalet nästan alltid kring samma saker: chattbottar på kommunkontoret, kursrörelser i amerikanska teknikaktier och gymnasieelever som frestas att fuska med uppsatser. Samtidigt skrivs krigets folkrätt om i tysthet i Genève.</p>',
+          '<h2>Övertid bakom stängda dörrar</h2>',
+          '<p>Lördagen den 21 november 2026 klockan 04.45 på morgonen föll klubban vid FN:s sjunde översynskonferens under konventionen om vissa konventionella vapen, CCW. Konferensen samlas bara vart femte år och hade pekats ut som det avgörande fönstret för att sätta rättsliga gränser för dödliga autonoma vapensystem.</p>',
+          '<p>Stödet från världens länder var annars massivt. Månaden innan hade 163 stater röstat ja till förhandlingar i FN:s generalförsamlings första utskott, och i själva salen i Genève krävde över 95 länder omedelbara förhandlingar om ett juridiskt bindande protokoll för mänsklig kontroll över vapenmakt.</p>',
+          '<p>Både FN:s generalsekreterare António Guterres och Internationella rödakorskommittén hade i åratal pekat ut 2026 som absolut tidsgräns för ett globalt regelverk. Kravet från människorättsorganisationer som Human Rights Watch och Amnesty International var tydligt: ett totalförbud mot vapen som väljer ut människor som mål utan mänskligt ingripande.</p>',
+          '<p>Men eftersom CCW kräver full enhällighet bland de 128 deltagarländerna kunde en handfull stora vapenproducerande stater — däribland USA och Ryssland — lägga in ett reellt veto. Stora delar av mötena stängdes dessutom för både journalister, forskare och civilsamhälle efter ryska procedurmanövrer.</p>',
+          '<h2>Två års ny förhalning</h2>',
+          '<p>Resultatet blev enligt konferensordföranden Julien Thoni en urvattnad kompromiss om att bara ägna ytterligare två år åt att »fördjupa« möjliga ramar utan löfte om ett bindande avtal. Hos organisationerna bakom kampanjen Stop Killer Robots och Mines Action Canada möttes utfallet av skarp kritik efter tretton års samtal.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="Militär MQ-9 Reaper-drönare på startbanan vid Creech Air Force Base med berg i bakgrunden">',
+          '<figcaption>Övergången från fjärrstyrda drönare till algoritmisk målsökning rycker snabbt ut på dagens slagfält medan folkrätten hålls kvar i oförpliktande arbetsgrupper. Arkivfoto: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>Som Mines Action Canadas chef Erin Hunt påpekade efter nattmötet väntar inte vapentekniken artigt på diplomatiska arbetsgrupper. Algoritmisk målsökning, där sensorer och mjukvara själva identifierar och angriper mål utan meningsfullt mänskligt godkännande, rycker redan in i pågående konflikter.</p>',
+          '<p>Konsekvenserna för civila syns i konfliktdata från organisationen ACLED. Enbart i Sudan dödade drönarattacker över 880 människor mellan januari och april 2026 och stod under perioden för mer än 80 procent av samtliga registrerade civila dödsfall i kriget.</p>',
+          '<p>Rättsligt lämnar blockaden i Genève ett farligt tomrum i folkrätten. När en algoritm förväxlar en hjälpsändning eller en skolgård med ett militärt mål blir det i praktiken nästan omöjligt att utkräva straffrättsligt ansvar av vare sig befälhavare, programmerare eller vapentillverkare.</p>',
+          '<p>Därför uppmanar koalitionen Stop Killer Robots nu FN:s majoritetsländer att helt lämna det låsta Genèveforumet och inleda en självständig avtalsprocess i generalförsamlingen — precis som stater gjorde när förbuden mot truppminor 1997 och klustervapen 2008 blockerades av stormakterna.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Fakta: Kampen om autonoma vapen i FN (november 2026)</h4>',
+          '<p><strong>163 FN-länder</strong> röstade i oktober 2026 för förhandlingar · <strong>Över 95 stater</strong> krävde ett bindande avtal på mötet i Genève 16–21 november · <strong>Konsensusregeln</strong> i CCW gav några få militärmakter möjlighet att skjuta upp uppgörelsen i ytterligare <strong>två år</strong>.</p>',
+          '</aside>',
+          '<h2>Det ytliga AI-samtalet</h2>',
+          '<p>Just här blir kontrasten mot dansk medierapportering tydlig. Även när internationella vapenförhandlingar nämns kort i nyhetstelegram förklaras räckvidden sällan på djupet: att stater med öppna ögon avvisar en lagbunden gräns för maskiners rätt att fatta beslut om liv och död.</p>',
+          '<h2>Frågan Danmark bör ställa</h2>',
+          '<p>Danmark rustar under dessa år upp för historiska miljardbelopp och investerar tungt i försvarsteknik, sensorer och obemannade system. När offentligheten nöjer sig med småprat om kontors-AI i stället för kritisk journalistik om Genèveförhandlingarna försvagas den demokratiska kontrollen över framtidens krigföring.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>FN:s 7:e översynskonferens för vapenkonventionen (CCW)</strong> (Genève, 16–21 november 2026): Slutmandat presenterat av ordförande Julien Thoni kl. 04.45 den 21 november 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12 november 2026): Gemensamt uttalande inför CCW-konferensen. · <strong>Mines Action Canada</strong> (21 november 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (uttalande av Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Sammanställning av drönarattacker och civila offer i Sudan.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'The Palais des Nations in Geneva, home to United Nations disarmament and arms-control conferences',
+        heroCap: 'At the Palais des Nations in Geneva, the UN’s Seventh Review Conference of the Convention on Certain Conventional Weapons finally adjourned at 4:45 a.m. on Saturday 21 November 2026 — without a mandate for a binding treaty. Photo: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Open a Danish newspaper or tune into a broadcast debate on artificial intelligence, and the discussion almost invariably revolves around the same topics: municipal office chatbots, swings in US tech stocks and high-school essays written by software. Meanwhile, the laws of war are quietly being rewritten in Geneva.</p>',
+          '<h2>All-night talks behind closed doors</h2>',
+          '<p>At 4:45 a.m. on Saturday 21 November 2026, the gavel fell at the UN’s Seventh Review Conference of the Convention on Certain Conventional Weapons (CCW). Convened only once every five years, the conference had been billed as the decisive moment to place binding legal limits on lethal autonomous weapons systems.</p>',
+          '<p>Global support for action was overwhelming. One month earlier, 163 states had voted in favour of action in the UN General Assembly’s First Committee, and inside the Geneva hall itself more than 95 countries called for immediate negotiations on a legally binding protocol ensuring meaningful human control over the use of force.</p>',
+          '<p>Both UN Secretary-General António Guterres and the International Committee of the Red Cross had spent years pointing to 2026 as the firm deadline for international rules. Rights groups including Human Rights Watch and Amnesty International demanded a clear prohibition on weapons that target human beings without human intervention.</p>',
+          '<p>Yet because the CCW operates by strict consensus among its 128 states parties, a handful of major military powers — including the United States and Russia — held an effective veto. Crucial sessions were even closed to journalists, researchers and civil society following procedural objections led by Russia.</p>',
+          '<h2>Two more years of delay</h2>',
+          '<p>According to conference president Julien Thoni, delegates settled at dawn for a watered-down compromise merely to spend another two years “elaborating” elements of a possible instrument, with no guarantee of treaty negotiations. After thirteen years of talks, the Stop Killer Robots coalition and Mines Action Canada condemned the outcome.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="A U.S. Air Force MQ-9 Reaper unmanned aircraft on the runway at Creech Air Force Base">',
+          '<figcaption>The shift from remotely piloted drones toward algorithmic target selection is advancing rapidly on modern battlefields while international law remains stalled in non-binding working groups. File photo: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>As Mines Action Canada executive director Erin Hunt warned after the overnight session, weapons technology does not politely wait for diplomatic committees. Algorithmic targeting — in which sensors and software identify and strike targets without meaningful human approval — is already moving into active war zones.</p>',
+          '<p>The human cost is visible in conflict data compiled by ACLED. In Sudan alone, drone strikes killed more than 880 people between January and April 2026, accounting for over 80 percent of all recorded civilian fatalities from aerial and remote attacks during that period.</p>',
+          '<p>Legally, the Geneva deadlock leaves a perilous accountability gap. When an algorithm mistakes an aid convoy or schoolyard for a military target, establishing criminal responsibility in court — whether for a commander, software engineer or manufacturer — becomes virtually impossible.</p>',
+          '<p>For that reason, the Stop Killer Robots coalition is now urging the UN’s majority of states to bypass the deadlocked Geneva forum altogether and launch an independent treaty process in the General Assembly — just as states did to ban anti-personnel landmines in 1997 and cluster munitions in 2008.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Facts: The UN battle over autonomous weapons (November 2026)</h4>',
+          '<p><strong>163 UN states</strong> backed action in October 2026 · <strong>Over 95 countries</strong> demanded a binding treaty in Geneva on 16–21 November · <strong>CCW consensus rules</strong> enabled a handful of military powers to delay treaty talks by another <strong>two years</strong>.</p>',
+          '</aside>',
+          '<h2>Denmark’s shallow AI conversation</h2>',
+          '<p>Here the contrast with domestic coverage becomes unmistakable. Even when international arms talks earn a brief wire item, audiences rarely hear what is truly at stake: governments consciously refusing to draw a binding legal line against machines deciding who lives and dies.</p>',
+          '<h2>The question Denmark ought to ask</h2>',
+          '<p>Denmark is currently rearming at historic speed, pouring tens of billions of kroner into defence technology, sensors and unmanned systems. When public debate settles for cosy chatter about office chatbots instead of scrutiny of Geneva’s diplomatic chambers, democratic oversight over future warfare suffers.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>Seventh Review Conference of the UN Convention on Certain Conventional Weapons (CCW)</strong> (Geneva, 16–21 November 2026): Final outcome presented by Ambassador Julien Thoni at 04:45 on 21 November 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12 November 2026): Joint briefing ahead of the CCW Review Conference. · <strong>Mines Action Canada</strong> (21 November 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (statement by Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Sudan drone-strike casualty data.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Palais des Nations i Genève, hjemsted for FNs nedrustnings- og våpenkonferanser',
+        heroCap: 'I Palais des Nations i Genève ble FNs syvende tilsynskonferanse for våpenkonvensjonen først avsluttet klokken 04.45 lørdag morgen 21. november 2026 — uten mandat til en bindende traktat. Foto: Yann Forget / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+        bodyHtml: [
+          '<p>Åpner man en dansk avis eller slår på en debatt om kunstig intelligens, handler samtalen nesten alltid om det samme: prateroboter på kommunekontoret, kurssvingninger i amerikanske teknologiaksjer og elever på videregående som fristes til å jukse med stiler. Imens skrives krigens folkerett om i stillhet i Genève.</p>',
+          '<h2>Overtid bak lukkede dører</h2>',
+          '<p>Lørdag 21. november 2026 klokken 04.45 om morgenen falt klubben ved FNs syvende tilsynskonferanse under Konvensjonen om visse konvensjonelle våpen, CCW. Konferansen samles bare hvert femte år og var utpekt som det avgjørende vinduet for å sette rettslige grenser for dødelige autonome våpensystemer.</p>',
+          '<p>Oppslutningen fra verdens land var ellers massiv. Måneden før hadde 163 stater stemt ja til forhandlinger i FNs generalforsamlings første komité, og i selve salen i Genève talte over 95 land for straks å forhandle en juridisk bindende protokoll om menneskelig kontroll over våpenmakt.</p>',
+          '<p>Både FNs generalsekretær António Guterres og Den internasjonale Røde Kors-komiteen hadde i årevis utpekt 2026 som den absolutte tidsfristen for et globalt regelverk. Kravet fra menneskerettighetsorganisasjoner som Human Rights Watch og Amnesty International var klart: et totalforbud mot våpen som utpeker mennesker som mål uten menneskelig inngripen.</p>',
+          '<p>Men fordi CCW krever full enstemmighet blant de 128 deltakerlandene, kunne en håndfull store våpenproduserende stater — blant dem USA og Russland — legge ned reelt veto. Store deler av møtene ble i tillegg lukket for både journalister, forskere og sivilsamfunn etter russiske prosedyremanøvrer.</p>',
+          '<h2>To års ny uthaling</h2>',
+          '<p>Resultatet ble ifølge konferansens leder Julien Thoni et utvannet kompromiss om bare å bruke enda to år på å «utdype» mulige rammer uten løfte om en bindende traktat. Hos organisasjonene bak kampanjen Stop Killer Robots og Mines Action Canada vakte utfallet skarp kritikk etter tretten års tilløp.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/mq9-reaper-drone-creech.jpg?v=20261130l" alt="Militær MQ-9 Reaper-drone på rullebanen ved Creech Air Force Base med fjell i bakgrunnen">',
+          '<figcaption>Overgangen fra fjernstyrte droner til algoritmisk målsøking rykker raskt ut på dagens slagmarker mens folkeretten holdes igjen i uforpliktende arbeidsgrupper. Arkivfoto: Senior Airman Renee Blundon / U.S. Air Force / DVIDS (Public Domain).</figcaption>',
+          '</figure>',
+          '<p>Som direktør Erin Hunt i Mines Action Canada påpekte etter nattmøtet, venter ikke våpenteknologien høflig på diplomatiske arbeidsgrupper. Algoritmisk målsøking, der sensorer og programvare selv utpeker og angriper mål uten meningsfull menneskelig godkjenning, rykker allerede inn i aktive konflikter.</p>',
+          '<p>Konsekvensene for sivile kan leses i konfliktdata fra organisasjonen ACLED. Alene i Sudan drepte droneangrep over 880 mennesker mellom januar og april 2026 og sto i perioden for mer enn 80 prosent av samtlige registrerte sivile dødsfall i krigen.</p>',
+          '<p>Juridisk etterlater blokaden i Genève et farlig tomrom i folkeretten. Når en algoritme forveksler en nødhjelpskonvoi eller en skolegård med et militært mål, blir det i praksis nesten umulig å plassere strafferettslig ansvar hos verken kommandant, programmerer eller våpenprodusent.</p>',
+          '<p>Derfor oppfordrer koalisjonen Stop Killer Robots nå FNs flertallsland til å forlate det fastlåste Genève-forumet helt og åpne en selvstendig traktatprosess i generalforsamlingen — nøyaktig slik stater gjorde da forbudene mot antipersonellminer i 1997 og klasevåpen i 2008 ble blokkert av stormaktene.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Fakta: Kampen om autonome våpen i FN (november 2026)</h4>',
+          '<p><strong>163 FN-land</strong> stemte i oktober 2026 for forhandlinger · <strong>Over 95 stater</strong> støttet en bindende traktat på møtet i Genève 16.–21. november · <strong>Konsensusregelen</strong> i CCW ga få militærmakter mulighet til å utsette oppgjøret i enda <strong>to år</strong>.</p>',
+          '</aside>',
+          '<h2>Den overfladiske KI-praten</h2>',
+          '<p>Nettopp her blir kontrasten til dansk mediedekning tydelig. Selv når internasjonale våpenforhandlinger nevnes kort i nyhetstelegrammer, forklares rekkevidden sjelden i dybden: at stater med åpne øyne avviser en lovfestet grense for maskiners rett til å ta beslutninger om liv og død.</p>',
+          '<h2>Spørsmålet Danmark bør stille</h2>',
+          '<p>Danmark ruster i disse årene opp for historiske milliardbeløp og investerer tungt i forsvarsteknologi, sensorer og ubemannede systemer. Når offentligheten avspises med ufarlig prat om kontor-KI i stedet for kritisk journalistikk om Genève-forhandlingene, svekkes den demokratiske kontrollen med fremtidens krigføring.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>FNs 7. tilsynskonferanse for våpenkonvensjonen (CCW)</strong> (Genève, 16.–21. november 2026): Avsluttende mandat lagt frem av konferanseleder Julien Thoni kl. 04.45 den 21. november 2026. · <strong>Human Rights Watch, Amnesty International &amp; Stop Killer Robots</strong> (12. november 2026): Felles erklæring i forkant av CCW-konferansen. · <strong>Mines Action Canada</strong> (21. november 2026): <em>Governments Fail to Address Risks of Autonomous Weapons</em> (uttalelse fra direktør Erin Hunt). · <strong>The New Humanitarian &amp; ACLED</strong> (2026): Opptelling av droneangrep og sivile tap i Sudan.</p>'
+        ].join('\n')
+      }
+    },
+
+    'icbc-kinesiske-statsbanker-europas-vindmarked-2026': {
+      sv: {
+        heroAlt: 'Havsbaserade vindkraftverk på rad i Nordsjön utanför den europeiska kusten',
+        heroCap: 'Europas havs- och landvindmarknad har blivit centrum för ett industripolitiskt maktspel där kinesiska statsbanker under ett årtionde har finansierat uppköp och expansion. Arkivfoto från Nordsjön: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>När danska ekonomiredaktioner och tv-nyheter uttolkar kristecknen kring Vestas, Ørsted och den europeiska vindbranschen låter förklaringen nästan alltid likadan: stigande räntor, dyrare stål och uppskjutna upphandlingar. En omfattande dokumentläcka visar emellertid att konkurrensen i Europa drivs av ett betydligt mer handfast finansiellt maskineri.</p>',
+          '<h2>4,8 miljoner läckta bankdokument</h2>',
+          '<p>I november 2026 presenterade det internationella journalistkonsortiet ICIJ och 23 mediepartner nya fynd ur granskningen <em>China Capital</em>. Undersökningen bygger på 4,8 miljoner läckta interna dokument från Londonkontoret för Industrial and Commercial Bank of China, ICBC — världens största bank sett till tillgångar.</p>',
+          '<p>Genomgången av interna kreditunderlag mellan 2016 och 2024 avslöjar att ICBC London godkände över 140 miljoner dollar i lån så att kinesiska statsbolag kunde köpa ägarandelar i minst 16 brittiska vindkraftsparker. Parallellt förmedlade banken minst 450 miljoner dollar till kinesiska energibolags verksamhet i Europa.</p>',
+          '<p>Bland de finansierade förvärven återfinns stora havsvindprojekt i Nordsjön utanför Skottlands östkust, däribland ägarandelar i parkerna Inch Cape och Moray East. Lånen gav kinesiska statskoncerner direkt insyn i europeisk projektutveckling, nätanslutning och långsiktig drift av kritisk energiinfrastruktur.</p>',
+          '<p>I mer än hälften av de drygt 200 analyserade låneavtalen lyfte ICBC London finansieringen sida vid sida med andra kinesiska statsbanker. Särskilt Bank of China återkom som fast partner i 102 avtal som tillsammans byggde ett tätt statligt finansieringsnät mitt i Europa.</p>',
+          '<h2>»Grön energis Huawei«</h2>',
+          '<p>Bland nyckelkunderna i handlingarna finns världens största vindkraftstillverkare, Goldwind Science &amp; Technology, som i branschen kallas »grön energis Huawei«. Koncernens globala omsättning passerade 10 miljarder dollar 2025, och bolaget är i dag huvudmål för EU-kommissionens pågående granskning av snedvridande statligt stöd.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="Utsikt mot Londons finansdistrikt City of London och Canary Wharf från Primrose Hill">',
+          '<figcaption>Från finansdistriktet i London fungerade ICBC:s brittiska enheter som brohuvud för hundratals miljoner dollar till strategiska kinesiska energibolag i Europa. Foto: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>När Goldwind 2017 upplevde fallande tillväxt och tröga kundbetalningar noterade ICBC London ändå i en intern promemoria att grön energi åtnjöt starkt politiskt stöd från partistaten. Enligt bankens egna handlingar hade Goldwind redan tillgång till förmånliga lån på omkring 11,5 miljarder dollar från fem kinesiska statsbanker.</p>',
+          '<p>Därtill kom minst 135 miljoner dollar i direkta statliga forskningsbidrag samt en sänkt bolagsskatt på 15 procent jämfört med Kinas normala skattesats på 25 procent. Året därpå sköt ICBC-filialer till ytterligare 110 miljoner dollar i ett lån på 300 miljoner dollar till koncernen.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Huvudfynd ur ICIJ:s »China Capital«-dokument (november 2026)</h4>',
+          '<p><strong>4,8 miljoner interna filer</strong> från ICBC London · <strong>Över 140 miljoner dollar</strong> i lån för uppköp i minst <strong>16 brittiska vindparker</strong> · <strong>11,5 miljarder dollar</strong> i statsbankslån och <strong>15 % särskatt</strong> till vindjätten Goldwind.</p>',
+          '</aside>',
+          '<h2>Lån som osynligt statsstöd</h2>',
+          '<p>Inför ICIJ förklarar professor Victor Shih vid University of California San Diego att statsbankernas utlåning utgör den mest förbisedda pusselbiten i Kinas industristöd. Eftersom långivarna bedömer det som övervägande sannolikt att Peking räddar strategiska bolag i kristider får kinesiska tillverkare kapitalvillkor som ingen privat europeisk konkurrent kan matcha.</p>',
+          '<p>Ekonomiforskaren Justin Ko vid University of Macau pekar i samma granskning på dessa »implicita statsgarantier« som en strukturell konkurrensfördel. Hos branschorganisationen WindEurope varnar talespersonen Christoph Zipf samtidigt för att kinesiska leverantörer erbjuder uppskjutna betalningar på villkor som är direkt förbjudna för europeiska bolag enligt OECD:s regler.</p>',
+          '<h2>Blind fläck i Danmark</h2>',
+          '<p>För ett land som Danmark, där vindteknik är en hörnsten i både export och energipolitik, borde de läckta låneböckerna vara pliktläsning. När europeiska solcellstillverkare tidigare konkurrerades ut på några få år skedde det efter exakt samma statsfinansierade spelbok.</p>',
+          '<p>Ändå nöjer sig stora delar av den inhemska rapporteringen med att läsa kvartalsrapporter isolerat från Pekings finansiella arkitektur. Utan blick för de statliga miljardlånen i London förstår man bara halva den storm som dansk och europeisk vindindustri nu står mitt i.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4 november 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (inkl. intervjuer med professor Victor Shih, UC San Diego, Justin Ko, University of Macau, samt Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19 november 2026): <em>Anatomy of a Chinese loanbook</em> (baserad på 4,8 miljoner interna dokument från ICBC London).</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Offshore wind turbines standing in formation in the North Sea off the European coast',
+        heroCap: 'Europe’s offshore and onshore wind market has become the arena for an industrial power struggle in which Chinese state banks financed acquisitions and expansion over a decade. File photo from the North Sea: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Whenever Danish business pages and evening broadcasts dissect the turbulence surrounding Vestas, Ørsted and Europe’s wind industry, the diagnosis rarely varies: higher interest rates, pricier steel and delayed tenders. A major document leak, however, reveals that competition across Europe is being reshaped by a far more deliberate financial engine.</p>',
+          '<h2>4.8 million leaked bank files</h2>',
+          '<p>In November 2026, the International Consortium of Investigative Journalists (ICIJ) and 23 media partners published new findings from their <em>China Capital</em> investigation. The reporting draws on 4.8 million leaked internal records from the London branch of the Industrial and Commercial Bank of China (ICBC) — the world’s largest lender by assets.</p>',
+          '<p>Internal credit memos between 2016 and 2024 show that ICBC London approved more than $140 million in loans enabling Chinese state-owned enterprises to buy stakes in at least 16 UK wind farms. Over the same period, the bank helped arrange at least $450 million in broader financing for Chinese energy operations across Europe.</p>',
+          '<p>Among the financed deals were stakes in major North Sea offshore wind projects off Scotland’s east coast, including the Inch Cape and Moray East arrays. Those investments gave Chinese state groups hands-on insight into European project development, grid integration and long-term offshore infrastructure management.</p>',
+          '<p>In more than half of the 200-plus loan agreements reviewed by ICIJ, ICBC London co-lent alongside fellow Chinese state-owned banks. Bank of China appeared as a syndicate partner in 102 deals, weaving a dense state-backed lending network right inside Europe’s financial capital.</p>',
+          '<h2>“The Huawei of green energy”</h2>',
+          '<p>One of the standout corporate clients in the files is Goldwind Science &amp; Technology, the world’s largest wind-turbine manufacturer — dubbed inside the sector “the Huawei of green energy”. Goldwind’s global revenue topped $10 billion in 2025, and the company is now a central target of the European Commission’s anti-subsidy probe.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="View toward the City of London and Canary Wharf financial districts from Primrose Hill">',
+          '<figcaption>Operating out of London’s financial district, ICBC’s British arm channelled hundreds of millions of dollars into strategic Chinese energy groups expanding in Europe. Photo: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Even when Goldwind faced slowing growth and delayed customer payments in 2017, an ICBC London credit paper noted that clean energy enjoyed firm policy backing from Beijing. According to the bank’s own records, Goldwind already held roughly $11.5 billion in favourable loans from five Chinese state-backed lenders.</p>',
+          '<p>On top of that came at least $135 million in direct state research grants and a preferential 15 percent corporate tax rate instead of China’s standard 25 percent. A year later, ICBC branches contributed $110 million to a fresh $300 million syndicated loan for the turbine maker.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Key findings from ICIJ’s “China Capital” files (November 2026)</h4>',
+          '<p><strong>4.8 million internal files</strong> from ICBC London · <strong>Over $140 million</strong> lent for stakes in at least <strong>16 UK wind farms</strong> · <strong>$11.5 billion</strong> in state-bank loans and a <strong>15% preferential tax rate</strong> for wind giant Goldwind.</p>',
+          '</aside>',
+          '<h2>Loans as invisible state subsidies</h2>',
+          '<p>Speaking to ICIJ, Professor Victor Shih of the University of California San Diego described state-bank lending as the single most overlooked pillar of China’s industrial subsidies. Because lenders assume Beijing will rescue strategic champions during downturns, Chinese manufacturers obtain capital on terms no private European rival can match.</p>',
+          '<p>Economist Justin Ko of the University of Macau likewise highlighted those “implicit government guarantees” as a structural advantage. Meanwhile, WindEurope spokesperson Christoph Zipf warned that Chinese turbine suppliers offer deferred-payment terms that European manufacturers are legally barred from matching under OECD export-credit rules.</p>',
+          '<h2>Denmark’s missing context</h2>',
+          '<p>For Denmark — where wind technology anchors both industrial exports and national climate strategy — the leaked loan books ought to be essential reading. When Europe’s solar manufacturing sector was wiped out in just a few years, it followed the exact same state-financed playbook.</p>',
+          '<p>Yet much of Denmark’s mainstream business coverage still reads quarterly earnings reports in isolation from Beijing’s financial architecture. Without looking at the state-bank billions flowing through London, voters see only half of the storm confronting Danish and European wind power.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4 November 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (including commentary from Prof. Victor Shih, UC San Diego; Justin Ko, University of Macau; and Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19 November 2026): <em>Anatomy of a Chinese loanbook</em> (by Denise Ajiri, Agustin Armendariz, Jelena Cosic, Jesús Escudero and Delphine Reuter, based on 4.8M leaked ICBC London records).</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Havvindmøller på rekke i Nordsjøen utenfor den europeiske kysten',
+        heroCap: 'Europas hav- og landvindmarked er blitt sentrum for et industripolitisk maktspill der kinesiske statsbanker gjennom et tiår har finansiert oppkjøp og ekspansjon. Arkivfoto fra Nordsjøen: Hans Hillewaert / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.',
+        bodyHtml: [
+          '<p>Når danske næringslivsredaksjoner og tv-nyheter utlegger krisetegnene rundt Vestas, Ørsted og den europeiske vindbransjen, lyder forklaringen nesten alltid likt: stigende renter, dyrere stål og utsatte anbud. En omfattende dokumentlekkasje viser imidlertid at konkurransen i Europa drives av en langt mer håndfast finansiell maskin.</p>',
+          '<h2>4,8 millioner lekkede bankdokumenter</h2>',
+          '<p>I november 2026 la det internasjonale journalistkonsortiet ICIJ og 23 mediepartnere frem nye funn fra undersøkelsen <em>China Capital</em>. Granskningen bygger på 4,8 millioner lekkede interne dokumenter fra London-avdelingen til Industrial and Commercial Bank of China, ICBC — verdens største bank målt i forvaltningskapital.</p>',
+          '<p>Gjennomgangen av interne kredittnotater mellom 2016 og 2024 avslører at ICBC London godkjente over 140 millioner dollar i lån slik at kinesiske statsselskaper kunne kjøpe eierandeler i minst 16 britiske vindparker. Parallelt formidlet banken minst 450 millioner dollar til kinesiske energiselskapers drift i Europa.</p>',
+          '<p>Blant de finansierte oppkjøpene finner man store havvindprosjekter i Nordsjøen utenfor Skottlands østkyst, inkludert eierandeler i parkene Inch Cape og Moray East. Lånene ga kinesiske statskonserner direkte innblikk i europeisk prosjektutvikling, nettilknytning og langsiktig drift av kritisk energiinfrastruktur.</p>',
+          '<p>I mer enn halvparten av de over 200 analyserte låneavtalene løftet ICBC London finansieringen skulder ved skulder med andre kinesiske statsbanker. Særlig Bank of China gikk igjen som fast makker i 102 avtaler som til sammen skapte et tett statlig finansieringsnett midt i Europa.</p>',
+          '<h2>«Grønn energis Huawei»</h2>',
+          '<p>Blant nøkkelkundene i papirene står verdens største vindmølleprodusent, Goldwind Science &amp; Technology, som i bransjen kalles «grønn energis Huawei». Konsernets globale omsetning passerte 10 milliarder dollar i 2025, og selskapet er i dag hovedmål for EU-kommisjonens pågående granskning av konkurransevridende statsstøtte.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/udland-nov-2026/london-finansdistrikt-primrose-hill.jpg?v=20261130l" alt="Utsikt mot Londons finansdistrikt City of London og Canary Wharf fra Primrose Hill">',
+          '<figcaption>Fra finansdistriktet i London fungerte ICBCs britiske enheter som brohode for hundrevis av millioner dollar til strategiske kinesiske energiselskaper i Europa. Foto: LatteKnowledge / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<p>Da Goldwind i 2017 opplevde fallende vekst og trege kundebetalinger, noterte ICBC London likevel i et internt notat at grønn energi nøt sterk politisk støtte fra partistaten. Ifølge bankens egne papirer hadde Goldwind allerede tilgang til gunstige lån for rundt 11,5 milliarder dollar fra fem kinesiske statsbanker.</p>',
+          '<p>I tillegg kom minst 135 millioner dollar i direkte statlige forskningsmidler samt en særskilt selskapsskatt på 15 prosent mot Kinas normale sats på 25 prosent. Året etter skjøt ICBC-filialer ytterligere 110 millioner dollar inn i et lån på 300 millioner dollar til konsernet.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Hovedfunn fra ICIJs «China Capital»-dokumenter (november 2026)</h4>',
+          '<p><strong>4,8 mill. interne filer</strong> fra ICBC London · <strong>Over 140 mill. dollar</strong> i lån til oppkjøp i minst <strong>16 britiske vindparker</strong> · <strong>11,5 mrd. dollar</strong> i statsbanklån og <strong>15 % særskatt</strong> til vindgiganten Goldwind.</p>',
+          '</aside>',
+          '<h2>Lån som usynlig statsstøtte</h2>',
+          '<p>Overfor ICIJ forklarer professor Victor Shih ved University of California San Diego at statsbankenes utlån utgjør den mest oversette brikken i Kinas industristøtte. Fordi långiverne regner det som overveiende sannsynlig at Beijing redder strategiske selskaper i krisetider, får kinesiske produsenter kapitalvilkår ingen privat europeisk konkurrent kan matche.</p>',
+          '<p>Økonomen Justin Ko ved University of Macau peker i samme undersøkelse på disse «implisitte statsgarantiene» som et strukturelt konkurransefortrinn. Hos bransjeorganisasjonen WindEurope advarer talsmann Christoph Zipf samtidig om at kinesiske leverandører tilbyr utsatte betalinger på vilkår som er direkte forbudt for europeiske selskaper under OECDs regler.</p>',
+          '<h2>Blindsonen i Danmark</h2>',
+          '<p>For et land som Danmark, der vindteknologi er en hjørnestein i både eksport og energipolitikk, burde de lekkede lånebøkene være pliktlektyre. Da europeiske solcelleprodusenter tidligere ble utkonkurrert på få år, skjedde det etter nøyaktig samme statsfinansierte oppskrift.</p>',
+          '<p>Likevel nøyer store deler av den hjemlige dekningen seg med å lese kvartalsregnskaper isolert fra Beijings finansielle arkitektur. Uten blikk for de statlige milliardlånene i London forstår man bare halvparten av stormen dansk og europeisk vindindustri nå står midt oppe i.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4. november 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (inkl. uttalelser fra professor Victor Shih, UC San Diego, forsker Justin Ko, University of Macau, samt Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19. november 2026): <em>Anatomy of a Chinese loanbook</em> (basert på 4,8 mill. interne dokumenter fra ICBC London).</p>'
+        ].join('\n')
+      }
+    }
+  };
+
+  /* 1) Registrér titler, manchetter og kickere i window.NORDLYS_INDHOLD */
+  try {
+    window.NORDLYS_INDHOLD = window.NORDLYS_INDHOLD || {};
+    for (var s = 0; s < SPROG.length; s++) {
+      var sp = SPROG[s];
+      window.NORDLYS_INDHOLD[sp] = window.NORDLYS_INDHOLD[sp] || {};
+      var pakke = window.NORDLYS_INDHOLD[sp];
+      for (var slug in ARTIKLER) {
+        if (!Object.prototype.hasOwnProperty.call(ARTIKLER, slug)) continue;
+        if (ARTIKLER[slug][sp]) {
+          pakke[slug] = ARTIKLER[slug][sp];
+        }
+      }
+    }
+  } catch (_) {}
+
+  /* 2) Registrér kicker-ord og faste fraser i NORDLYS_KAT & NORDLYS_FRASER */
+  try {
+    window.NORDLYS_KAT = window.NORDLYS_KAT || {};
+    var kat = {
+      'Kultur & Samfund': ['Kultur & Samhälle', 'Culture & Society', 'Kultur & Samfunn'],
+      'Solstrålehistorien': ['Solskenshistorien', 'Daily Bright Spot', 'Solskinnshistorien'],
+      'Udland & Mirakler': ['Utrikes & Mirakel', 'World & Miracles', 'Utland & Mirakler'],
+      'Samfund & Demokrati': ['Samhälle & Demokrati', 'Society & Democracy', 'Samfunn & Demokrati'],
+      'Udland & Økonomi': ['Utrikes & Ekonomi', 'World & Economy', 'Utland & Økonomi'],
+      'Udland & Sundhed': ['Utrikes & Hälsa', 'World & Health', 'Utland & Helse'],
+      'Udland & Sikkerhed': ['Utrikes & Säkerhet', 'World & Security', 'Utland & Sikkerhet'],
+      'Udland & Erhverv': ['Utrikes & Näringsliv', 'World & Business', 'Utland & Næringsliv'],
+      'Undersøgende': ['Granskning', 'Investigation', 'Undersøkende'],
+      'Kulegravning': ['Granskning', 'Investigation', 'Granskning'],
+      'Analyse': ['Analys', 'Analysis', 'Analyse'],
+      'Leder': ['Ledare', 'Editorial', 'Leder'],
+      'Mirakler': ['Mirakel', 'Miracles', 'Mirakler'],
+      'Reportage': ['Reportage', 'Feature', 'Reportasje'],
+      'Baggrund': ['Bakgrund', 'Background', 'Bakgrunn']
+    };
+    for (var k in kat) {
+      if (Object.prototype.hasOwnProperty.call(kat, k)) {
+        window.NORDLYS_KAT[k] = kat[k];
+      }
+    }
+  } catch (_) {}
+
+  try {
+    window.NORDLYS_FRASER = window.NORDLYS_FRASER || {};
+    var fr = {
+      'Skrevet med hjælp fra Arena AI': ['Skriven med hjälp av Arena AI', 'Written with the help of Arena AI', 'Skrevet med hjelp fra Arena AI'],
+      'Redigeret i samarbejde med Arena AI': ['Redigerad i samarbete med Arena AI', 'Edited in collaboration with Arena AI', 'Redigert i samarbeid med Arena AI'],
+      'Redaktionel oversættelse': ['Redaktionell översättning', 'Editorial translation', 'Redaksjonell oversettelse'],
+      'Læs på originalsproget (dansk)': ['Läs på originalspråket (danska)', 'Read in the original language (Danish)', 'Les på originalspråket (dansk)'],
+      'Denne artikel er redaktionelt oversat til': ['Den här artikeln är redaktionellt översatt till', 'This article is editorially translated into', 'Denne artikkelen er redaksjonelt oversatt til'],
+      'læsning': ['läsning', 'read', 'lesning']
+    };
+    for (var fk in fr) {
+      if (Object.prototype.hasOwnProperty.call(fr, fk) && !window.NORDLYS_FRASER[fk]) {
+        window.NORDLYS_FRASER[fk] = fr[fk];
+      }
+    }
+  } catch (_) {}
+
+  /* 3) Registrér fulde kuraterede artikelkroppe i window.NORDLYS_KURATERET */
+  try {
+    window.NORDLYS_KURATERET = window.NORDLYS_KURATERET || {};
+    for (var kSlug in KURATERET) {
+      if (Object.prototype.hasOwnProperty.call(KURATERET, kSlug)) {
+        window.NORDLYS_KURATERET[kSlug] = KURATERET[kSlug];
+      }
+    }
+  } catch (_) {}
+
+  /* 4) Anvend kurateret brødtekst + hero-tekst ved sprogskift */
+  var daOriginal = null;
+  function aktuelSlug() {
+    try {
+      var m = (window.location.pathname || '').match(/\/articles\/([^\/?#]+)\.html/i);
+      return m ? m[1] : null;
+    } catch (_) { return null; }
+  }
+
+  function anvendKurateret(lang) {
+    var slug = aktuelSlug();
+    if (!slug || !KURATERET[slug]) return;
+    var body = document.querySelector('article .article-body');
+    var h1 = document.querySelector('.article-head h1');
+    var dek = document.querySelector('.article-head .article-dek');
+    var kicker = document.querySelector('.article-head .kicker');
+    var heroImg = document.querySelector('figure.article-hero img');
+    var heroCap = document.querySelector('figure.article-hero figcaption');
+    if (!body) return;
+
+    if (!daOriginal) {
+      daOriginal = {
+        bodyHtml: body.innerHTML,
+        h1: h1 ? h1.textContent : '',
+        dek: dek ? dek.textContent : '',
+        kicker: kicker ? kicker.textContent : '',
+        heroAlt: heroImg ? heroImg.getAttribute('alt') : '',
+        heroCap: heroCap ? heroCap.innerHTML : ''
+      };
+    }
+
+    var meta = ARTIKLER[slug] && ARTIKLER[slug][lang];
+    if (meta) {
+      if (h1) h1.textContent = meta.t;
+      if (dek) dek.textContent = meta.d;
+      if (kicker) kicker.textContent = meta.k;
+    }
+
+    if (lang === 'da') {
+      body.innerHTML = daOriginal.bodyHtml;
+      if (heroImg) heroImg.setAttribute('alt', daOriginal.heroAlt);
+      if (heroCap) heroCap.innerHTML = daOriginal.heroCap;
+      return;
+    }
+
+    var kur = KURATERET[slug][lang];
+    if (!kur) return;
+    body.innerHTML = kur.bodyHtml;
+    if (heroImg && kur.heroAlt) heroImg.setAttribute('alt', kur.heroAlt);
+    if (heroCap && kur.heroCap) heroCap.innerHTML = kur.heroCap;
+  }
+
+  function aktivtSprog() {
+    try {
+      return window.nordlysLang || localStorage.getItem('nordlys_lang') || localStorage.getItem('lang') || 'da';
+    } catch (_) { return 'da'; }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.lang-btn[data-lang]') : null;
+    if (!btn) return;
+    var l = btn.getAttribute('data-lang') || 'da';
+    setTimeout(function () { anvendKurateret(l); }, 30);
+  });
+
+  document.addEventListener('nordlys:lang', function (e) {
+    var l = (e && e.detail && e.detail.lang) || aktivtSprog();
+    anvendKurateret(l);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var l = aktivtSprog();
+      if (l && l !== 'da') anvendKurateret(l);
+    });
+  } else {
+    var l0 = aktivtSprog();
+    if (l0 && l0 !== 'da') anvendKurateret(l0);
+  }
+})();

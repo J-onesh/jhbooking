@@ -2,6 +2,14 @@
 
 _Kronologisk protokol over faste regler og beslutninger for nordlysco.dk. Nyeste post øverst. Spejlet fra Notion-siden »Nordlys & Co.« (42839d2f-fc04-81b3-8f7c-f0128ca295df). Notion er kilden._
 
+## 2026-12-03 — SEO/AdSense-audit: hele servertræet adopteret i repoet, news-sitemap opdateret
+
+**Status 3.12.2026:** Fuld audit uden ændringer udefra. fetch-site-snapshot kørt ×3 og adopteret i nordlysco-deploy/: 22 statiske/emne-filer (404, about, advertise, contact, forum, newsletter, stoet, 7×emne-\*, robots.txt, ads.txt, sitemap.xml, news-sitemap.xml, privacy.html, standards.html, bio.html, avis.html) og 20 server-only JS-filer (bl.a. samtykke.js, vaekst.js, vaekst-config.js, forside-annoncer.js og hele i18n-kæden). Repoet er nu et fuldt deploybart træ.
+
+**Audit-resultat:** Alle 22 HTML-sider har lang, title, meta-description, canonical, OG-, Twitter-kort, præcis ét h1 og JSON-LD (NewsArticle / NewsMediaOrganization / WebPage). sitemap.xml dækker 73 URL'er inkl. de fire nye artikler. news-sitemap.xml (Google News-format) var stale — de fire 2.-dec-artikler manglede og er nu tilføjet øverst (52 URL'er). avis.html er en korrekt noindex-redirect til forsiden. robots.txt: +Disallow /LOGBOG.md. De to mormonbilleder komprimeret (449→234 KB og 607→280 KB, samme dimensioner).
+
+**AdSense (Fast konvention):** ads.txt bekræfter pub-6886037267057484. Consent-kæden er komplet og korrekt: Cookiebot (cbid 2345dafc-4c29-430e-9f88-67b090e5da22) + samtykke.js med Google Consent Mode v2 (denied som udgangspunkt, ads_data_redaction, banner på fire sprog) + privacy.html med cookievalg. AdSense-loaderen skal IKKE mærkes data-cookieconsent="marketing" — altid-indlæsning kombineret med Consent Mode v2 er Googles anbefalede mønster for kontekstuelle annoncer. Auto Ads er slået til; de faste slots i vaekst-config.js (leaderboard, inArticle, afterArticle) står tomme og viser mærkede husannoncer, indtil 10-cifrede slot-ID'er indsættes fra AdSense-panelet. GA4-, Meta- og LinkedIn-ID'er står også tomme.
+
 ## 2026-12-02 — Rubrikker: kernen først, tallet i støtten
 
 **Beslutning (rubrikker):** Hovedrubrikker skal bære kernen og søgeordene; tal og dokumentation ligger i manchetten eller en underrubrik. Anvendt på Horsens-artiklen, som nu hedder »Velgørenhedsmiddag indfriede hele varmestuens ønskeliste« (77 gæster og 355.000 kroner står i manchetten). Hansen-rubrikken »453 kampe og et clean sheet: …« beholdes bevidst som undtagelse, fordi rekordtallet selv er nyheden. Baggrund: en ekstern vurdering pegede på 6 linjers rubrik i mobilvisningen og manglende søgeord i første del; forslaget om at korte til udelukkende tallene blev forkastet, da rubrikken ville miste emne og kontekst. Rubrikken er opdateret i artikelsiden (title/og/twitter/JSON-LD/h1/ticker), sprogmodulet på alle fire sprog, meta-artikler.js, articles-index.js, edition-data.js, emner.js, rss.xml, sitemap.xml og forsiden.
