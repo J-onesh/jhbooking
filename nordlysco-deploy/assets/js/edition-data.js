@@ -1,6 +1,127 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Englen bag tossen: Portræt af Jacob Haugaard",
+    "category": "Kultur · Portræt",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "jacob-haugaard-2026/jacob-haugaard-delekort-1200x630.jpg",
+    "alt": "Jacob Haugaard i gul jakkesæt med Mickey Mouse-motiv og hvid panamahat ved mikrofonen på Grøn Koncert i 2008",
+    "deck": "Som 12-årig svarede han, at han ville blive berømt — og det holdt stik. Portræt af Jacob Haugaard: barndommen mellem Risskov og Færøerne, tossen, alkoholen, de 23.253 stemmer, livet ved Wedellsborg og hovedrollen i en film af en dobbelt Oscar-vinder.",
+    "url": "articles/jacob-haugaard-portraet-2026.html",
+    "time": "17:00"
+  },
+  {
+    "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+    "category": "Udland & Økonomi · Undersøgende",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/fn-generalforsamling-new-york.jpg",
+    "alt": "FN's Generalforsamlingssal i New York med medlemslandenes rækker og talerstolen",
+    "deck": "Verdens regeringer kan hente 394 milliarder dollar hjem om året ved at lukke multinationale selskabers skattelyhuller i FN. EU står selv til at vinde over 90 milliarder dollar årligt. Alligevel mødes forhandlingerne med europæisk modstand og dansk medietavshed.",
+    "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+    "time": "22:40"
+  },
+  {
+    "title": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+    "category": "Udland & Sundhed · Baggrund",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/monusco-ebola-forsyninger-beni-drc.jpg",
+    "alt": "FN-mandskab aflæsser medicinsk udstyr fra transportfly i Beni i Nord-Kivu, DR Congo",
+    "deck": "Mens danske nyhedsflader bruger timer på indenrigspolitiske drillerier, har historiens næststørste Ebola-udbrud nu kostet 5.904 menneskeliv i DR Congo. Over en tredjedel af de døde er børn. Samtidig rammes klinikker af angreb midt i historiske nødhjælpsnedskæringer.",
+    "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+    "time": "22:25"
+  },
+  {
+    "title": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+    "category": "Udland & Sikkerhed · Analyse",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/palais-des-nations-fn-geneve.jpg",
+    "alt": "Palais des Nations i Genève, hjemsted for FN's nedrustnings- og våbenkonferencer",
+    "deck": "Over 95 lande krævede bindende regler mod autonome våbensystemer under FN-forhandlingerne i Genève i november. Men ved daggry blokerede få militærmagter for en traktat. Imens reduceres kunstig intelligens i dansk mediedebat fortsat til kontorværktøjer og gymnasieopgaver.",
+    "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+    "time": "22:10"
+  },
+  {
+    "title": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+    "category": "Udland & Erhverv · Kulegravning",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "udland-nov-2026/havvindmoeller-nordsoeen-thorntonbank.jpg",
+    "alt": "Havvindmøller på række i Nordsøen ud for den europæiske kyst",
+    "deck": "Fire millioner lækkede dokumenter fra verdens største bank viser, hvordan Beijing systematisk har finansieret kinesiske vindgiganters indtog i Europa. Herhjemme forklares modvinden i dansk vindindustri oftest med renter og råvarepriser. De fortrolige lånebøger tegner et langt dybere billede.",
+    "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+    "time": "21:55"
+  },
+  {
+    "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
+    "category": "Leder · Samfund & Demokrati",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 4,
+    "image": "us-and-them-2026/movia-bus-vesterbrogade.jpg",
+    "alt": "Københavnsk Movia-linje 7A på Vesterbrogade mellem etageejendomme og cyklister",
+    "deck": "Fra os-og-dem-retorik til partier, der tapetserer bybusser med løftet om at holde af dyr, undervurderer Christiansborg ofte vælgerne. Selvfølgelig går næsten alle ind for dyrevelfærd, men en selvfølgelighed på en busbagende er hverken politik eller et gyldigt argument.",
+    "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+    "time": "21:15"
+  },
+  {
+    "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
+    "category": "Udland & Mirakler · Reportage",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 5,
+    "image": "karachi-redning-2026/shahrah-e-faisal-karachi.jpg",
+    "alt": "Trafik og etageejendomme langs hovedfærdselsåren Shahrah-e-Faisal i Karachi nær Baloch Colony",
+    "deck": "I over to døgn lå Muhammad Adil fastklemt i mørket under et sammenstyrtet seks-etagers nybyggeri nær Shahrah-e-Faisal. Da redningsfolk hørte en svag stemme i betonen, slukkede de gravemaskinerne og gravede med hænderne. Redningen udløste straks en omfattende korruptionssag.",
+    "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
+    "time": "16:30"
+  },
+  {
+    "title": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+    "category": "Kultur & Samfund · Solstrålehistorien",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 2,
+    "solstraale": true,
+    "image": "bill-burr-2026/bill-burr-mikrofon.jpg",
+    "alt": "Komikeren Bill Burr smilende med mikrofon i hånden",
+    "deck": "Standupstjernen har lagt tre årtiers raseri bag sig i terapi og føler sig befriet. Men midt i sin nyfundne ro rammer amerikaneren plet på kontorernes største frygt for kunstig intelligens. Hvorfor er det altid lønmodtagerne, maskinerne skal spare væk?",
+    "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+    "time": "16:15"
+  },
+  {
+    "title": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
+    "category": "Udland & Mirakler · Baggrund",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 5,
+    "image": "nepal-tunnel-2026/vandkrafttunnel-rasuwa-nepal.jpg",
+    "alt": "Indgang til et underjordisk vandkraftværk hugget ind i klippevæggen i Rasuwa-distriktet i Nepal",
+    "deck": "En lavine af gletsjeris, smeltevand og kampesten forseglede den 26. august 2026 vandkrafttunnelen ved Upper Trishuli-3A med en 50–60 meter tyk mudderprop. På tiende døgn svarede en hvisken pludselig inde fra fjeldet. Redningen chokerede selv erfarne bjergredningsfolk.",
+    "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
+    "time": "15:45"
+  },
+  {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-11-28",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "gaeldssanering-2026/delekort-1200x630.jpg",
+    "alt": "Grafik: Hullet i bunden — 4.179 begæringer og 1.105 kendelser om gældssanering i 2025",
+    "deck": "Hvert år behandler skifteretterne omkring 4.000 begæringer om gældssanering. Kun hver fjerde afsluttede sag ender med en kendelse — og andelen svinger fra 14 til 42 procent afhængigt af retskredsen.",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "time": "09:00"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "category": "Udland · Dokumentation",
     "date": "2026-11-26",
@@ -25,6 +146,42 @@ window.NORDLYS_EDITION = [
     "time": "07:30"
   },
   {
+    "title": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+    "category": "Historie & Mysterier · Baggrund",
+    "date": "2026-11-23",
+    "author": "Jonas Håkansson",
+    "minutes": 15,
+    "image": "historie-2026/hero.jpg",
+    "alt": "David Ben-Gurion læser erklæringen om staten Israels oprettelse op i Tel Aviv 1948",
+    "deck": "Israel har haft luftovermagten i hver eneste konflikt siden 1967, og det afspejler sig i dødstallene. Nordlys & Co. har samlet de dokumenterede opgørelser krig for krig, inklusive Syrien, Jordan og Egypten — og markeret, hvor kilderne er uenige, og hvor tallene er politiske.",
+    "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+    "time": "16:20"
+  },
+  {
+    "title": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+    "category": "Historie & Mysterier · Undersøgende",
+    "date": "2026-11-23",
+    "author": "Jonas Håkansson",
+    "minutes": 6,
+    "image": "tupac-2026/strip.jpg",
+    "alt": "Las Vegas Boulevard om natten med neonreklamer for Bally’s og Paris Las Vegas",
+    "deck": "Årtiers modstridende forklaringer og bevismæssige huller efterlader centrale spørgsmål ubesvarede i en af musikhistoriens mest omdiskuterede drabssager.",
+    "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+    "time": "07:30"
+  },
+  {
+    "title": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+    "category": "Samfund & Retsstat · Undersøgende",
+    "date": "2026-11-21",
+    "author": "Jonas Håkansson",
+    "minutes": 6,
+    "image": "magtens-maend/christiansborg-skygge.jpg",
+    "alt": "Christiansborg set fra slotspladsen i skumringen under en tung, mørk himmel",
+    "deck": "Gennem årtier købte de sig til tavshed med positioner, formuer og advokathære. Men fra danske byretter og Christiansborgs gange til retssale i New York og Paris er et net af overgreb mod kvinder og mindreårige nu blevet trevlet op — og opgøret rammer helt ind i magtens top.",
+    "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+    "time": "14:30"
+  },
+  {
     "title": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
     "category": "Klima & Energi · Analyse",
     "date": "2026-11-21",
@@ -35,6 +192,18 @@ window.NORDLYS_EDITION = [
     "deck": "Det havsystem, som blev gjort berømt af filmen “The Day After Tomorrow”, svækkes, mens Grønland smelter — og ny forskning tyder på, at konsekvenserne for Midtvesten kan vare i tusind år.",
     "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
     "time": "12:00"
+  },
+  {
+    "title": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+    "category": "Historie & Mysterier · Baggrund",
+    "date": "2026-11-20",
+    "author": "Jonas Håkansson",
+    "minutes": 3,
+    "image": "operation-highjump-1946-1947/carrier.jpg",
+    "alt": "Douglas R4D-fly på dækket af hangarskibet USS Philippine Sea",
+    "deck": "USA sendte 13 skibe mod Antarktis efter Anden Verdenskrig. En flyvebåd styrtede ned. Siden blev en barsk polarekspedition til en fortælling om en skjult nazibase.",
+    "url": "articles/operation-highjump-1946-1947.html",
+    "time": "06:50"
   },
   {
     "title": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",

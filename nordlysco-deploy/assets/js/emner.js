@@ -42,11 +42,46 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+      "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Leder · Samfund & Demokrati"
+    },
+    {
+      "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
+      "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Udland & Mirakler · Reportage"
+    },
+    {
+      "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+      "titel": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+      "dato": "2026-11-30",
+      "min": "2",
+      "kategori": "Kultur & Samfund · Solstrålehistorien"
+    },
+    {
+      "url": "articles/gaeldssanering-i-danmark-2026.html",
+      "titel": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+      "dato": "2026-11-28",
+      "min": "14",
+      "kategori": "Samfund & Retsstat · Analyse"
+    },
+    {
       "url": "articles/hertil-og-ikke-laengere.html",
       "titel": "Hertil og ikke længere",
       "dato": "2026-11-26",
       "min": "12",
       "kategori": "Samfund & Retsstat · Interviewserie"
+    },
+    {
+      "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+      "titel": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+      "dato": "2026-11-21",
+      "min": "6",
+      "kategori": "Samfund & Retsstat · Undersøgende"
     },
     {
       "url": "articles/peter-thiel-og-palantir.html",
@@ -100,11 +135,60 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "udland": [
     {
+      "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+      "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Økonomi · Undersøgende"
+    },
+    {
+      "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+      "titel": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sundhed · Baggrund"
+    },
+    {
+      "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+      "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sikkerhed · Analyse"
+    },
+    {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
+    {
+      "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
+      "titel": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Udland & Mirakler · Reportage"
+    },
+    {
+      "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
+      "titel": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Udland & Mirakler · Baggrund"
+    },
+    {
       "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
       "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
       "dato": "2026-11-26",
       "min": "9",
       "kategori": "Udland · Dokumentation"
+    },
+    {
+      "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+      "titel": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+      "dato": "2026-11-23",
+      "min": "15",
+      "kategori": "Historie & Mysterier · Baggrund"
     },
     {
       "url": "articles/iran-radioaktiv-bombe-washington-2026.html",
@@ -144,6 +228,20 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "erhverv": [
     {
+      "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+      "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Økonomi · Undersøgende"
+    },
+    {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
+    {
       "url": "articles/alles-laegehus-lagemangel-2026.html",
       "titel": "Alles Lægehus, lægemanglen og aftalerne: Det står dokumenteret — og det gør ikke",
       "dato": "2026-11-16",
@@ -181,6 +279,20 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "klima-energi": [
     {
+      "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+      "titel": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Erhverv · Kulegravning"
+    },
+    {
+      "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
+      "titel": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Udland & Mirakler · Baggrund"
+    },
+    {
       "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
       "titel": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
       "dato": "2026-11-21",
@@ -196,6 +308,27 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "historie": [
+    {
+      "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+      "titel": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+      "dato": "2026-11-23",
+      "min": "15",
+      "kategori": "Historie & Mysterier · Baggrund"
+    },
+    {
+      "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+      "titel": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+      "dato": "2026-11-23",
+      "min": "6",
+      "kategori": "Historie & Mysterier · Undersøgende"
+    },
+    {
+      "url": "articles/operation-highjump-1946-1947.html",
+      "titel": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+      "dato": "2026-11-20",
+      "min": "3",
+      "kategori": "Historie & Mysterier · Baggrund"
+    },
     {
       "url": "articles/frimurerne-lysbyggerne-2026.html",
       "titel": "1. Washington, hjørnesten lagt med korn, vin og olie",
@@ -233,6 +366,27 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "tech-ai": [
+    {
+      "url": "articles/jacob-haugaard-portraet-2026.html",
+      "titel": "Englen bag tossen: Portræt af Jacob Haugaard",
+      "dato": "2026-12-02",
+      "min": "14",
+      "kategori": "Kultur · Portræt"
+    },
+    {
+      "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+      "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Udland & Sikkerhed · Analyse"
+    },
+    {
+      "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+      "titel": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+      "dato": "2026-11-30",
+      "min": "2",
+      "kategori": "Kultur & Samfund · Solstrålehistorien"
+    },
     {
       "url": "articles/peter-thiel-og-palantir.html",
       "titel": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",
@@ -298,6 +452,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "kronik-debat": [
+    {
+      "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+      "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
+      "dato": "2026-11-30",
+      "min": "4",
+      "kategori": "Leder · Samfund & Demokrati"
+    },
     {
       "url": "articles/hertil-og-ikke-laengere.html",
       "titel": "Hertil og ikke længere",
