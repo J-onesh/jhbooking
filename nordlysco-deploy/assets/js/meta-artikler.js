@@ -6,6 +6,28 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "kategori": "Samfund & Retsstat · Analyse",
+    "dato": "2026-12-02",
+    "tid": "21:00",
+    "min": 10,
+    "billede": "mormonkirken-2026/mormontempel-delekort-1200x630.jpg",
+    "alt": "Jesu Kristi Kirke af Sidste Dages Helliges tempel i Frederiksberg med Moroni-englen på spiret",
+    "manchet": "TV 2-dokumentaren „Tro, håb og voldtægt“ fulgte Kiran Vesterholm, der gennem år blev bedøvet og voldtaget af sin mand — mens mormonkirkens ledelse kendte overgrebene og valgte kirkens egen straf til. Manden blev til sidst dømt. Kirkens tavshed blev det aldrig. Om et parallelt retssystem midt i en dansk retsstat — og om den grænse, serien „Hertil og ikke længere“ konstant bevæger sig langs.",
+    "emner": [
+      "samfund",
+      "rettstat",
+      "trossamfund",
+      "mormoner",
+      "voldtaegt",
+      "dokumentar",
+      "politi",
+      "kirkeministeriet"
+    ]
+  },
+  {
     "url": "articles/jacob-haugaard-portraet-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Englen bag tossen: Portræt af Jacob Haugaard",

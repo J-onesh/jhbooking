@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SLUGS = ['jacob-haugaard-portraet-2026'];
+const SLUGS = ['jacob-haugaard-portraet-2026', 'mormonsagen-tro-haab-og-voldtaegt-2026'];
 const SPROG = ['sv', 'en', 'no'];
 const ROOT = path.join(__dirname, '..');
 

@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "tags": "mormonsagen tro håb og voldtægt tv2 dokumentar kiran vesterholm mormonkirken jesu kristi kirke sidste dages hellige trossamfund stavspræsident højråd bedøvet sovepiller voldtægt politi anmeldelse undladelse retsstat kirkeministeriet morten dahlin tilsynssag anerkendelse vielsesbemyndigelse sf eva smith stine dahl michael teschl kompagniet hertil og ikke længere interviewserie analyse retsstat"
+  },
+  {
     "title": "Englen bag tossen: Portræt af Jacob Haugaard",
     "cat": "Kultur · Portræt",
     "url": "articles/jacob-haugaard-portraet-2026.html",

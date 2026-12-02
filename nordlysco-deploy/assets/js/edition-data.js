@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 10,
+    "image": "mormonkirken-2026/mormontempel-delekort-1200x630.jpg",
+    "alt": "Jesu Kristi Kirke af Sidste Dages Helliges tempel i Frederiksberg med Moroni-englen på spiret",
+    "deck": "TV 2-dokumentaren „Tro, håb og voldtægt“ fulgte Kiran Vesterholm, der gennem år blev bedøvet og voldtaget af sin mand — mens mormonkirkens ledelse kendte overgrebene og valgte kirkens egen straf til. Manden blev til sidst dømt. Kirkens tavshed blev det aldrig. Om et parallelt retssystem midt i en dansk retsstat — og om den grænse, serien „Hertil og ikke længere“ konstant bevæger sig langs.",
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "time": "21:00"
+  },
+  {
     "title": "Englen bag tossen: Portræt af Jacob Haugaard",
     "category": "Kultur · Portræt",
     "date": "2026-12-02",

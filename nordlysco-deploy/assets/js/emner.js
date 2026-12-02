@@ -42,6 +42,13 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+      "titel": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+      "dato": "2026-12-02",
+      "min": "10",
+      "kategori": "Samfund & Retsstat · Analyse"
+    },
+    {
       "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
       "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
       "dato": "2026-11-30",

@@ -38,10 +38,33 @@
         d: 'When he was twelve, he answered that he would become famous — and the answer held. A portrait of Jacob Haugaard: a childhood split between Risskov and the Faroe Islands, the clowning, the drinking, the 23,253 votes, life at Wedellsborg and the lead role in a film by a two-time Oscar winner.',
         k: 'Culture · Portrait'
       },
+    no: {
+      t: 'Engelen bak tosen: Portrett av Jacob Haugaard',
+      d: 'Som 12-åring svarte han at han ville bli berømt — og svaret kom til å holde. Portrett av Jacob Haugaard: barndommen mellom Risskov og Færøyene, tosken, alkoholen, de 23 253 stemmene, livet ved Wedellsborg og hovedrollen i en film av en dobbel Oscar-vinner.',
+      k: 'Kultur · Portrett'
+    }
+    },
+
+    'mormonsagen-tro-haab-og-voldtaegt-2026': {
+      da: {
+        t: 'Da kirken blev dommer: Mormonsagen og retsstatens gr\u00e6nse',
+        d: 'TV 2-dokumentaren \u201eTro, h\u00e5b og voldt\u00e6gt\u201c fulgte Kiran Vesterholm, der gennem \u00e5r blev bed\u00f8vet og voldtaget af sin mand \u2014 mens mormonkirkens ledelse kendte overgrebene og valgte kirkens egen straf til. Manden blev til sidst d\u00f8mt. Kirkens tavshed blev det aldrig. Om et parallelt retssystem midt i en dansk retsstat \u2014 og om den gr\u00e6nse, serien \u201eHertil og ikke l\u00e6ngere\u201c konstant bev\u00e6ger sig langs.',
+        k: 'Samfund & Retsstat \u00b7 Analyse'
+      },
+      sv: {
+        t: 'N\u00e4r kyrkan blev domare: Mormonsaken och r\u00e4ttsstatens gr\u00e4ns',
+        d: 'TV 2:s dokument\u00e4r \u201eTro, hopp och v\u00e5ldt\u00e4kt\u201c f\u00f6ljde Kiran Vesterholm, som genom \u00e5r blev bed\u00f6vat och v\u00e5ldtagen av sin man \u2014 medan mormonkyrkans ledning k\u00e4nde till \u00f6vergreppen och valde kyrkans egna straff i st\u00e4llet f\u00f6r polisen. Mannen d\u00f6mdes till slut. Kyrkans tystnad blev det aldrig. Om ett parallellt r\u00e4ttssystem mitt i en dansk r\u00e4ttsstat \u2014 och om gr\u00e4nsen mellan r\u00e4ttsstat och godtycke.',
+        k: 'Samh\u00e4lle & R\u00e4ttsstat \u00b7 Analys'
+      },
+      en: {
+        t: 'When the church became the judge: The Mormon case and the limits of the rule of law',
+        d: 'TV 2\u2019s documentary \u201cTro, h\u00e5b og voldt\u00e6gt\u201d (Faith, Hope and Rape) followed Kiran Vesterholm, who for years was sedated and raped by her husband \u2014 while the leadership of their faith community, the Mormon church, knew of the abuse and chose the church\u2019s own punishment instead of the police. The man was eventually convicted. The church\u2019s silence never was. A story about a parallel legal system in the middle of a Danish rule-of-law state.',
+        k: 'Society & Rule of Law \u00b7 Analysis'
+      },
       no: {
-        t: 'Engelen bak tosen: Portrett av Jacob Haugaard',
-        d: 'Som 12-åring svarte han at han ville bli berømt — og svaret kom til å holde. Portrett av Jacob Haugaard: barndommen mellom Risskov og Færøyene, tosken, alkoholen, de 23 253 stemmene, livet ved Wedellsborg og hovedrollen i en film av en dobbel Oscar-vinner.',
-        k: 'Kultur · Portrett'
+        t: 'Da kirken ble dommer: Mormonsaken og rettsstatens grense',
+        d: 'TV 2-dokumentaren \u201cTro, h\u00e5b og voldt\u00e6gt\u201d (Tro, h\u00e5p og voldtekt) fulgte Kiran Vesterholm, som gjennom \u00e5r ble bed\u00f8vet og voldtatt av sin mann \u2014 mens mormonkirkens ledelse kjente til overgrepene og valgte kirkens egen straff i stedet for politiet. Mannen ble til slutt d\u00f8mt. Kirkens taushet ble det aldri. Om et parallelt rettssystem midt i en dansk rettsstat.',
+        k: 'Samfunn & Rettstat \u00b7 Analyse'
       }
     }
 
