@@ -73,7 +73,7 @@ for (const cfg of ARTIKLER) {
   const KICKER = cfg.KICKER;
   const DATO_ISO = cfg.DATO_ISO;
   const IMG_BASE = cfg.IMG_BASE;
-  const KORT_URL = 'https://nordlysco.dk/' + IMG_BASE + cfg.DELEKORT + '?v=20261202c';
+  const KORT_URL = 'https://nordlysco.dk/' + IMG_BASE.replace('../', '') + cfg.DELEKORT + '?v=20261202c';
 
   s = s.replace(new RegExp('<title>.*?</title>', 's'), '<title>' + TITEL + ' — Nordlys &amp; Co.</title>');
   s = s.replace(new RegExp('<link rel="canonical"[^>]*>'), '<link rel="canonical" href="https://nordlysco.dk/articles/' + SLUG + '.html">');
