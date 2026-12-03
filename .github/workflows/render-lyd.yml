@@ -14,6 +14,16 @@ name: Render lyd (Piper i skyen) + upload MP3
 
 on:
   workflow_dispatch:
+  # Push-trigger (kun denne gren, kun lyd-relaterede stier): workflow_dispatch
+  # kan ifølge GitHub-API'et kun nås for workflows som ligger på default-grenen,
+  # og denne fil når det ikke før den er mergede ind i main. Indtil da startes
+  # renderen ved push. Fjern evt. når filen merger til main.
+  push:
+    branches: [arena/df40dc39-jhbooking]
+    paths:
+      - 'tools/tts/**'
+      - 'nordlysco-deploy/articles/**'
+      - '.github/workflows/render-lyd.yml'
 
 jobs:
   render_og_upload:
