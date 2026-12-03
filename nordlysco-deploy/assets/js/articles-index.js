@@ -1,6 +1,85 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
+    "cat": "Sport · Rekord",
+    "url": "articles/jesper-hansen-superliga-rekord-2026.html",
+    "tags": "jesper hansen agf silkeborg superliga rekord 453 kampe rasmus würtz clean sheet målmand fc nordsjælland lyngby fc midtjylland pokalfinalen 2019 brøndby straffespark evian bastia frankrig vm 2018 schmeichel rønnow lössl landshold parken aarhus solstråle historie sport rekord"
+  },
+  {
+    "title": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
+    "cat": "Lokal · Velgørenhed",
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "tags": "alle fortjener en god jul horsens velgørenhedsmiddag velgørenhed auktion café gran christina egelund antonsen byrådsmedlem kirkens korshærs varmestue 355.000 250.000 77 gæster 70 billetter julegaver varme handsker ekstra mad horsens ny teater anders juel årets bojsen fc horsens lokal samfund solstråle persillesovs"
+  }
+,
+  {
+    "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "tags": "mormonsagen tro håb og voldtægt tv2 dokumentar kiran vesterholm mormonkirken jesu kristi kirke sidste dages hellige trossamfund stavspræsident højråd bedøvet sovepiller voldtægt politi anmeldelse undladelse retsstat kirkeministeriet morten dahlin tilsynssag anerkendelse vielsesbemyndigelse sf eva smith stine dahl michael teschl kompagniet hertil og ikke længere interviewserie analyse retsstat"
+  },
+  {
+    "title": "Englen bag tossen: Portræt af Jacob Haugaard",
+    "cat": "Kultur · Portræt",
+    "url": "articles/jacob-haugaard-portraet-2026.html",
+    "tags": "jacob haugaard daniel jacob haugaard portræt tossen Tosse-Jacob finn nørbygaard jydekompagniet sofamania århus by night haveje kim larsen hammer hammer fedt tuborg squash skvaaas sabae folketinget 23253 stemmer nutella randers fjord margrete auken grøn koncert alexander payne et sted derude erlend loe wedellsborg ilse wilmot alkoholisme risskov kultur underholdning portræt"
+  },
+  {
+    "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
+    "cat": "Udland & Økonomi · Undersøgende",
+    "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
+    "tags": "fn skattekonvention 394 milliarder dollar skattely multinationale selskaber overskudsflytning tax justice network icij tove ryding eurodad eu oecd afrika nigeria microsoft apple selskabsskat udland økonomi undersøgende"
+  },
+  {
+    "title": "5.904 døde i DR Congo: Verdens glemte Ebola-katastrofe i skyggen",
+    "cat": "Udland & Sundhed · Baggrund",
+    "url": "articles/dr-congo-glemte-ebola-katastrofe-2026.html",
+    "tags": "dr congo ebola 5904 døde 12021 smittede bundibugyo ituri nord-kivu beni ecdc who unicef the new humanitarian fao wfp nødhjælp bistand børn sundhed udland afrika baggrund"
+  },
+  {
+    "title": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
+    "cat": "Udland & Sikkerhed · Analyse",
+    "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
+    "tags": "geneve autonome våben dræberrobotter killer robots fn ccw palais des nations julien thoni human rights watch amnesty stop killer robots mines action canada erin hunt acled sudan droner kunstig intelligens ai folkeret udland sikkerhed"
+  },
+  {
+    "title": "Lækkede bankfiler afslører Kinas statslige milliardlån i Europas vindmarked",
+    "cat": "Udland & Erhverv · Kulegravning",
+    "url": "articles/icbc-kinesiske-statsbanker-europas-vindmarked-2026.html",
+    "tags": "icbc london china capital icij lækkede bankdokumenter kina statsbanker bank of china goldwind vindmøller havvind europa vestas ørsted victor shih justin ko windeurope statsstøtte udland erhverv klima energi"
+  },
+  {
+    "title": "»Us and Them«: Danmark er klogere end banale busreklamer",
+    "cat": "Leder · Samfund & Demokrati",
+    "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
+    "tags": "us and them pink floyd danmark klogere busreklamer dansk folkeparti dyrene dyrevelfærd partistøtte os og dem retorik kasper møller hansen søren søndergaard folketinget christiansborg leder kommentar debat samfund demokrati"
+  },
+  {
+    "title": "Karachi-kollaps: Spinkelt råb reddede 28-årig marmorarbejder efter 54 timer under ruinerne",
+    "cat": "Udland & Mirakler · Reportage",
+    "url": "articles/54-timer-under-ruinerne-karachi-2026.html",
+    "tags": "karachi kollaps 54 timer under ruinerne pakistan muhammad adil baloch colony kaechs shahrah-e-faisal rescue 1122 jpmc irfan siddiqui sbca bygningskollaps mirakel overlevelse ulovligt byggeri udland reportage"
+  },
+  {
+    "title": "Bill Burr spidder AI-hypen: »Lav dog en kunstig topchef«",
+    "cat": "Kultur & Samfund · Solstrålehistorien",
+    "url": "articles/bill-burr-ai-topchef-solstraale-2026.html",
+    "tags": "bill burr ai kunstig intelligens topchef ceo standup komiker rolling stone boston globe comedy cellar new york terapi solstrålehistorien kultur samfund tech humor satire"
+  },
+  {
+    "title": "Nepal-skred: To arbejdere reddet levende ud efter ni døgn i kraftværkstunnel",
+    "cat": "Udland & Mirakler · Baggrund",
+    "url": "articles/ni-doegn-i-moerket-nepal-tunnel-redning-2026.html",
+    "tags": "nepal skred ni døgn i mørket tunnel redning upper trishuli-3a rasuwa sanjay sah kabir maharjan hunchha arnold dix himalaya tsunami gletsjer vandkraft mirakel overlevelse udland klima energi baggrund"
+  },
+  {
+    "title": "Hullet i bunden: Gældssanering i Danmark — og spørgsmålet om, hvem der fortjener en ny start",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/gaeldssanering-i-danmark-2026.html",
+    "tags": "hullet i bunden gældssanering gæld skifteretten konkursloven rådighedsbeløb skifteret sø- og handelsretten domstolsstyrelsen retsstat social ulighed økonomi forbrugslån inkasso rki gældsrådgivning konkurs rekonstruktion iværksætteri samfund analyse"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "cat": "Udland · Dokumentation",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
@@ -13,10 +92,34 @@ window.NORDLYS_INDEX = [
     "tags": "hertil og ikke længere menneskerettigheder retsstat politi nøgenvisitation højesteret det kriminalpræventive råd dkr folketinget magtens tredeling ragnarok samfund retsstat kronik debat"
   },
   {
+    "title": "Otte årtier i krig: Så mange er dræbt på hver side — krig for krig fra 1948 til i dag",
+    "cat": "Historie & Mysterier · Baggrund",
+    "url": "articles/otte-aartier-krig-israel-1948-2026.html",
+    "tags": "otte årtier i krig israel 1948 2026 dødstal seksdageskrigen yom kippur libanon intifada gaza syrien jordan egypten luftovermagt historie baggrund mellemøsten"
+  },
+  {
+    "title": "Tvivl og skiftende vidneudsagn udfordrer den officielle udlægning af Tupac-drabet",
+    "cat": "Historie & Mysterier · Undersøgende",
+    "url": "articles/tupac-officiel-udlaegning-tvivl-2026.html",
+    "tags": "tupac shakur drab las vegas 1996 keffe d davis orlando anderson death row suge knight vidneudsagn officiel udlægning tvivl historie mysterier undersøgende"
+  },
+  {
+    "title": "Fra Christiansborg til Hollywood: Sådan faldt magtens mænd bag lukkede døre",
+    "cat": "Samfund & Retsstat · Undersøgende",
+    "url": "articles/fra-christiansborg-til-hollywood-2026.html",
+    "tags": "fra christiansborg til hollywood magtens mænd metoo overgreb weinstein diddy combs depardieu pelicot epstein maxwell prins andrew sass larsen frank jensen jeppe kofod martin brygmann jes dorph larry nassar r kelly samfund retsstat undersøgende"
+  },
+  {
     "title": "En svækkende atlantisk strøm kan give Chicago tusind år med hårdere vintre, advarer forskere",
     "cat": "Klima & Energi · Analyse",
     "url": "articles/amoc-atlantisk-stroem-chicago-2026.html",
     "tags": "amoc atlantisk strøm havstrøm chicago klima grønland issmelt klimaændringer the day after tomorrow klima & energi"
+  },
+  {
+    "title": "Operation Highjump: Hvad fandt den amerikanske flåde i Antarktis?",
+    "cat": "Historie & Mysterier · Baggrund",
+    "url": "articles/operation-highjump-1946-1947.html",
+    "tags": "operation highjump antarktis byrd admiral richard byrd 1946 1947 neuschwabenland nazibase flyvebåd george 1 uss philippine sea kold krig myte konspiration historie baggrund"
   },
   {
     "title": "Rigdom i skyggelandet: Hvordan Peter Thiel tjener på andres fald",

@@ -1,9 +1,20 @@
 /*!
- * lyd-afspiller.js — Nordlys & Co.
- * Afspiller artikler som færdigindspillet lyd (MP3) i stedet for browserens
- * talesyntese (gspeech-aktiver.js). Lydfilen findes pr. artikel-slug:
+ * gspeech-aktiver.js — Nordlys & Co.
+ * Afspiller artikler som færdigindspillet lyd (MP3) i stedet for
+ * browserens talesyntese.
+ *
+ * Filen erstatter den gamle løsning, der hentede GSpeech'cloud-widget
+ * (widget.gspeech.io) og ofte hang i "Indlæser afspiller …". Lydfilen
+ * findes pr. artikel-slug:
  *   /articles/<slug>.html  ->  /assets/audio/<slug>.mp3
- * Hvis filen ikke findes (fx endnu ikke indspillet), skjules knappen automatisk.
+ * MP3'erne genereres offline på redaktionens egen maskine med
+ * tools/tts/render_audio.py og uploades med deploy-workflowet.
+ * Hvis filen ikke findes for en artikel (endnu ikke indspillet), skjules
+ * spilleren automatisk — så vises der intet på siden.
+ *
+ * Filnavnet er beholdt bevidst: ALLE artikel-HTML-filer på serveren
+ * indlæser denne fil, så en erstatning af indholdet retter oplæsningen
+ * site-wide uden at ét enkelt artikel-html skal redigeres.
  */
 (function () {
   "use strict";
@@ -24,12 +35,13 @@
     ".lyd-afspiller .lyd-time{flex:0 0 auto;font-size:.72rem;color:#5a6577;font-variant-numeric:tabular-nums}";
 
   function fmt(s) {
-    if (!isFinite(s) || s < 0) return "\u2013:\u2013\u2013";
+    if (!isFinite(s) || s < 0) return "–:––";
     s = Math.round(s);
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
 
   function init() {
+    if (document.querySelector(".lyd-afspiller")) return;
     var article = document.querySelector("article");
     if (!article) return;
     var m = location.pathname.match(/\/articles\/([^\/]+)\.html/);
@@ -51,7 +63,7 @@
       '<span class="lyd-bar" tabindex="0" role="slider" aria-label="Lytteposition" ' +
       'aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="lyd-fill"></span></span>' +
       "</span>" +
-      '<span class="lyd-time">\u2013:\u2013\u2013</span>';
+      '<span class="lyd-time">–:––</span>';
 
     var head = article.querySelector(".article-head");
     if (head && head.parentNode) head.parentNode.insertBefore(wrap, head.nextSibling);
