@@ -21,3 +21,6 @@ _old/
 
 # Local Netlify folder
 .netlify
+
+# TTS-arbejdsmappe (midlertidige tekstdfiler og lydbidder)
+.audio-work/
