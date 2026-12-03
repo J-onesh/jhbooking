@@ -28,6 +28,8 @@ on:
 jobs:
   render_og_upload:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Hent repo
         uses: actions/checkout@v4
@@ -91,4 +93,29 @@ jobs:
           if [ "$fail" -ne 0 ]; then
             echo "::error::En eller flere MP3-filer er ikke tilgængelige via https endnu."
             exit 1
+          fi
+
+      - name: Commit filstørrelser til grenen (bruges til RSS-enclosure)
+        # Størrelserne kan ikke læses ud af jobloggen udefra, så de lægges i
+        # en lille fil i grenen i stedet. Filtret i push-triggeren rører ikke
+        # assets/audio/**, så dette commit ikke genudløser renderen.
+        run: |
+          git config user.name "nordlysco-deploy-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, glob, os
+          sizes = {}
+          for p in sorted(glob.glob('nordlysco-deploy/assets/audio/*.mp3')):
+              sizes[os.path.basename(p)] = os.path.getsize(p)
+          os.makedirs('nordlysco-deploy/assets/audio', exist_ok=True)
+          with open('nordlysco-deploy/assets/audio/sizes.json', 'w') as f:
+              json.dump(sizes, f, indent=1, sort_keys=True)
+          print(json.dumps(sizes, indent=1))
+          PY
+          git add nordlysco-deploy/assets/audio/sizes.json
+          if git diff --cached --quiet; then
+            echo "Ingen ændring i sizes.json."
+          else
+            git commit -m "sizes.json: MP3-størrelser fra render-run"
+            git push origin HEAD:arena/df40dc39-jhbooking
           fi
