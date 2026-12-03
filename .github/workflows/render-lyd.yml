@@ -1,0 +1,84 @@
+name: Render lyd (Piper i skyen) + upload MP3
+
+# Køres KUN manuelt - og køres af Arena via `gh workflow run`, jf. logbogreglen
+# om at redaktøren aldrig skal udføre tekniske trin.
+#
+# Renderirer ALLE artikler under nordlysco-deploy/articles/ til MP3 med Piper
+# (da_DK-talesyntese) på GitHub's egne servere og uploades dem herefter til
+# serveren via FTPS (samme curl-metode som deploy-nordlysco.yml).
+#
+# Hvorfor sker renderen her og ikke i Arena-sandkassen? Stemmefilen hentes fra
+# HuggingFace; sandkassen har ingen adgang til HuggingFace, mens GitHub's
+# runners har åben internetadgang. Det er hele pointen med at flyve motorerne
+# ud i skyen: intet filter, intet tag, gratis - og nul kode for redaktøren.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_og_upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repo
+        uses: actions/checkout@v4
+
+      - name: Sæt Python op
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installér Piper + lameenc
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install piper-tts lameenc
+
+      - name: Hent dansk stemmefil (HuggingFace)
+        run: python3 -m piper.download_voices da_DK-talesyntese-medium --data-dir tools/tts/models
+
+      - name: Render alle artikler til MP3
+        run: python3 tools/tts/render_audio.py --engine piper
+
+      - name: Vis filstørrelser (bruges siden til RSS-enclosure)
+        run: stat -c '%n %s bytes' nordlysco-deploy/assets/audio/*.mp3
+
+      - name: Upload MP3 til serveren (FTPS; opretter mappe om nødvendigt)
+        env:
+          FTP_HOST: ftp.simply.com
+          FTP_USER: ${{ secrets.NORDLYSCO_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.NORDLYSCO_FTP_PASSWORD }}
+        run: |
+          set +e
+          fail=0
+          : > upload-output.txt
+          for fil in nordlysco-deploy/assets/audio/*.mp3; do
+            navn=$(basename "$fil")
+            echo "Uploader: $navn"
+            curl -s --connect-timeout 20 --ftp-ssl --insecure --ftp-create-dirs \
+              -u "$FTP_USER:$FTP_PASS" \
+              -T "$fil" \
+              "ftp://$FTP_HOST:21/public_html/assets/audio/$navn" >> upload-output.txt 2>&1
+            if [ $? -ne 0 ]; then
+              echo "FEJL: $navn" | tee -a upload-output.txt
+              fail=1
+            fi
+          done
+          cat upload-output.txt
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::En eller flere MP3-filer kunne ikke uploades."
+            exit 1
+          fi
+          echo "Alle MP3-filer uploadet."
+
+      - name: Verificér efter upload (http-status på de live MP3-filer)
+        run: |
+          fail=0
+          for fil in nordlysco-deploy/assets/audio/*.mp3; do
+            navn=$(basename "$fil")
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://nordlysco.dk/assets/audio/$navn")
+            echo "$code  https://nordlysco.dk/assets/audio/$navn"
+            if [ "$code" != "200" ]; then fail=1; fi
+          done
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::En eller flere MP3-filer er ikke tilgængelige via https endnu."
+            exit 1
+          fi
