@@ -89,7 +89,7 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   .kaffepause/.kb-*), så ingen teknik berøres.
 - **4. dec. 2026 (sprogpolitik, vedr. redaktørens græske hypotetiske):**
   Modulets navn følger læserens sprog, ikke lingua francaen — på en græsk
-  udgave ville overskriften være «Το διάλειμμα για καφέ»/«Καφето διάλειμμα»,
+  udgave ville overskriften være «Το διάλειμμα για καφέ»/«Διάλειμμα καφέ»,
   på det danske «Kaffepause». Engelske moduletiketter fravælges bevidst:
   engelsk har global tyngde, men ikke tilhørsforhold; en engelsk etiket på en
   dansk side læses som importeret gadget (GSpeech-følelsen). Teknisk er
