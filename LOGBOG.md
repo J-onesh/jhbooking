@@ -116,4 +116,19 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   tolke redaktørens «ønsker jeg det samme»; redaktøren gjorde indsigelse, og
   indsigelsen er korrekt — reglen skulle have været dansk fra start. Logbogen
   fører også denne indrømmelse, så fremtidige læsere af logbogen ser, at
-  defaulten kom først efter redaktionel korrektion.
+  defaulten kom først efter redaktionel korrektion.- **4. dec. 2026 (MP3-udrulning, afsluttet):** Alle 53 artikler har nu talefiler.
+  Render-run 47432091806 (Piper, da_DK-talesyntese-medium, 64 kbps mono) lykkedes
+  uden advarsler: 53 MP3, tilsammen 222,3 MB, uploadet til `/assets/audio/`.
+  De to tidligere "gamle skabelon"-artikler (`operation-highjump-1946-1947`,
+  `alles-laegehus-lagemangel-2026`) blev først læsbare for rendereren, efter
+  `BodyParser` blev udvidet til også at acceptere `class="body"` (commit 6222eb3):
+  highjump 65 → 5.405 tegn, alles-lægehus → 12.123 tegn.
+  RSS-opdatering (commit 27398d5): `<enclosure type="audio/mpeg">` tilføjet til
+  alle 52 RSS-items med de faktiske filstørrelser fra `sizes.json`; de to ældste
+  enclosures fik opdateret længde (filerne wurde re-renderet). `lastBuildDate`
+  sat til 4. dec. 2026 23:20 +0100. Deploy-run 47437743906 ✓, live rss.xml og
+  highjump-siden verificeret.
+  **Åbent punkt:** `cannabis-fra-borgen-til-gaden-thca-froe-2026` (4. dec.) har
+  MP3, men artiklen er endnu ikke optaget i rss.xml — det er en
+  feed-redaktionel beslutning (titel/kategori/dato), ikke en lyd-teknisk;
+  afventer redaktørens ordre.
