@@ -96,6 +96,17 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   overskrift og undertekst nu rutes via `nordlysT` med nøglerne
   `kaffepause-head`/`kaffepause-sub` og dansk fallback, så en ny sprogudgave
   får sit eget navn af sig selv (ordbogstilføjelse, ikke kodeændring).
+- **4. dec. 2026 (stavning, christianitter):** Redaktøren hævdede formen
+  «christianianitter». Kildtjek: Den Danske Ordbog opslår *christianit*
+  (kendt fra 1973; bøjning -ten, -ter, -terne → flertal *christianitter*;
+  citat 1984: «som christianitterne har døbt bydelen bag fredede volde»),
+  og Dansk Sprognævn (jan. 2024, «Om ordet christianit») kender formerne
+  *christianit* (nu: beboer i Christiania) og *christianitter* (ældste belæg
+  1860: beboer på Christianshavn) — men ingen *christianianitter*.
+  Beslutning: ingen ændring på sitet; artiklens «christianitter» er korrekt
+  standard. Kilderne ført her, så fremtidige sessioner ikke «retter» til
+  den forkerte form. Redaktøren kan til enhver tid tilsidesætte dette
+  (eksplicit ordre), men anbefalingen med kilder er beholdt.
 - **4. dec. 2026 (STÅENDE DEFAULT, efter redaktørens indvending):** Alle
   læserrettede navne og etiketter på nordlysco.dk er **dansk som udgangspunkt**
   — ikke engelsk. Fremmedsprogede etiketter kræver eksplicit ordre fra
