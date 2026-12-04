@@ -7,6 +7,30 @@ window.NORDLYS_INDEX = [
     "tags": "cannabis legalisering afkriminalisering thca thc-a thc cannabisfroe hampefroe froe spiring borgen christiansborg folketinget pusher street christiania medicinsk cannabis laegemiddelstyrelsen sundhedsstyrelsen rigsadvokaten 67 straffesager gaskromatografi retssikkerhed kronik samfund retsstat"
   },
   {
+    "title": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
+    "cat": "Sport · Rekord",
+    "url": "articles/jesper-hansen-superliga-rekord-2026.html",
+    "tags": "jesper hansen agf silkeborg superliga rekord 453 kampe rasmus würtz clean sheet målmand fc nordsjælland lyngby fc midtjylland pokalfinalen 2019 brøndby straffespark evian bastia frankrig vm 2018 schmeichel rønnow lössl landshold parken aarhus solstråle historie sport rekord"
+  },
+  {
+    "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "cat": "Samfund & Retsstat · Analyse",
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "tags": "mormonsagen tro håb og voldtægt tv2 dokumentar kiran vesterholm mormonkirken jesu kristi kirke sidste dages hellige trossamfund stavspræsident højråd bedøvet sovepiller voldtægt politi anmeldelse undladelse retsstat kirkeministeriet morten dahlin tilsynssag anerkendelse vielsesbemyndigelse sf eva smith stine dahl michael teschl kompagniet hertil og ikke længere interviewserie analyse retsstat"
+  },
+  {
+    "title": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
+    "cat": "Lokal · Velgørenhed",
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "tags": "alle fortjener en god jul horsens velgørenhedsmiddag velgørenhed auktion café gran christina egelund antonsen byrådsmedlem kirkens korshærs varmestue 355.000 250.000 77 gæster 70 billetter julegaver varme handsker ekstra mad horsens ny teater anders juel årets bojsen fc horsens lokal samfund solstråle persillesovs"
+  },
+  {
+    "title": "Englen bag tossen: Portræt af Jacob Haugaard",
+    "cat": "Kultur · Portræt",
+    "url": "articles/jacob-haugaard-portraet-2026.html",
+    "tags": "jacob haugaard daniel jacob haugaard portræt tossen Tosse-Jacob finn nørbygaard jydekompagniet sofamania århus by night haveje kim larsen hammer hammer fedt tuborg squash skvaaas sabae folketinget 23253 stemmer nutella randers fjord margrete auken grøn koncert alexander payne et sted derude erlend loe wedellsborg ilse wilmot alkoholisme risskov kultur underholdning portræt"
+  },
+  {
     "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
     "cat": "Udland & Økonomi · Undersøgende",
     "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",

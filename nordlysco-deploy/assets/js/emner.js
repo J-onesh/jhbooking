@@ -1,6 +1,4 @@
-/* Nordlys & Co. — emner (sektioner) og tilhørende artikler (nyeste først).
-   Bruges af menu-emner.js (dropdowns) og af emne-*.html (listerne). */
-
+/* Nordlys & Co. — emner (sektioner) og tilhørende artikler (nyeste først). */
 window.NORDLYS_EMNER = [
   {
     "slug": "samfund",
@@ -44,9 +42,23 @@ window.NORDLYS_EMNE_STOF = {
     {
       "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
       "titel": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
-      "dato": "2026-11-30",
+      "dato": "2026-12-04",
       "min": "5",
       "kategori": "Kronik · Samfund & Retsstat"
+    },
+    {
+      "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+      "titel": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
+      "dato": "2026-12-02",
+      "min": "8",
+      "kategori": "Lokal · Velgørenhed"
+    },
+    {
+      "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+      "titel": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+      "dato": "2026-12-02",
+      "min": "10",
+      "kategori": "Samfund & Retsstat · Analyse"
     },
     {
       "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
@@ -374,6 +386,13 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "tech-ai": [
     {
+      "url": "articles/jacob-haugaard-portraet-2026.html",
+      "titel": "Englen bag tossen: Portræt af Jacob Haugaard",
+      "dato": "2026-12-02",
+      "min": "14",
+      "kategori": "Kultur · Portræt"
+    },
+    {
       "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",
       "titel": "Klokken 04.45 i Genève udskød stormagterne forbud mod dræberrobotter",
       "dato": "2026-11-30",
@@ -455,7 +474,7 @@ window.NORDLYS_EMNE_STOF = {
     {
       "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
       "titel": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
-      "dato": "2026-11-30",
+      "dato": "2026-12-04",
       "min": "5",
       "kategori": "Kronik · Samfund & Retsstat"
     },

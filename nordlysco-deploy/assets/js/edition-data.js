@@ -3,14 +3,62 @@ window.NORDLYS_EDITION = [
   {
     "title": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
     "category": "Kronik · Samfund & Retsstat",
-    "date": "2026-11-30",
+    "date": "2026-12-04",
     "author": "Jonas Håkansson",
     "minutes": 5,
     "image": "cannabis-2026/kvinde-ryger-i-bilen.jpg",
     "alt": "Ældre kvinde med hovedtelefoner hviler armen på den åbne bilrude i en lyseblå klassisk bil med en tændt brun cigaret mellem fingrene",
     "deck": "I over et halvt århundrede har Christiansborg og gaden trukket i hver sin retning om cannabis. Imens er dansk lovgivning endt i et kemisk kludetæppe af lovlige frø, THCA-gråzoner og 67 straffesager, der nu må gå om. Hvor står Danmark egentlig i dag?",
     "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
-    "time": "23:15"
+    "time": "06:00"
+  },
+  {
+    "title": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
+    "category": "Sport · Rekord",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 9,
+    "image": "jesper-hansen-2026/parken-delekort-1200x630.jpg",
+    "alt": "Parken i København om aftenen med tændte flomlys over fodboldbanen og røde tribuner",
+    "deck": "Søndag 29. november 2026 spillede en 41-årig målmand sin 453. Superligakamp — flere end nogen anden i dansk topfodbolds historie. Jesper Hansen slog Rasmus Würtz’ rekord på 452 kampe med en 3-0-sejr ude over Silkeborg og et clean sheet i målet: »Et clean sheet i den kamp, hvor jeg slår rekorden«, sagde han selv. Karrieren har kørt gennem FC Nordsjælland, Lyngby, Frankrig, FC Midtjylland og AGF — og én landskamp er der aldrig blevet af. En solstrålehistorie om vedholdenhed.",
+    "url": "articles/jesper-hansen-superliga-rekord-2026.html",
+    "time": "22:00"
+  },
+  {
+    "title": "Da kirken blev dommer: Mormonsagen og retsstatens grænse",
+    "category": "Samfund & Retsstat · Analyse",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 10,
+    "image": "mormonkirken-2026/mormontempel-delekort-1200x630.jpg",
+    "alt": "Jesu Kristi Kirke af Sidste Dages Helliges tempel i Frederiksberg med Moroni-englen på spiret",
+    "deck": "TV 2-dokumentaren „Tro, håb og voldtægt“ fulgte Kiran Vesterholm, der gennem år blev bedøvet og voldtaget af sin mand — mens mormonkirkens ledelse kendte overgrebene og valgte kirkens egen straf til. Manden blev til sidst dømt. Kirkens tavshed blev det aldrig. Om et parallelt retssystem midt i en dansk retsstat — og om den grænse, serien „Hertil og ikke længere“ konstant bevæger sig langs.",
+    "url": "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+    "time": "21:00"
+  },
+  {
+    "title": "Velgørenhedsmiddag indfriede hele varmestuens ønskeliste",
+    "category": "Lokal · Velgørenhed",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 8,
+    "image": "horsens-varmestue-2026/varmestue-delekort-1200x630.jpg",
+    "alt": "AI-illustration af en varmestue i december med julelys, papirstjerner, dampende suppe og mennesker samlet om et langbord",
+    "deck": "Elleve kvinder, ét mål på 250.000 kroner og en auktion med alt fra gavekort til et diamanthalsbånd: Da »Alle fortjener en god jul« inviterede Horsens til velgørenhedsmiddag på Café Gran, mødte 77 gæster op og samlede 355.000 kroner til Kirkens Korshærs varmestue — så meget, at hele varmestuens ønskeliste nu kan finansieres: julegaver, varme handsker og ekstra mad i december og starten af det nye år. Historien om en persillesovs, der blev til byens varmeste solstråle.",
+    "url": "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+    "time": "17:30"
+  },
+  {
+    "title": "Englen bag tossen: Portræt af Jacob Haugaard",
+    "category": "Kultur · Portræt",
+    "date": "2026-12-02",
+    "author": "Jonas Håkansson",
+    "minutes": 14,
+    "image": "jacob-haugaard-2026/jacob-haugaard-delekort-1200x630.jpg",
+    "alt": "Jacob Haugaard i gul jakkesæt med Mickey Mouse-motiv og hvid panamahat ved mikrofonen på Grøn Koncert i 2008",
+    "deck": "Som 12-årig svarede han, at han ville blive berømt — og det holdt stik. Portræt af Jacob Haugaard: barndommen mellem Risskov og Færøerne, tossen, alkoholen, de 23.253 stemmer, livet ved Wedellsborg og hovedrollen i en film af en dobbelt Oscar-vinder.",
+    "url": "articles/jacob-haugaard-portraet-2026.html",
+    "time": "17:00"
   },
   {
     "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",

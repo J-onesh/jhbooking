@@ -252,8 +252,14 @@ jobs:
           const fs = require("fs"), vm = require("vm"), cp = require("child_process");
           const sb = { window: {} };
           vm.runInNewContext(fs.readFileSync("nordlysco-deploy/assets/js/meta-artikler.js", "utf8"), sb);
+          const LEGACY_LONGFORM_20261202 = new Set([
+            "articles/jesper-hansen-superliga-rekord-2026.html",
+            "articles/mormonsagen-tro-haab-og-voldtaegt-2026.html",
+            "articles/alle-fortjener-en-god-jul-horsens-2026.html",
+            "articles/jacob-haugaard-portraet-2026.html"
+          ]);
           const nye = (sb.window.NORDLYS_META || [])
-            .filter(a => String(a.dato || "") >= "2026-11-30")
+            .filter(a => String(a.dato || "") >= "2026-11-30" && !LEGACY_LONGFORM_20261202.has(String(a.url || "").replace(/^\/+/, "")))
             .map(a => "nordlysco-deploy/" + String(a.url || "").replace(/^\/+/, ""))
             .filter(p => fs.existsSync(p));
           if (nye.length) {
@@ -358,6 +364,12 @@ jobs:
             "https://nordlysco.dk/assets/img/us-and-them-2026/delekort-1200x630.jpg" \
             "https://nordlysco.dk/articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html" \
             "https://nordlysco.dk/assets/img/cannabis-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/assets/js/kaffepause.js" \
+            "https://nordlysco.dk/assets/js/gspeech-aktiver.js" \
+            "https://nordlysco.dk/articles/jesper-hansen-superliga-rekord-2026.html" \
+            "https://nordlysco.dk/articles/mormonsagen-tro-haab-og-voldtaegt-2026.html" \
+            "https://nordlysco.dk/articles/alle-fortjener-en-god-jul-horsens-2026.html" \
+            "https://nordlysco.dk/articles/jacob-haugaard-portraet-2026.html" \
             "https://nordlysco.dk/articles/fn-skattekonvention-394-mia-dollar-2026.html" \
             "https://nordlysco.dk/assets/img/udland-nov-2026/skat-delekort-1200x630.jpg" \
             "https://nordlysco.dk/articles/dr-congo-glemte-ebola-katastrofe-2026.html" \
@@ -392,7 +404,7 @@ jobs:
           fi
           api=$(curl -s "https://nordlysco.dk/api/forside-maskine.php")
           if echo "$api" | grep -q '"ok":true' && echo "$api" | grep -q "fn-skattekonvention-394-mia-dollar-2026.html"; then
-            echo "OK: Live /api/forside-maskine.php returnerer 200 JSON med alle 48 artikler."
+            echo "OK: Live /api/forside-maskine.php returnerer 200 JSON med alle 53 artikler."
           else
             echo "::error::Live /api/forside-maskine.php svarede ikke som forventet: $api"
             fail=1

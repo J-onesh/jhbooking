@@ -23,7 +23,11 @@ if (!Array.isArray(META) || !META.length) {
 }
 
 const SITE = "https://nordlysco.dk";
-const TODAY = "2026-11-30";
+const TODAY = "2026-12-04";
+const SIZES_PATH = path.join(DEPLOY, "assets/audio/sizes.json");
+const AUDIO_SIZES = fs.existsSync(SIZES_PATH)
+  ? JSON.parse(fs.readFileSync(SIZES_PATH, "utf8"))
+  : {};
 
 function escXml(s) {
   return String(s == null ? "" : s)
@@ -188,6 +192,12 @@ for (const a of sorted) {
   const author = a.forfatter || "Jonas Håkansson";
   const desc = `${a.manchet || ""} Af ${author}.`.trim();
   const pub = rfc2822(a.dato, a.tid);
+  const slugMatch = String(a.url || "").match(/\/([^\/?#]+)\.html$/);
+  const mp3File = slugMatch ? `${slugMatch[1]}.mp3` : "";
+  const mp3Len = mp3File && AUDIO_SIZES[mp3File] ? Number(AUDIO_SIZES[mp3File]) : 0;
+  const encTag = mp3Len > 0
+    ? `<enclosure url="${SITE}/assets/audio/${escXml(mp3File)}" length="${mp3Len}" type="audio/mpeg"/>`
+    : "";
   rssLines.push(
     "  <item>" +
       `<title>${escXml(a.titel)}</title>` +
@@ -200,6 +210,7 @@ for (const a of sorted) {
       `<media:content url="${escXml(img)}" medium="image">` +
         (a.alt ? `<media:description type="plain">${escXml(a.alt)}</media:description>` : "") +
       `</media:content>` +
+      encTag +
     "</item>"
   );
 }

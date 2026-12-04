@@ -478,7 +478,7 @@ def main():
                   const cleanBodyText = el => {
                     if (!el) return '';
                     const c = el.cloneNode(true);
-                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, script, style').forEach(n => n.remove());
+                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, .kaffepause, .lyd-afspiller, script, style').forEach(n => n.remove());
                     return (c.textContent || '').replace(/\\s+/g, ' ').trim();
                   };
                   const daText = cleanBodyText(body);
@@ -716,7 +716,7 @@ def main():
                   const cleanTxt = el => {
                     if (!el) return '';
                     const c = el.cloneNode(true);
-                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, script, style').forEach(n => n.remove());
+                    c.querySelectorAll('.ad-slot, [data-ad-kind], ins.adsbygoogle, .kaffepause, .lyd-afspiller, script, style').forEach(n => n.remove());
                     return norm(c.textContent);
                   };
                   const h1 = document.querySelector('.article-head h1');

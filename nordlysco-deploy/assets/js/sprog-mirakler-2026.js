@@ -1318,8 +1318,10 @@
     if (!body) return;
 
     if (!daOriginal) {
+      var cleanClone = body.cloneNode(true);
+      cleanClone.querySelectorAll('.kaffepause, .ad-slot, [data-ad-kind], ins.adsbygoogle').forEach(function (n) { n.remove(); });
       daOriginal = {
-        bodyHtml: body.innerHTML,
+        bodyHtml: cleanClone.innerHTML,
         h1: h1 ? h1.textContent : '',
         dek: dek ? dek.textContent : '',
         kicker: kicker ? kicker.textContent : '',
@@ -1327,6 +1329,8 @@
         heroCap: heroCap ? heroCap.innerHTML : ''
       };
     }
+
+    var existingKp = body.querySelector('.kaffepause');
 
     var meta = ARTIKLER[slug] && ARTIKLER[slug][lang];
     if (meta) {
@@ -1337,6 +1341,11 @@
 
     if (lang === 'da') {
       body.innerHTML = daOriginal.bodyHtml;
+      if (existingKp) {
+        var anchorDa = body.querySelector('.kilder, .deep-references, [class*="kilder"]');
+        if (anchorDa && anchorDa.parentNode === body) body.insertBefore(existingKp, anchorDa);
+        else body.appendChild(existingKp);
+      }
       if (heroImg) heroImg.setAttribute('alt', daOriginal.heroAlt);
       if (heroCap) heroCap.innerHTML = daOriginal.heroCap;
       return;
@@ -1345,6 +1354,11 @@
     var kur = KURATERET[slug][lang];
     if (!kur) return;
     body.innerHTML = kur.bodyHtml;
+    if (existingKp) {
+      var anchorKur = body.querySelector('.kilder, .deep-references, [class*="kilder"]');
+      if (anchorKur && anchorKur.parentNode === body) body.insertBefore(existingKp, anchorKur);
+      else body.appendChild(existingKp);
+    }
     if (heroImg && kur.heroAlt) heroImg.setAttribute('alt', kur.heroAlt);
     if (heroCap && kur.heroCap) heroCap.innerHTML = kur.heroCap;
   }

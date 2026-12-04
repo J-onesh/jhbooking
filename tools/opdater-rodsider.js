@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEPLOY = path.join(ROOT, "nordlysco-deploy");
-const V = "20261130n";
+const V = "20261204a";
 
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DEPLOY, "assets/js/meta-artikler.js"), "utf8"), sandbox);
@@ -147,8 +147,8 @@ function upgradeScriptsAndTicker(html) {
   );
   html = html.replace(/href="assets\/css\/(styles|broadsheet)\.css(?:\?v=[^"]*)?"/g, `href="assets/css/$1.css?v=${V}"`);
   html = html.replace(
-    /src="assets\/js\/(kilder|samtykke|main|meta-artikler|articles-index|edition-data|edition-nav|emner|forside-prioritering|vaekst-config|vaekst)\.js(?:\?v=[^"]*)?"/g,
-    `src="assets/js/$1.js?v=${V}"`
+    /src="(\.\.\/)?assets\/js\/(kilder|samtykke|indhold-i18n|fraser-i18n|sprog-tillaeg|main|meta-artikler|articles-index|edition-data|edition-nav|emner|forside-prioritering|vaekst-config|vaekst|gspeech-aktiver|i18n|oversaet-krop)\.js(?:\?v=[^"]*)?"/g,
+    `src="$1assets/js/$2.js?v=${V}"`
   );
   /* Sørg for at edition-nav.js altid har data-cookieconsent="ignore", så swipe virker før cookie-valg */
   html = html.replace(
@@ -156,11 +156,11 @@ function upgradeScriptsAndTicker(html) {
     `<script data-cookieconsent="ignore"$1`
   );
 
-  /* Indsæt sprog-2026-11-30.js og sprog-mirakler-2026.js efter fraser-i18n.js og før i18n.js */
-  html = html.replace(/\n?<script[^>]*src="assets\/js\/sprog-(?:2026-11-30|mirakler-2026)\.js\?v=[^"]*"><\/script>/g, "");
+  /* Indsæt sprog-2026-11-30.js, sprog-mirakler-2026.js og sprog-2026-12-02.js efter fraser-i18n.js og før i18n.js */
+  html = html.replace(/\n?<script[^>]*src="assets\/js\/sprog-(?:2026-11-30|mirakler-2026|2026-12-02)\.js\?v=[^"]*"><\/script>/g, "");
   html = html.replace(
     /(<script[^>]*src="assets\/js\/fraser-i18n\.js\?v=[^"]*"><\/script>)/,
-    `$1\n<script charset="utf-8" data-cookieconsent="ignore" src="assets/js/sprog-2026-11-30.js?v=${V}"></script>\n<script charset="utf-8" data-cookieconsent="ignore" src="assets/js/sprog-mirakler-2026.js?v=${V}"></script>`
+    `$1\n<script charset="utf-8" data-cookieconsent="ignore" src="assets/js/sprog-2026-11-30.js?v=${V}"></script>\n<script charset="utf-8" data-cookieconsent="ignore" src="assets/js/sprog-mirakler-2026.js?v=${V}"></script>\n<script charset="utf-8" data-cookieconsent="ignore" src="assets/js/sprog-2026-12-02.js?v=${V}"></script>`
   );
 
   if (!html.includes("assets/js/vaekst.js")) {
