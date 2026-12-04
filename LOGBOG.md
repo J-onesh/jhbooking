@@ -125,7 +125,7 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   highjump 65 → 5.405 tegn, alles-lægehus → 12.123 tegn.
   RSS-opdatering (commit 27398d5): `<enclosure type="audio/mpeg">` tilføjet til
   alle 52 RSS-items med de faktiske filstørrelser fra `sizes.json`; de to ældste
-  enclosures fik opdateret længde (filerne wurde re-renderet). `lastBuildDate`
+  enclosures fik opdateret længde (filerne blev re-renderet). `lastBuildDate`
   sat til 4. dec. 2026 23:20 +0100. Deploy-run 47437743906 ✓, live rss.xml og
   highjump-siden verificeret.
   **Åbent punkt:** `cannabis-fra-borgen-til-gaden-thca-froe-2026` (4. dec.) har
