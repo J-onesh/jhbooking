@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "»Over 90 pct. risiko for, at det dræber os alle«: Nate Soares' varsel fra The Diary Of A CEO",
+    "cat": "Tech & AI · Reportage",
+    "url": "articles/nate-soares-90-pct-udryddelse-2026.html",
+    "tags": "nate soares miri steven bartlett diary of a ceo interview kunstig intelligens ai udryddelsesrisiko udryddelse 90 pct 6-18 måneder metr anthropic openai riemann navier-stokes millenniumproblemer selv-forbedring recursive self-improvement coxon hugging face amodei speed limit byrne sortimeret rapport varsel advarsel"
+  },
+  {
     "title": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",
     "cat": "Sport · Rekord",
     "url": "articles/jesper-hansen-superliga-rekord-2026.html",

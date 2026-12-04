@@ -6,6 +6,27 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/nate-soares-90-pct-udryddelse-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "»Over 90 pct. risiko for, at det dræber os alle«: Nate Soares' varsel fra The Diary Of A CEO",
+    "kategori": "Tech & AI · Reportage",
+    "dato": "2026-12-04",
+    "tid": "23:45",
+    "min": 12,
+    "billede": "soares-advarsel-2026/delekort-1200x630.jpg",
+    "alt": "Illustration (AI): en glødende amberfarvet eksponentialkurve der skyder op mod en klippekant i mørke-blå skyer",
+    "manchet": "I to timer og tre minutter fortalte MIRI-præsidenten Nate Soares Steven Bartlett, at han nu anslår chancen for menneskelig udryddelse over 90 pct., hvis AI-udviklingen ikke bremses — og at vinduet for at ændre kursen måske måles i måneder, ikke årtier. En gennemgang af varselet — og af hvad der kan dokumenteres bag det.",
+    "emner": [
+      "tech-ai",
+      "samfund",
+      "ai",
+      "sikkerhed",
+      "soares",
+      "metr",
+      "udryddelse"
+    ]
+  },
+  {
     "url": "articles/jesper-hansen-superliga-rekord-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "453 kampe og et clean sheet: Jesper Hansen slog Superliga-rekorden i Silkeborg",

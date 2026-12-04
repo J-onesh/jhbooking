@@ -382,6 +382,13 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "tech-ai": [
     {
+      "url": "articles/nate-soares-90-pct-udryddelse-2026.html",
+      "titel": "»Over 90 pct. risiko for, at det dræber os alle«: Nate Soares' varsel fra The Diary Of A CEO",
+      "dato": "2026-12-04",
+      "min": "12",
+      "kategori": "Tech & AI · Reportage"
+    },
+    {
       "url": "articles/jacob-haugaard-portraet-2026.html",
       "titel": "Englen bag tossen: Portræt af Jacob Haugaard",
       "dato": "2026-12-02",
