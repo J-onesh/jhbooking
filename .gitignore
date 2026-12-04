@@ -24,3 +24,7 @@ _old/
 
 # TTS-arbejdsmappe (midlertidige tekstdfiler og lydbidder)
 .audio-work/
+
+# python cache
+__pycache__/
+*.pyc
