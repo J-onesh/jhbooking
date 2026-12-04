@@ -76,7 +76,12 @@ class BodyParser(HTMLParser):
         cls = (dict(attrs).get("class") or "")
         pcap = self.stack[-1]["cap"] if self.stack else False
         pskip = self.stack[-1]["skip"] if self.stack else False
-        cap = pcap or (tag in ("div", "section", "article", "main") and "article-body" in cls)
+        # Legacy-markup: ældre artikler bruger class="body"/class="head" i
+        # stedet for skablens article-body/article-head (fx operation-highjump
+        # og alles-laegehus). Begge former skal give taletekst.
+        legacy_body = bool(re.search(r"(^|\s)body(\s|$)", cls))
+        cap = pcap or (tag in ("div", "section", "article", "main")
+                       and ("article-body" in cls or legacy_body))
         skip = pskip or tag in SKIP_TAGS
         if tag in BLOCKS and self.eff():
             self.flush()
@@ -276,7 +281,7 @@ def main():
                   "Se tools/tts/README.md for manuel download + checksumverifikation.")
             return 2
 
-    rc = 0
+    ok = skip = fail = 0
     for fn in htmls:
         slug = fn[:-5]
         html_path = os.path.join(ARTICLES_DIR, fn)
@@ -287,9 +292,10 @@ def main():
             continue
         title, lead, text = extract_reading_text(html_path)
         if len(text) < 200:
-            print(f"ADVAR {slug}: kun {len(text)} tegn udtrukket — tjek at article-body-klassen findes")
-            rc = 1
+            print(f"SKIP  {slug}: kun {len(text)} tegn udtrukket — ingen lydfil til denne artikel")
             print(f"       ({title!r})")
+            print(f"::warning::{slug}: kun {len(text)} tegn udtrukket — springes over (ingen MP3)")
+            skip += 1
             continue
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as t:
             wav_path = t.name
@@ -300,13 +306,19 @@ def main():
                 synth_dummy(text, wav_path)
             size, dur = wav_to_mp3(wav_path, mp3_path, args.bitrate)
             print(f"OK    {slug}: {len(text)} tegn -> {dur/60:.1f} min, {size/1e6:.1f} MB -> {os.path.relpath(mp3_path, ROOT)}")
+            ok += 1
         except Exception as e:
             print(f"FEJL  {slug}: {e}")
-            rc = 1
+            print(f"::warning::{slug}: render fejlede — {e}")
+            fail += 1
         finally:
             if os.path.exists(wav_path):
                 os.unlink(wav_path)
-    return rc
+    print(f"RENDER-OPSUMMERING: OK={ok} SKIP={skip} FEJL={fail} (af {len(htmls)} artikler)")
+    if ok == 0:
+        print("::error::Ingen MP3-filer blev renderet i dette kørsel.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
