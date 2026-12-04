@@ -91,6 +91,17 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  /* Oversættelse via sidens eksisterende fraser-ordbog (nordlysT), med
+     dansk fallback: når en ny sprogudgave (fx græsk) lanceres, tilføjes
+     nøglerne 'kaffepause-head'/'kaffepause-sub' i ordbogen, og overskriften
+     skifter af sig selv — uden kodeændring her. */
+  function T(key, fallback) {
+    return (window.nordlysT && window.nordlysT(key)) || fallback;
+  }
+
+  var HEAD_DA = "☕ Kaffepause";
+  var SUB_DA = "Fire sager fra andre udgiveres dækning — læst og udvalgt af redaktionen";
+
   function buildItem(it) {
     var src = '<span class="kb-src">| <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source) + "</a>";
     if (it.author) src += " · Af " + esc(it.author);
@@ -120,8 +131,8 @@
     aside.className = "kaffepause";
     aside.setAttribute("aria-label", "Kaffepause — udvalgte sager fra andre udgiveres dækning");
     var html =
-      '<p class="kb-head">☕ Kaffepause' +
-      '<span class="kb-sub">Fire sager fra andre udgiveres dækning — læst og udvalgt af redaktionen · opdateret ' + esc(OPPDATERET) + "</span></p>" +
+      '<p class="kb-head">' + esc(T("kaffepause-head", HEAD_DA)) +
+      '<span class="kb-sub">' + esc(T("kaffepause-sub", SUB_DA)) + " · opdateret " + esc(OPPDATERET) + "</span></p>" +
       '<ol class="kb-list">';
     for (var i = 0; i < ITEMS.length; i++) html += buildItem(ITEMS[i]);
     html += "</ol>";
@@ -131,6 +142,15 @@
     var anchor = body.querySelector(".kilder, .deep-references, [class*='kilder'], [class*='deep-ref']");
     if (anchor && anchor.parentNode === body) body.insertBefore(aside, anchor);
     else body.appendChild(aside);
+
+    /* Sprogskift: overskrift og undertekst tegnes på ny, så en ny sprogudgave
+     * får modulets navn på sit eget sprog uden kodeændring. */
+    document.addEventListener("nordlys:lang", function () {
+      var h = aside.querySelector(".kb-head");
+      var s = aside.querySelector(".kb-sub");
+      if (h && h.firstChild) h.firstChild.nodeValue = T("kaffepause-head", HEAD_DA);
+      if (s) s.textContent = T("kaffepause-sub", SUB_DA) + " · opdateret " + OPPDATERET;
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

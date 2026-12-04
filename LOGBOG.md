@@ -87,3 +87,22 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   redaktørens ønske («Det skal selvfølgelig hedde kaffepause»). Omdøbt i
   overskrift og aria-label; filnavn og CSS-klasser er uændret (kaffepause.js,
   .kaffepause/.kb-*), så ingen teknik berøres.
+- **4. dec. 2026 (sprogpolitik, vedr. redaktørens græske hypotetiske):**
+  Modulets navn følger læserens sprog, ikke lingua francaen — på en græsk
+  udgave ville overskriften være «Το διάλειμμα για καφέ»/«Καφето διάλειμμα»,
+  på det danske «Kaffepause». Engelske moduletiketter fravælges bevidst:
+  engelsk har global tyngde, men ikke tilhørsforhold; en engelsk etiket på en
+  dansk side læses som importeret gadget (GSpeech-følelsen). Teknisk er
+  overskrift og undertekst nu rutes via `nordlysT` med nøglerne
+  `kaffepause-head`/`kaffepause-sub` og dansk fallback, så en ny sprogudgave
+  får sit eget navn af sig selv (ordbogstilføjelse, ikke kodeændring).
+- **4. dec. 2026 (STÅENDE DEFAULT, efter redaktørens indvending):** Alle
+  læserrettede navne og etiketter på nordlysco.dk er **dansk som udgangspunkt**
+  — ikke engelsk. Fremmedsprogede etiketter kræver eksplicit ordre fra
+  redaktøren. I nye sprogudgaver hedder et modulets navn det pågældende sprog
+  via ordbogen (`nordlysT`), aldrig engelsk som standard. Baggrund: ved
+  modulets første udgivelse blev «Coffee break» beholdt for bogstaveligt at
+  tolke redaktørens «ønsker jeg det samme»; redaktøren gjorde indsigelse, og
+  indsigelsen er korrekt — reglen skulle have været dansk fra start. Logbogen
+  fører også denne indrømmelse, så fremtidige læsere af logbogen ser, at
+  defaulten kom først efter redaktionel korrektion.
