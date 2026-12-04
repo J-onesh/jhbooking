@@ -61,3 +61,25 @@ Kortlægningen er testet mod alle 46 kategorier i `edition-data.js`
   RSS-enclosures sat ind for de to første artikler.
 - **3. dec. 2026 (tidl.):** Iran-factcheck forberedt i chat (ikkekraftig viral
   påstand genbrugt fra marts 2026); venter på redaktørens redaktionelle bud.
+
+### 4. dec. 2026 — «Coffee break»: stille henvisning til andres udgivelser
+
+Redaktørens ønske: det format, som visse medier kalder «Coffee break» — et roligt,
+implicit indarbejdet udpluk af andres artikler — skal også findes på nordlysco.dk,
+men **med billede til hver sag** og **eventuelt forfatter** på den henviste artikel.
+
+| Valg | Beslutning | Hvorfor (på almindelig dansk) |
+|---|---|---|
+| Navn | **«☕ Coffee break»** beholdes uændret | Redaktøren ville have «det samme» som modellen; navnet er allerede anerkendt som format. |
+| Placering | I slutningen af brødteksten, **før kilder-blokken** | Stille og implicit: det afbryder ikke læsningen, og det ligger der, hvor læseren alligevel er ved at slutte. |
+| Billede pr. sag | Symbolsk **AI-illustration** med synlig kredit «Illustration (AI)» | Sidens egen konvention for AI-billeder; ingen hotlinking af andres fotos (ophavsret + skrøbelige links). Illustrationerne afbilder ingen personer eller begivenheder — de stemmer emnet an. |
+| Kildekrav | Dato + navngiven kilde + link på **hver** sag; forfatter kun når verificeret på kilens side | Redaktørens kildekriterium. Første udgave: Suzanne Leigh (BBC News) er eneste verificerede person; RSF, Press Gazette og HRANA er organisationsudgivelser og krediteres med navn. |
+| Vedligehold | Redaktionen (Arena på opdrag) opdaterer udvalget ved deploy; «opdateret»-linjen følger med | Et stille nyhedsudpluk må ikke ældes i fred — ellers bliver det genbrugt gammel nyhed, som udbyttet ellers screener imod. |
+| Teknik | `kaffepause.js` indlæses af `gspeech-aktiver.js` på alle artikelssider | Samme trick som lyd-afspilleren: én fælles fil = site-wide uden at redigere ~50 artikel-HTML-filer. |
+
+## Hændelser (fortsat)
+
+- **4. dec. 2026:** Coffee break-modulet deployet med første udgave: BBC's
+  uvildighedsvurdering (2. dec.), granatattentatet mod Caracol Radio i Cali
+  (2. dec.), Newsweeks indtjening (2. dec.) og Amir Maskanis arrestation
+  (1.–2. dec.). Alle fire kilder verificeret med link og dato før udgivelse.
