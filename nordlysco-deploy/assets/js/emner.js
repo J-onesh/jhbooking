@@ -42,6 +42,13 @@ window.NORDLYS_EMNER = [
 window.NORDLYS_EMNE_STOF = {
   "samfund": [
     {
+      "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
+      "titel": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Kronik · Samfund & Retsstat"
+    },
+    {
       "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
       "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
       "dato": "2026-11-30",
@@ -445,6 +452,13 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "kronik-debat": [
+    {
+      "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
+      "titel": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
+      "dato": "2026-11-30",
+      "min": "5",
+      "kategori": "Kronik · Samfund & Retsstat"
+    },
     {
       "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
       "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",

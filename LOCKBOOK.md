@@ -283,6 +283,10 @@ AI’en fungerer som redaktør og skribent for et moderne, seriøst dansk digita
    - Fulde 1:1 redaktionelle oversættelser på `da`/`sv`/`en`/`no` registreret i `assets/js/sprog-mirakler-2026.js`; samtlige feeds opdateret (`sitemap.xml`: `69` URL'er, `news-sitemap.xml`: `48`, `rss.xml`: `48`) og verificeret i `tools/stilguide-tjek.py` + `tools/mobil-browsertest.py`.
 6. **Forsidelayout — journalistik først (`?v=20261130m`):**
    - Forsidens tidligere top-banner (`.ad-slot.ad-leaderboard`, `data-forside-ad="top"`) er flyttet væk fra toppen af `<main>` og placeret nede under annonce nr. 2 (`data-forside-ad="midt"` nederst i hovedspalten efter *Klima & Energi*), så læseren altid mødes direkte af karrusellen (`#nl-karrusel-tvaers`) og hovedhistorie `#1` uden en reklame øverst på siden. Håndhæves maskinelt i `tools/mobil-browsertest.py`.
+7. **Ny kronik om cannabis fra Borgen til gaden (`?v=20261130n`, `49` artikler i alt):**
+   - `articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html` (`594 ord`, rubrik `12 ord`, manchet `43 ord / 3 sætninger`, `4` mellemrubrikker `<=4 ord`, maks. afsnit `54 ord` — `100 %` grøn i `tools/stilguide-tjek.py`).
+   - Dækker spændet fra Christiania 1971 og opgravningen af Pusher Street (6. april 2024) til den permanente medicinske cannabis-ordning pr. 1. januar 2026 (`Lov nr. 439`), afvisningen af Københavns forsøgsansøgninger, lovligheden af tørre cannabisfrø over for spiring (`BEK nr. 405 af 26. marts 2026`) samt hele THCA-kompleksiteten inkl. Rigsadvokatens omgørelse af `67` straffesager efter fejlagtig gaskromatografi-opvarmning.
+   - Illustreret med deklareret redaktionel fotomontage (`cannabis-2026/kvinde-ryger-i-bilen.jpg`) + `CC BY-SA 4.0`-foto fra Pusher Street (`cannabis-2026/pusher-street-opgravet-2024.jpg`, fotograf: Penguin) + `1200×630` OG-delekort samt fuld 1:1 4-sprogspakke (`da`/`sv`/`en`/`no`) i `sprog-mirakler-2026.js`.
 
 
 

@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   var KILDER = {
+    'assets/img/cannabis-2026/kvinde-ryger-i-bilen.jpg': 'Illustration / fotomontage: Nordlys & Co.',
+    'assets/img/cannabis-2026/pusher-street-opgravet-2024.jpg': 'Foto: Penguin · CC BY-SA 4.0',
     'assets/img/udland-nov-2026/fn-generalforsamling-new-york.jpg': 'Foto: DinoSoupCanada · CC BY-SA 4.0',
     'assets/img/udland-nov-2026/monusco-ebola-forsyninger-beni-drc.jpg': 'Foto: MONUSCO / Mamadou Alain Coulibaly · CC BY-SA 2.0',
     'assets/img/udland-nov-2026/palais-des-nations-fn-geneve.jpg': 'Foto: Yann Forget · CC BY-SA 3.0',

@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
+    "category": "Kronik · Samfund & Retsstat",
+    "date": "2026-11-30",
+    "author": "Jonas Håkansson",
+    "minutes": 5,
+    "image": "cannabis-2026/kvinde-ryger-i-bilen.jpg",
+    "alt": "Ældre kvinde med hovedtelefoner hviler armen på den åbne bilrude i en lyseblå klassisk bil med en tændt brun cigaret mellem fingrene",
+    "deck": "I over et halvt århundrede har Christiansborg og gaden trukket i hver sin retning om cannabis. Imens er dansk lovgivning endt i et kemisk kludetæppe af lovlige frø, THCA-gråzoner og 67 straffesager, der nu må gå om. Hvor står Danmark egentlig i dag?",
+    "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
+    "time": "23:15"
+  },
+  {
     "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
     "category": "Udland & Økonomi · Undersøgende",
     "date": "2026-11-30",

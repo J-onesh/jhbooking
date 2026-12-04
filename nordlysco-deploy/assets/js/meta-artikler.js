@@ -6,6 +6,22 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
+    "kategori": "Kronik · Samfund & Retsstat",
+    "dato": "2026-11-30",
+    "tid": "23:15",
+    "min": 5,
+    "billede": "cannabis-2026/kvinde-ryger-i-bilen.jpg",
+    "alt": "Ældre kvinde med hovedtelefoner hviler armen på den åbne bilrude i en lyseblå klassisk bil med en tændt brun cigaret mellem fingrene",
+    "manchet": "I over et halvt århundrede har Christiansborg og gaden trukket i hver sin retning om cannabis. Imens er dansk lovgivning endt i et kemisk kludetæppe af lovlige frø, THCA-gråzoner og 67 straffesager, der nu må gå om. Hvor står Danmark egentlig i dag?",
+    "emner": [
+      "samfund",
+      "kronik-debat"
+    ]
+  },
+  {
     "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",

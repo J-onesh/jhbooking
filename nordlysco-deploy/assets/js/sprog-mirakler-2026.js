@@ -198,6 +198,29 @@
         d: 'Fire millioner lekkede dokumenter fra verdens største bank viser hvordan Beijing systematisk har finansiert kinesiske vindgiganters inntog i Europa. I Danmark forklares motvinden i vindindustrien oftest med renter og råvarepriser — lånebøkene tegner et langt dypere bilde.',
         k: 'Utland & Næringsliv · Granskning'
       }
+    },
+
+    'cannabis-fra-borgen-til-gaden-thca-froe-2026': {
+      da: {
+        t: 'Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager',
+        d: 'I over et halvt århundrede har Christiansborg og gaden trukket i hver sin retning om cannabis. Imens er dansk lovgivning endt i et kemisk kludetæppe af lovlige frø, THCA-gråzoner og 67 straffesager, der nu må gå om. Hvor står Danmark egentlig i dag?',
+        k: 'Kronik · Samfund & Retsstat'
+      },
+      sv: {
+        t: 'Cannabis från Christiansborg till gatan: Lagliga frön, THCA och 67 omgjorda fall',
+        d: 'I över ett halvt sekel har Christiansborg och gatan dragit åt varsitt håll i cannabisfrågan. Samtidigt har dansk lagstiftning landat i ett kemiskt lapptäcke av lagliga frön, THCA-gråzoner och 67 brottmål som nu måste tas om. Var står Danmark i dag?',
+        k: 'Krönika · Samhälle & Rättsstat'
+      },
+      en: {
+        t: 'Cannabis from Parliament to the street: Legal seeds, THCA and 67 reopened cases',
+        d: 'For more than half a century, Denmark’s parliament and street life have pulled in opposite directions on cannabis. Meanwhile, Danish law has drifted into a chemical patchwork of legal seeds, THCA loopholes and 67 criminal cases now forced into retrial. Where does Denmark stand today?',
+        k: 'Column · Society & Rule of Law'
+      },
+      no: {
+        t: 'Cannabis fra Christiansborg til gaten: Lovlige frø, THCA og 67 omgjorte saker',
+        d: 'I over et halvt århundre har Christiansborg og gaten trukket i hver sin retning om cannabis. Samtidig har dansk lovgivning endt i et kjemisk lappeteppe av lovlige frø, THCA-gråsoner og 67 straffesaker som nå må gå om. Hvor står Danmark egentlig i dag?',
+        k: 'Kronikk · Samfunn & Rettsstat'
+      }
     }
   };
 
@@ -1094,6 +1117,111 @@
           '<p class="kilder"><strong>ICIJ — International Consortium of Investigative Journalists</strong> (4. november 2026): <em>How banking giant ICBC helped Chinese firms gain a foothold in Europe’s wind market</em> (inkl. uttalelser fra professor Victor Shih, UC San Diego, forsker Justin Ko, University of Macau, samt Christoph Zipf, WindEurope). · <strong>ICIJ Data Team</strong> (19. november 2026): <em>Anatomy of a Chinese loanbook</em> (basert på 4,8 mill. interne dokumenter fra ICBC London).</p>'
         ].join('\n')
       }
+    },
+
+    'cannabis-fra-borgen-til-gaden-thca-froe-2026': {
+      sv: {
+        heroAlt: 'Äldre kvinna med hörlurar vilar armen mot den nedvevade bilrutan i en ljusblå klassisk bil med en tänd brun cigarett mellan fingrarna',
+        heroCap: 'Ute i vardagen har cannabis i årtionden funnits över generationsgränserna, medan paragraferna på Christiansborg har slagit knut på både kemi och rättssäkerhet. Illustration baserad på privatfoton (fotomontage): Nordlys &amp; Co.',
+        bodyHtml: [
+          '<p><em>Krönika. Texten förenar dokumenterad lag- och rättsgenomgång med redaktionell utblick.</em></p>',
+          '<p>Det ryms ett halvt sekels dansk samtidshistoria i synen av en vuxen kvinna med hörlurar, armen vilande mot en nedvevad bilruta och en stilla glöd mellan fingrarna. Sedan Christianias födelse 1971 har cannabis levt sitt vardagsliv bland både unga och gråhåriga medborgare långt från utskottsrummen på Slotsholmen.</p>',
+          '<h2>Från Staden till Borgen</h2>',
+          '<p>Den 6 april 2024 grävdes gatstenarna på Pusher Street slutligen upp av christianiter och myndigheter tillsammans efter år av råa gängkonflikter. Men handeln försvann inte med gatstenarna; den flyttade in i krypterade meddelandetjänster, medan Tyskland samma vår gick motsatt väg och avkriminaliserade begränsat privat innehav och odlingsklubbar.</p>',
+          '<p>På Christiansborg spänner linjen år 2026 över en slående paradox. Med lag nr 439 röstade 101 folketingsledamöter för att göra ordningen med receptbelagd medicinsk cannabis permanent från den 1 januari 2026 för bland annat smärt-, MS- och cancerpatienter, trots att Dansk Selskab for Almen Medicin alltjämt efterlyser kliniska produktresuméer och bättre subventioner.</p>',
+          '<p>Samtidigt har skiftande regeringar blankt avvisat Köpenhamns kommuns upprepade önskemål om en statskontrollerad försöksordning för vuxna. Inrikes- och hälsominister Sophie Løhde (V) och justitieminister Peter Hummelgaard (S) hänvisar till Sundhedsstyrelsens varningar om ångest och psykoser samt Rigspolitiets bedömning att gängen bara skulle underbjuda en laglig marknad.</p>',
+          '<h2>Fröet på fönsterbrädan</h2>',
+          '<p>Mitt emellan hälsoargument och förbud uppstår emellertid ett juridiskt spegelkabinett som börjar redan vid själva växtens kärna. Enligt kungörelsen om euforiserande ämnen (BEK nr 405 av den 26 mars 2026) är isolerade hampa- och cannabisfrön uttryckligen undantagna från förbudslistan, eftersom fröet i sig inte innehåller euforiserande harts.</p>',
+          '<p>Varje dansk kan därför helt lagligt köpa, föra in och förvara även högpotenta cannabisfrön i en byrålåda utan tillstånd från Lægemiddelstyrelsen. Men i samma sekund som fröet läggs i fuktig jord på balkongen utan näringstillstånd för minst 0,3 hektar industrihampa under 0,2 procent THC förvandlas groningen till olaglig narkotikaframställning.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/cannabis-2026/pusher-street-opgravet-2024.jpg?v=20261130n" width="960" height="721" alt="Pusher Street på Christiania i april 2024 med uppgrävd gata, byggstängsel och en ommålad skylt där fotografering nu är tillåten">',
+          '<figcaption>Pusher Street på Christiania i april 2024 kort efter att gatan grävts upp och de gamla fotoförbudsskyltarna målats om med grön bock. Stängningen bröt upp de fasta haschbodarna men lämnade frågan om resten av marknaden öppen. Foto: Penguin / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<h2>När labbet tänder jointen</h2>',
+          '<p>Ännu snårigare blir juridiken när kemin rör sig från fröet till molekylen THCA, alltså tetrahydrocannabinolsyrans råform. Den färska, ouppvärmda cannabisplantan bildar nästan inget aktivt THC direkt, utan icke-euforiserande THCA. Först när växtmaterialet hettas upp vid rökning eller bakning spjälkas en syragrupp bort och omvandlar THCA till psykoaktivt THC.</p>',
+          '<p>Eftersom dansk rätt drar gränsen vid 0,2 procent aktivt THC växte en hel marknad av THCA-produkter fram i kiosker och nätbutiker. I ett svar till Folketingets hälsoutskott i februari 2025 uppgav departementet att Sundhedsstyrelsen letade efter en förbudsmodell, men när 61 nya ämnen förbjöds i mars 2026 stod THCA fortfarande utanför listan.</p>',
+          '<p>Kulmen skakade rättsväsendet den 18 december 2025, då Rigsadvokaten tvingades meddela Folketingets rättsutskott att hela 67 brottmål om cannabis måste tas om. Efter en friande dom i Vestre Landsret stod det klart att rättskemisternas gamla gaskromatografi värmde upp proverna under analysen och därmed själv förvandlade lagligt THCA till olagligt THC inne i apparaten.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort förklarat: Tre danska gråzoner 2026</h4>',
+          '<p><strong>1. Cannabisfrön:</strong> Lagliga att köpa, föra in och äga i torrt skick, men straffbara utan tillstånd i det ögonblick de gror.<br><strong>2. THCA:</strong> Rå syraform utan rus före upphettning; har utlöst både laglig kioskförsäljning och 67 omgjorda brottmål efter felaktig laboratorieuppvärmning.<br><strong>3. Medicinsk cannabis:</strong> Permanent på recept från den 1 januari 2026, men med körförbud för receptpatienter mot en bagatellgräns på 0,001 mg/kg för andra.</p>',
+          '</aside>',
+          '<h2>Mellan förbud och försök</h2>',
+          '<p>På Christiansborg står fronterna fortsatt skarpa. Partier som Liberal Alliance, SF, Radikale Venstre, Enhedslisten och Alternativet pekar tillsammans med Köpenhamns stadshus på att femtio års förbud varken har dämpat konsumtionen eller skapat kontroll över styrka och kemi, utan i stället gött svarta kassor och oreglerade ersättningsämnen.</p>',
+          '<p>Mot dem står Socialdemokratiet, Venstre, Moderaterne, Konservative, Danmarksdemokraterne och Dansk Folkeparti fast vid att en statlig grönstämpling kan sända en farlig signal till unga hjärnor under utveckling och bara pressa organiserade kriminella mot grövre brottslighet. Båda invändningarna rymmer reella dilemman som ingen seriös debatt kan vifta bort.</p>',
+          '<p>Men oavsett om en kommande folketingsmajoritet väljer stramare total-THC-gränser eller tidsbegränsade försök efter europeisk förebild tål rättsstaten inte dagens lapptäcke. Medborgarna har rätt till en lag där rätt och fel inte avgörs av en droppe vatten på ett lagligt frö eller värmegraden i polisens eget provrör.</p>',
+          '<hr>',
+          '<h2>Källor och dokumentation</h2>',
+          '<p class="kilder"><strong>Indenrigs- og Sundhedsministeriet / Retsinformation</strong> (26 mars 2026): <em>Bekendtgørelse nr. 405 om euforiserende stoffer</em> (§ 1, stk. 3, nr. 7, § 4 samt bilaga 1 om 0,2 procents THC-gräns och undantag för isolerade hampafrön). · <strong>Folketinget</strong> (24 april 2025): <em>Lovforslag nr. L 135 (Lov nr. 439 af 6. maj 2025)</em> om permanent ordning för medicinsk cannabis fr.o.m. 1 januari 2026 samt remissvar från DSAM, Kræftens Bekæmpelse och Danske Patienter. · <strong>Folketingets Sundhedsudvalg</strong> (11 februari 2025): <em>SUU alm. del, svar på spørgsmål 201</em> om Sundhedsstyrelsens arbete kring THCA. · <strong>Rigsadvokaten / Folketingets Retsudvalg / DR Nyheder</strong> (18 december 2025 &amp; 6 januari 2026): Genomgång av 67 cannabismål efter Vestre Landsrets underkännande av gaskromatografianalyser samt <em>REU alm. del, spørgsmål 271</em>. · <strong>Lægemiddelstyrelsen &amp; TV 2</strong> (2023–2026): Vägledning om medicinsk cannabis samt regeringens avslag på Köpenhamns kommuns försöksansökan.</p>'
+        ].join('\n')
+      },
+      en: {
+        heroAlt: 'Older woman wearing headphones resting her arm on the rolled-down window of a classic light-blue car with a lit brown cigarette between her fingers',
+        heroCap: 'In everyday Denmark, cannabis has quietly crossed generations for decades, while parliamentary statutes have tied chemistry and legal certainty in knots. Illustration based on private photographs (photomontage): Nordlys &amp; Co.',
+        bodyHtml: [
+          '<p><em>Column. Combining documented statutory and judicial records with editorial analysis.</em></p>',
+          '<p>Half a century of contemporary Danish history sits in the image of a grown woman in headphones, resting her arm on a rolled-down car window with a quiet ember between her fingers. Since Christiania emerged in 1971, cannabis has lived an unhurried everyday life among young and grey-haired Danes alike, far from the committee rooms of Christiansborg Palace.</p>',
+          '<h2>From Pusher Street to Parliament</h2>',
+          '<p>On 6 April 2024, residents and authorities finally dug up the cobblestones of Pusher Street together after years of brutal gang shootings. Yet the trade did not vanish beneath the gravel; it migrated onto encrypted messaging apps, even as neighbouring Germany moved the opposite way that very spring by decriminalising limited possession and non-profit cannabis clubs.</p>',
+          '<p>Inside Denmark’s parliament, 2026 policy straddles a striking contradiction. Under Act No. 439, 101 MPs voted to make prescription medical cannabis permanent from 1 January 2026 for patients with neuropathic pain, multiple sclerosis or cancer side-effects, even as the Danish College of General Practitioners still points to missing clinical product summaries and capped subsidies.</p>',
+          '<p>At the same time, successive governments have flatly rejected Copenhagen Municipality’s repeated bids for a state-supervised adult trial scheme. Health Minister Sophie Løhde and Justice Minister Peter Hummelgaard cite National Board of Health warnings on anxiety and psychosis alongside National Police assessments that criminal gangs would simply undercut legal prices.</p>',
+          '<h2>The seed on the windowsill</h2>',
+          '<p>Caught between public-health caution and criminal prohibition sits a legal hall of mirrors that begins inside the seed itself. Under Denmark’s Executive Order on Euphoriant Substances (Order No. 405 of 26 March 2026), isolated hemp and cannabis seeds are expressly exempt from the schedules because the dry seed contains no psychoactive resin.</p>',
+          '<p>Any citizen in Denmark may therefore legally purchase, import and keep even high-potency cannabis seeds in a kitchen drawer without a Danish Medicines Agency permit. Yet the exact instant that same seed touches damp soil on a balcony without a commercial licence for at least 0.3 hectares of low-THC hemp, germination turns it into unlawful narcotics production.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/cannabis-2026/pusher-street-opgravet-2024.jpg?v=20261130n" width="960" height="721" alt="Pusher Street in Christiania in April 2024 with dug-up cobblestones, fencing and a former no-photo sign repainted with a green tick">',
+          '<figcaption>Pusher Street in Copenhagen’s Christiania in April 2024 shortly after residents dug up the street and painted green checkmarks over the pushers’ old no-photo signs. Closing the stalls ended open booth sales while leaving the wider market unresolved. Photo: Penguin / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<h2>When the crime lab lights it</h2>',
+          '<p>The law grows stranger still when chemistry moves from seeds to THCA, or tetrahydrocannabinolic acid. Fresh, unheated cannabis plants barely synthesise psychoactive THC directly; instead they produce non-intoxicating THCA. Only when heat from a flame or oven triggers decarboxylation does THCA shed an acid group and turn into intoxicating delta-9-THC.</p>',
+          '<p>Because Danish law sets its threshold at 0.2 per cent active THC, an entire grey-zone market of THCA flower and edibles bloomed across kiosks and webshops. In February 2025 the Ministry told Parliament’s Health Committee that regulators were studying how to ban THCA effectively, yet when 61 new substances were scheduled in March 2026, THCA remained unlisted.</p>',
+          '<p>The absurdity peaked on 18 December 2025, when the Director of Public Prosecutions informed Parliament’s Legal Affairs Committee that 67 criminal cannabis cases had to be reopened or appealed. Following a High Court acquittal, forensic chemists confirmed that older gas-chromatography tests heated samples inside the instrument, turning legal THCA into illegal THC in the state’s own lab.</p>',
+          '<aside class="faktaboks">',
+          '<h4>At a glance: Three Danish grey zones in 2026</h4>',
+          '<p><strong>1. Cannabis seeds:</strong> Legal to buy, import and own while dry, yet a criminal offence without a licence the moment they sprout.<br><strong>2. THCA:</strong> Non-intoxicating raw acid until heated; spawned both legal kiosk sales and 67 reopened criminal cases after lab-heating errors.<br><strong>3. Medical cannabis:</strong> Permanent by prescription since 1 January 2026, yet prescription patients face a strict driving ban while non-prescription drivers face a 0.001 mg/kg blood threshold.</p>',
+          '</aside>',
+          '<h2>Between prohibition and reform</h2>',
+          '<p>Across the chamber at Christiansborg, battle lines remain sharp. Liberal Alliance, the Socialist People’s Party, the Social Liberals, the Red-Green Alliance and The Alternative join Copenhagen City Hall in arguing that fifty years of prohibition have curbed neither demand nor potency, funnelling billions to gangs and unregulated chemical workarounds instead.</p>',
+          '<p>Facing them, the Social Democrats, Liberals, Moderates, Conservatives, Denmark Democrats and Danish People’s Party maintain that state legalisation risks normalising a drug harmful to developing adolescent brains while pushing gangs into harder crime. Both sides raise serious public-interest concerns that deserve honest scrutiny rather than slogans.</p>',
+          '<p>Yet whether a future parliamentary majority opts for tighter total-THC rules or regulated European-style trials, the rule of law cannot rest on today’s chemical lottery. Citizens deserve statutes where guilt and innocence never hinge on a drop of water on a legal seed or the oven temperature inside a police laboratory.</p>',
+          '<hr>',
+          '<h2>Sources and documentation</h2>',
+          '<p class="kilder"><strong>Ministry of the Interior and Health / Retsinformation</strong> (26 March 2026): <em>Executive Order No. 405 on Euphoriant Substances</em> (§ 1(3)(7), § 4 and Annex 1 on the 0.2% THC threshold and isolated hemp-seed exemption). · <strong>Danish Parliament (Folketinget)</strong> (24 April 2025): <em>Bill L 135 (Act No. 439 of 6 May 2025)</em> making the medical cannabis scheme permanent from 1 January 2026, plus consultation responses from DSAM, the Danish Cancer Society and Danish Patients. · <strong>Parliamentary Health Committee</strong> (11 February 2025): <em>SUU General Part, Answer to Question 201</em> on regulatory options for THCA. · <strong>Director of Public Prosecutions / Legal Affairs Committee / DR News</strong> (18 December 2025 &amp; 6 January 2026): Review of 67 criminal cannabis cases following the Western High Court’s rejection of gas-chromatography THC evidence and <em>REU Question 271</em>. · <strong>Danish Medicines Agency &amp; TV 2</strong> (2023–2026): Medical cannabis guidance and government rejection of Copenhagen Municipality’s trial proposal.</p>'
+        ].join('\n')
+      },
+      no: {
+        heroAlt: 'Eldre kvinne med hodetelefoner hviler armen på det nedrullede bilvinduet i en lyseblå klassisk bil med en tent brun sigarett mellom fingrene',
+        heroCap: 'Ute i hverdagen har cannabis i tiår vært en stille del av livet på tvers av generasjoner, mens paragrafene på Christiansborg har slått knute på både kjemi og rettssikkerhet. Illustrasjon basert på privatbilder (fotomontasje): Nordlys &amp; Co.',
+        bodyHtml: [
+          '<p><em>Kronikk. Teksten kombinerer dokumentert lov- og rettsgennomgang med redaksjonell perspektivering.</em></p>',
+          '<p>Det ligger et halvt århundres dansk samtidshistorie i synet av en voksen kvinne med hodetelefoner, armen hvilende på et nedrullet bilvindu og en rolig glød mellom fingrene. Siden Christianias fødsel i 1971 har cannabis levd sitt uforstyrrede hverdagsliv blant både unge og gråhårede borgere langt unna komitérommene på Slotsholmen.</p>',
+          '<h2>Fra Staden til Borgen</h2>',
+          '<p>Den 6. april 2024 ble brosteinene i Pusher Street endelig gravd opp av christianitter og myndigheter i fellesskap etter år med rå gjengkonflikter. Men handelen forsvant ikke med brosteinene; den flyttet inn på krypterte meldingstjenester, mens Tyskland samme vår gikk motsatt vei og avkriminaliserte begrenset privat besittelse og dyrkingsklubber.</p>',
+          '<p>På Christiansborg spenner linjen i 2026 over et påfallende paradoks. Med lov nr. 439 vedtok 101 folketingsmedlemmer å gjøre ordningen med reseptpliktig medisinsk cannabis permanent fra 1. januar 2026 for blant annet smerte-, MS- og kreftpasienter, selv om Dansk Selskab for Almen Medicin fortsatt etterlyser kliniske preparatomtaler og bedre refusjon.</p>',
+          '<p>Samtidig har skiftende regjeringer blankt avvist Københavns kommunes gjentatte ønsker om en statskontrollert prøveordning for voksne. Innenriks- og helseminister Sophie Løhde (V) og justisminister Peter Hummelgaard (S) viser til Sundhedsstyrelsens advarsler om angst og psykoser samt Rigspolitiets vurdering av at gjengene bare vil underby et lovlig marked.</p>',
+          '<h2>Frøet i vinduskarmen</h2>',
+          '<p>Midt mellom helseargumenter og forbud oppstår imidlertid et juridisk speilkabinett som begynner allerede ved selve plantens kjerne. Etter forskriften om euforiserende stoffer (BEK nr. 405 av 26. mars 2026) er isolerte hamp- og cannabisfrø uttrykkelig unntatt fra forbudslisten, fordi selve frøet ikke inneholder euforiserende harpiks.</p>',
+          '<p>Enhver danske kan derfor fullt lovlig kjøpe, innføre og oppbevare selv høypotente cannabisfrø i en skuff uten sertifikat fra Lægemiddelstyrelsen. Men i det sekund det samme frøet legges i fuktig jord på balkongen uten næringstillatelse på minst 0,3 hektar industrihamp under 0,2 prosent THC, forvandles spiringen til ulovlig narkotikafremstilling.</p>',
+          '<figure class="inline-fig">',
+          '<img src="../assets/img/cannabis-2026/pusher-street-opgravet-2024.jpg?v=20261130n" width="960" height="721" alt="Pusher Street på Christiania i april 2024 med oppgravd gate, byggegjerde og et endret skilt der fotografering nå er tillatt">',
+          '<figcaption>Pusher Street på Christiania i april 2024 kort tid etter at gaten ble gravd opp og de gamle fotoforbudsskiltene malt om med grønn hake. Stengningen brøt opp de faste hasjbodene, men lot spørsmålet om resten av markedet stå åpent. Foto: Penguin / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>.</figcaption>',
+          '</figure>',
+          '<h2>Når laboratoriet tenner jointen</h2>',
+          '<p>Enda mer innfløkt blir jussen når kjemien beveger seg fra frøet til molekylet THCA, altså tetrahydrocannabinolsyre. Den friske, uoppvarmede cannabisplanten danner nesten ikke aktivt THC direkte, men derimot ikke-euforiserende THCA. Først når plantematerialet varmes opp ved røyking eller baking, spaltes en syregruppe av og omdanner THCA til psykoaktivt THC.</p>',
+          '<p>Fordi dansk rett setter grensen ved 0,2 prosent aktivt THC, vokste et helt marked av THCA-produkter frem i kiosker og nettbutikker. I et svar til Folketingets helsekomité i februar 2025 opplyste departementet at Sundhedsstyrelsen lette etter en forbudsmodell, men da 61 nye stoffer ble forbudt i mars 2026, sto THCA fortsatt utenfor listen.</p>',
+          '<p>Kulminasjonen rammet rettsvesenet den 18. desember 2025, da Rigsadvokaten måtte meddele Folketingets rettsutvalg at hele 67 straffesaker om cannabis må gå om. Etter en frifinnelse i Vestre Landsret viste det seg at rettskjemikernes gamle gasskromatografi varmet opp prøvene under testen og dermed selv forvandlet lovlig THCA til ulovlig THC inne i maskinen.</p>',
+          '<aside class="faktaboks">',
+          '<h4>Kort fortalt: Tre danske gråsoner i 2026</h4>',
+          '<p><strong>1. Cannabisfrø:</strong> Lovlige å kjøpe, innføre og eie i tørr tilstand, men straffbare uten tillatelse i det øyeblikket de spirer.<br><strong>2. THCA:</strong> Rå syreform uten rus før oppvarming; har utløst både lovlig kiosksalg og 67 omgjorte straffesaker etter feilaktig laboratorieoppvarming.<br><strong>3. Medisinsk cannabis:</strong> Permanent på resept fra 1. januar 2026, men med kjøreforbud for reseptpasienter mot en 0,001 mg/kg bagatellgrense for andre.</p>',
+          '</aside>',
+          '<h2>Mellom forbud og forsøk</h2>',
+          '<p>På Christiansborg står frontene fortsatt skarpt. Partier som Liberal Alliance, SF, Radikale Venstre, Enhedslisten og Alternativet peker sammen med Københavns rådhus på at femti års forbud verken har dempet forbruket eller skapt kontroll med styrke og kjemi, men i stedet foret svarte kasser og uregulerte erstatningsstoffer.</p>',
+          '<p>Overfor dem fastholder Socialdemokratiet, Venstre, Moderaterne, Konservative, Danmarksdemokraterne og Dansk Folkeparti at et statlig klarsignal kan sende et farlig signal til unge hjerner i utvikling og bare skyve organiserte kriminelle over i hardere kriminalitet. Begge bekymringer rommer reelle dilemmaer som ingen seriøs debatt kan avfeie med et skuldertrekk.</p>',
+          '<p>Men uansett om et kommende folketingsflertall velger strammere total-THC-grenser eller tidsbegrensede forsøk etter europeisk forbilde, tåler rettsstaten ikke dagens lappeteppe. Borgerne har krav på en lov der rett og galt ikke avgjøres av en dråpe vann på et lovlig frø eller varmegraden i politiets eget reagensglass.</p>',
+          '<hr>',
+          '<h2>Kilder og dokumentasjon</h2>',
+          '<p class="kilder"><strong>Indenrigs- og Sundhedsministeriet / Retsinformation</strong> (26. mars 2026): <em>Bekendtgørelse nr. 405 om euforiserende stoffer</em> (§ 1, stk. 3, nr. 7, § 4 samt vedlegg 1 om 0,2 prosent THC-grense og unntak for isolerte hampfrø). · <strong>Folketinget</strong> (24. april 2025): <em>Lovforslag nr. L 135 (Lov nr. 439 af 6. maj 2025)</em> om permanent ordning med medisinsk cannabis fra 1. januar 2026 samt høringssvar fra DSAM, Kræftens Bekæmpelse og Danske Patienter. · <strong>Folketingets Sundhedsudvalg</strong> (11. februar 2025): <em>SUU alm. del, svar på spørgsmål 201</em> om Sundhedsstyrelsens arbeid med regulering av THCA. · <strong>Rigsadvokaten / Folketingets Retsudvalg / DR Nyheder</strong> (18. desember 2025 &amp; 6. januar 2026): Gjennomgang av 67 cannabissaker etter Vestre Landsrets tilsidesettelse av gasskromatografi-analyser samt <em>REU alm. del, spørgsmål 271</em>. · <strong>Lægemiddelstyrelsen &amp; TV 2</strong> (2023–2026): Veiledning om medisinsk cannabis samt regjeringens avslag på Københavns kommunes søknad om prøveordning.</p>'
+        ].join('\n')
+      }
     }
   };
 
@@ -1121,6 +1249,8 @@
       'Solstrålehistorien': ['Solskenshistorien', 'Daily Bright Spot', 'Solskinnshistorien'],
       'Udland & Mirakler': ['Utrikes & Mirakel', 'World & Miracles', 'Utland & Mirakler'],
       'Samfund & Demokrati': ['Samhälle & Demokrati', 'Society & Democracy', 'Samfunn & Demokrati'],
+      'Samfund & Retsstat': ['Samhälle & Rättsstat', 'Society & Rule of Law', 'Samfunn & Rettsstat'],
+      'Kronik': ['Krönika', 'Column', 'Kronikk'],
       'Udland & Økonomi': ['Utrikes & Ekonomi', 'World & Economy', 'Utland & Økonomi'],
       'Udland & Sundhed': ['Utrikes & Hälsa', 'World & Health', 'Utland & Helse'],
       'Udland & Sikkerhed': ['Utrikes & Säkerhet', 'World & Security', 'Utland & Sikkerhet'],

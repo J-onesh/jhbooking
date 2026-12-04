@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Cannabis fra Borgen til gaden: Lovlige frø, THCA og 67 omgjorte sager",
+    "cat": "Kronik · Samfund & Retsstat",
+    "url": "articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html",
+    "tags": "cannabis legalisering afkriminalisering thca thc-a thc cannabisfroe hampefroe froe spiring borgen christiansborg folketinget pusher street christiania medicinsk cannabis laegemiddelstyrelsen sundhedsstyrelsen rigsadvokaten 67 straffesager gaskromatografi retssikkerhed kronik samfund retsstat"
+  },
+  {
     "title": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
     "cat": "Udland & Økonomi · Undersøgende",
     "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",

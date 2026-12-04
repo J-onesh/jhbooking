@@ -215,5 +215,22 @@ Alle otte fotografier er verificeret med åben licens på Wikimedia Commons elle
 9. **`skat-delekort-1200x630.jpg`, `ebola-delekort-1200x630.jpg`, `geneve-delekort-1200x630.jpg`, `vind-delekort-1200x630.jpg`** (`1200×630` Open Graph / SoMe-delekort)
    - Proportionalt beskårne udsnit af de respektive hero-fotografier med indlejret fotograf- og licenskredit direkte på hvert kort.
 
+---
+
+## Nye billeder i `assets/img/cannabis-2026/` (30. nov. 2026)
+
+1. **`kvinde-ryger-i-bilen.jpg`** (`1440×861`, ubeskåret bredformat) — Hero i `articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html`
+   - **Oprindelse:** Redaktionel fotomontage baseret på to privatfotos leveret af redaktionen (tydeligt deklareret som fotomontage i billedtekst og Open Graph-delekort).
+   - **Kredit:** Illustration / fotomontage: Nordlys & Co.
+2. **`pusher-street-opgravet-2024.jpg`** (`960×721`, uforvrænget 4:3) — Inline-figur i `articles/cannabis-fra-borgen-til-gaden-thca-froe-2026.html`
+   - **Originalfil:** `File:Christiania_Pusher_Street_April_2024_Photo_Allowed.jpg`
+   - **Kilde:** https://commons.wikimedia.org/wiki/File:Christiania_Pusher_Street_April_2024_Photo_Allowed.jpg
+   - **Fotograf:** Penguin
+   - **Optagedato:** 27. april 2024
+   - **Licens:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`)
+3. **`delekort-1200x630.jpg`** (`1200×630` Open Graph / SoMe-delekort)
+   - Baseret på `kvinde-ryger-i-bilen.jpg` med tydelig deklarering (`Privatfoto / fotomontage: Nordlys & Co.`).
+
+
 
 

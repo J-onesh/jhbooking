@@ -694,8 +694,9 @@ def main():
         if not gfm_desk["mastVisible"] or not gfm_desk["secVisible"] or gfm_desk["scrollWidth"] > gfm_desk["innerWidth"] + 1:
             fejl.append(f"GoFundMe-knapper fejlede på desktop: {gfm_desk}")
 
-        # 8. De 4 nye internationale artikler (30. nov. 2026): mobil-layout, 0 billedforvrængning og 4-sprog-paritet
+        # 8. De nye artikler (30. nov. 2026): mobil-layout, 0 billedforvrængning og 4-sprog-paritet
         nye_udland = [
+            ("cannabis-kronik", "cannabis-fra-borgen-til-gaden-thca-froe-2026.html"),
             ("fn-skat", "fn-skattekonvention-394-mia-dollar-2026.html"),
             ("dr-congo-ebola", "dr-congo-glemte-ebola-katastrofe-2026.html"),
             ("geneve-vaaben", "geneve-autonome-vaaben-draeberrobotter-2026.html"),

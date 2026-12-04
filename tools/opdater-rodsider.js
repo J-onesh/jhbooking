@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEPLOY = path.join(ROOT, "nordlysco-deploy");
-const V = "20261130m";
+const V = "20261130n";
 
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DEPLOY, "assets/js/meta-artikler.js"), "utf8"), sandbox);
