@@ -99,7 +99,7 @@
     var slug = m[1];
     var format = vaergtFormat();
 
-    /* Coffee break-modulet bor i kaffepause.js og indlæses herfra, så alle
+    /* Kaffepause-modulet bor i kaffepause.js og indlæses herfra, så alle
      * artikelssider får det uden at noget artikel-html skal redigeres. */
     var kb = document.createElement("script");
     kb.src = "../assets/js/kaffepause.js?v=20261204a";

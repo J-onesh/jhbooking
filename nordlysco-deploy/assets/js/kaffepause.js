@@ -1,6 +1,6 @@
 /*!
  * kaffepause.js — Nordlys & Co.
- * "Coffee break"-modulet: et stille, implicit udpluk af sager fra ANDRE
+ * "Kaffepause"-modulet: et stille, implicit udpluk af sager fra ANDRE
  * udgiveres dækning, indarbejdet i slutningen af hvert artikelopslag
  * (før kilder-blokken), så læseren møder det som en rolig redaktionel
  * henvisning og ikke som reklame.
@@ -118,9 +118,9 @@
 
     var aside = document.createElement("aside");
     aside.className = "kaffepause";
-    aside.setAttribute("aria-label", "Coffee break — udvalgte sager fra andre udgiveres dækning");
+    aside.setAttribute("aria-label", "Kaffepause — udvalgte sager fra andre udgiveres dækning");
     var html =
-      '<p class="kb-head">☕ Coffee break' +
+      '<p class="kb-head">☕ Kaffepause' +
       '<span class="kb-sub">Fire sager fra andre udgiveres dækning — læst og udvalgt af redaktionen · opdateret ' + esc(OPPDATERET) + "</span></p>" +
       '<ol class="kb-list">';
     for (var i = 0; i < ITEMS.length; i++) html += buildItem(ITEMS[i]);

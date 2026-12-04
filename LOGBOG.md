@@ -70,7 +70,7 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
 
 | Valg | Beslutning | Hvorfor (på almindelig dansk) |
 |---|---|---|
-| Navn | **«☕ Coffee break»** beholdes uændret | Redaktøren ville have «det samme» som modellen; navnet er allerede anerkendt som format. |
+| Navn | **«☕ Kaffepause»** (oprindeligt «Coffee break»; omdøbt af redaktøren 4. dec.) | Redaktøren ville have «det samme» som modellen; det danske navn er valgt af redaktøren selv. |
 | Placering | I slutningen af brødteksten, **før kilder-blokken** | Stille og implicit: det afbryder ikke læsningen, og det ligger der, hvor læseren alligevel er ved at slutte. |
 | Billede pr. sag | Symbolsk **AI-illustration** med synlig kredit «Illustration (AI)» | Sidens egen konvention for AI-billeder; ingen hotlinking af andres fotos (ophavsret + skrøbelige links). Illustrationerne afbilder ingen personer eller begivenheder — de stemmer emnet an. |
 | Kildekrav | Dato + navngiven kilde + link på **hver** sag; forfatter kun når verificeret på kilens side | Redaktørens kildekriterium. Første udgave: Suzanne Leigh (BBC News) er eneste verificerede person; RSF, Press Gazette og HRANA er organisationsudgivelser og krediteres med navn. |
@@ -83,3 +83,7 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   uvildighedsvurdering (2. dec.), granatattentatet mod Caracol Radio i Cali
   (2. dec.), Newsweeks indtjening (2. dec.) og Amir Maskanis arrestation
   (1.–2. dec.). Alle fire kilder verificeret med link og dato før udgivelse.
+- **4. dec. 2026 (senere):** Modulet omdøbt til **«☕ Kaffepause»** efter
+  redaktørens ønske («Det skal selvfølgelig hedde kaffepause»). Omdøbt i
+  overskrift og aria-label; filnavn og CSS-klasser er uændret (kaffepause.js,
+  .kaffepause/.kb-*), så ingen teknik berøres.
