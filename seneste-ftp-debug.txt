@@ -1,0 +1,993 @@
+=== curl-revision-err.txt ===
+
+=== revision/server-revision-2026-12-05_0013.txt ===
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 .
+drwxr-xr-x   7 nordlysco.dk nordlysco.dk     4096 Nov 13 07:45 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3849 Nov 27 20:29 .ftp-deploy-sync-state.json
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     6486 Dec  4 05:29 .htaccess
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 13:05 .well-known
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    15720 Dec  3 00:02 404.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    31752 Dec  4 05:29 LOCKBOOK.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    10460 Dec  3 00:02 LOGBOG.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8718 Nov 18 03:09 REDESIGN-NOTES.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2918 Nov 17 23:32 SÅDAN-LÆGGER-DU-DET-OP.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    14324 Nov 11 02:27 UPLOAD.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5125 Nov 17 23:32 _korrektur.py
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    17920 Dec  4 05:30 about.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk       59 Dec  4 05:30 ads.txt
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    21469 Dec  3 00:03 advertise.html
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  1 14:37 api
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 23:49 articles
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 assets
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      497 Dec  3 00:02 avis.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23469 Dec  4 05:29 bio.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    17488 Dec  4 05:29 contact.html
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 06:01 data
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    21048 Dec  3 00:02 emne-erhverv.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23174 Dec  3 00:03 emne-historie.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    18152 Dec  4 05:30 emne-klima-energi.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    18990 Dec  4 05:29 emne-kronik-debat.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    33769 Dec  4 05:26 emne-samfund.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23475 Dec  3 00:02 emne-tech-ai.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27291 Dec  4 05:29 emne-udland.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5750 Nov 19 12:19 favicon.ico
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23332 Dec  3 00:03 forum.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    21801 Nov 25 22:58 funktionel-ai.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4598 Nov 23 00:47 funktionel-ai.txt
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39383 Dec  4 05:29 index.html
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 lyd
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26995 Dec  4 05:29 news-sitemap.xml
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    20688 Dec  3 00:03 newsletter.html
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 10:59 nyhedsbrev
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    19051 Dec  4 05:26 privacy.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3250 Nov 17 23:33 publiceringsnoter.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    37069 Nov 25 22:58 research-notat-alles-laegehus.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27506 Nov 17 23:33 research-notat-alles-laegehus.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      389 Dec  4 05:29 robots.txt
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    58023 Dec  4 23:49 rss.xml
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      549 Nov 19 12:20 site.webmanifest
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27903 Dec  4 23:49 sitemap.xml
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    19433 Dec  3 00:02 standards.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25021 Dec  4 05:26 stoet.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    16778 Nov 25 22:58 terms.html
+
+.well-known:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 13:05 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      261 Nov 11 13:05 security.txt
+
+api:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  1 14:37 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      504 Dec  4 05:30 .htaccess
+drwxr-x---   2 nordlysco.dk nordlysco.dk     4096 Dec  1 14:37 _tips_lager
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4539 Dec  4 05:30 forside-maskine.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    18857 Nov 13 04:26 forum-seed-data.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    50521 Nov 13 08:18 forum.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     7639 Dec  4 05:29 tip-os.php
+
+api/_tips_lager:
+drwxr-x---   2 nordlysco.dk nordlysco.dk     4096 Dec  1 14:37 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  1 14:37 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      154 Dec  1 14:37 .htaccess
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      189 Dec  1 14:37 indkomne-tips.jsonl
+-rw-r--r--   1 nordlysco.dk nordlysco.dk       37 Dec  1 14:37 rate-limit.json
+
+articles:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 23:49 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    28822 Dec  4 23:49 54-timer-under-ruinerne-karachi-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26621 Dec  4 23:49 agentic-ai-danish-back-office.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    44619 Dec  4 23:50 ai-ude-af-kontrol-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    29068 Dec  4 23:50 alle-fortjener-en-god-jul-horsens-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    38250 Dec  4 23:49 alles-laegehus-lagemangel-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    35570 Dec  4 23:49 amoc-atlantisk-stroem-chicago-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26770 Dec  4 23:50 bag-pigtraaden-gaza-whistleblowere-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    24636 Dec  4 23:49 bill-burr-ai-topchef-solstraale-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    28816 Dec  4 23:49 cannabis-fra-borgen-til-gaden-thca-froe-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    84817 Dec  4 23:50 crop-circles-409-cirkler.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    60344 Dec  4 23:49 de-hundrede-knapper-ai-risiko.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    34704 Dec  4 23:49 debat-voldsoffer-erstatningssystemet-svigter.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    44324 Dec  4 23:49 dobbeltspalten-nobelpris-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27328 Dec  4 23:49 dr-congo-glemte-ebola-katastrofe-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25534 Dec  4 23:49 editorial-disclose-machines.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26660 Dec  4 23:49 eu-ai-act-plain-language.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    30513 Dec  4 23:50 faengsler-kvindebesog-prostitution.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25399 Dec  4 23:50 five-things-european-ai-november.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27430 Dec  4 23:49 fn-skattekonvention-394-mia-dollar-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   146022 Dec  4 23:50 fra-christiansborg-til-hollywood-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    88414 Dec  4 23:49 frimurerne-lysbyggerne-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    44492 Dec  4 23:50 gaeldssanering-i-danmark-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    50533 Dec  4 23:49 gaza-og-vestbredden-i-billeder-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26937 Dec  4 23:50 geneve-autonome-vaaben-draeberrobotter-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    44017 Dec  4 23:50 grand-theft-auto-vi-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    36051 Dec  4 23:49 hertil-og-ikke-laengere.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26360 Dec  4 23:50 hoejsterets-dom-noegenvisitation.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25744 Dec  4 23:49 how-danish-one-person-companies-get-paid.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27103 Dec  4 23:50 icbc-kinesiske-statsbanker-europas-vindmarked-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    43580 Dec  4 23:50 ikke-en-sammensvaergelse-et-system.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39539 Dec  4 23:49 iran-radioaktiv-bombe-washington-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    35199 Dec  4 23:50 israelsk-luftangreb-nasser-hospital-gaza.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    37560 Dec  4 23:50 jacob-haugaard-portraet-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    30729 Dec  4 23:50 jesper-hansen-superliga-rekord-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    41778 Dec  4 23:49 jim-al-khalili-portraet-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    86163 Dec  4 23:50 konspirationsteorier-der-viste-sig-at-vaere-sande.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    35119 Dec  4 23:49 kronik-to-aartier-i-skyggen.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    59836 Dec  4 23:49 london-palestine-film-festival-27-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    40359 Dec  4 23:49 mike-marcum-tidsmaskinen-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    34531 Dec  4 23:49 mormonsagen-tro-haab-og-voldtaegt-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    45859 Dec  4 23:49 nate-soares-90-pct-udryddelse-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    28863 Dec  4 23:50 ni-doegn-i-moerket-nepal-tunnel-redning-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26421 Dec  4 23:49 nordic-offshore-wind.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    30927 Dec  4 23:49 operation-highjump-1946-1947.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    52708 Dec  4 23:49 otte-aartier-krig-israel-1948-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26930 Dec  4 23:50 paragraf-6-visitationszoner-analyse.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    29796 Dec  4 23:49 peter-thiel-og-palantir.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    41643 Dec  4 23:49 simon-squibb-oekonomi-raad-max-amini-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    66666 Dec  4 23:50 trump-produkter-forretningsimperium.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    35969 Dec  4 23:49 tupac-officiel-udlaegning-tvivl-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    27014 Dec  4 23:49 us-and-them-danmark-klogere-end-busreklamer-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   939552 Dec  4 23:50 vandet-under-verden.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    69744 Dec  4 23:49 vestbredden-bryllupper-begravelser-razziaer-2026.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    50406 Dec  4 23:49 voldsomme-scener-derby-parken-udebanefans.html
+
+assets:
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   366175 Nov 18 01:24 Nordlys & Co._Media_Kit_2026.pdf
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   366175 Nov 18 01:24 NordlysCo_Media_Kit_2026.pdf
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  5 00:10 audio
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 23:32 css
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 16:23 fonts
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 img
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  4 02:50 js
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 10:40 video
+
+assets/audio:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  5 00:10 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2472228 Dec  5 00:07 54-timer-under-ruinerne-karachi-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1482710 Dec  5 00:07 agentic-ai-danish-back-office.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  5570977 Dec  5 00:08 ai-ude-af-kontrol-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  3089345 Dec  5 00:08 alle-fortjener-en-god-jul-horsens-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  6292793 Dec  5 00:08 alles-laegehus-lagemangel-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  3627258 Dec  5 00:08 amoc-atlantisk-stroem-chicago-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2633978 Dec  5 00:08 bag-pigtraaden-gaza-whistleblowere-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1133087 Dec  5 00:08 bill-burr-ai-topchef-solstraale-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2396160 Dec  5 00:08 cannabis-fra-borgen-til-gaden-thca-froe-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 10769972 Dec  5 00:08 crop-circles-409-cirkler.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  9104195 Dec  5 00:08 de-hundrede-knapper-ai-risiko.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2312150 Dec  5 00:08 debat-voldsoffer-erstatningssystemet-svigter.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  5440783 Dec  5 00:08 dobbeltspalten-nobelpris-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2234200 Dec  5 00:08 dr-congo-glemte-ebola-katastrofe-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   946886 Dec  5 00:08 editorial-disclose-machines.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1424822 Dec  5 00:08 eu-ai-act-plain-language.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2583196 Dec  5 00:08 faengsler-kvindebesog-prostitution.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1026298 Dec  5 00:08 five-things-european-ai-november.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2063255 Dec  5 00:08 fn-skattekonvention-394-mia-dollar-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1917805 Dec  5 00:08 fra-christiansborg-til-hollywood-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 18603154 Dec  5 00:08 frimurerne-lysbyggerne-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  8324493 Dec  5 00:09 gaeldssanering-i-danmark-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1647177 Dec  5 00:09 gaza-og-vestbredden-i-billeder-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2022086 Dec  5 00:09 geneve-autonome-vaaben-draeberrobotter-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1553554 Dec  5 00:09 grand-theft-auto-vi-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  6448483 Dec  5 00:09 hertil-og-ikke-laengere.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1293583 Dec  5 00:09 hoejsterets-dom-noegenvisitation.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1135804 Dec  5 00:09 how-danish-one-person-companies-get-paid.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2106096 Dec  5 00:09 icbc-kinesiske-statsbanker-europas-vindmarked-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  6362801 Dec  5 00:09 ikke-en-sammensvaergelse-et-system.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2568359 Dec  5 00:09 iran-radioaktiv-bombe-washington-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1787611 Dec  5 00:09 israelsk-luftangreb-nasser-hospital-gaza.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  7041567 Dec  5 00:09 jacob-haugaard-portraet-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  3836865 Dec  5 00:09 jesper-hansen-superliga-rekord-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  4514586 Dec  5 00:09 jim-al-khalili-portraet-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 20284813 Dec  5 00:09 konspirationsteorier-der-viste-sig-at-vaere-sande.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  4609671 Dec  5 00:09 kronik-to-aartier-i-skyggen.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  3778768 Dec  5 00:09 london-palestine-film-festival-27-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  4430158 Dec  5 00:09 mike-marcum-tidsmaskinen-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  5602115 Dec  5 00:09 mormonsagen-tro-haab-og-voldtaegt-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  9628525 Dec  5 00:10 nate-soares-90-pct-udryddelse-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2484976 Dec  5 00:10 ni-doegn-i-moerket-nepal-tunnel-redning-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1282925 Dec  5 00:10 nordic-offshore-wind.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  2727810 Dec  5 00:10 operation-highjump-1946-1947.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 12165955 Dec  5 00:10 otte-aartier-krig-israel-1948-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1648848 Dec  5 00:10 paragraf-6-visitationszoner-analyse.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1676434 Dec  5 00:10 peter-thiel-og-palantir.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  4080535 Dec  5 00:10 simon-squibb-oekonomi-raad-max-amini-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2761 Dec  4 23:48 sizes.json
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  6779088 Dec  5 00:10 trump-produkter-forretningsimperium.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  3717955 Dec  5 00:10 tupac-officiel-udlaegning-tvivl-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1821466 Dec  5 00:10 us-and-them-danmark-klogere-end-busreklamer-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  4305397 Dec  5 00:10 vandet-under-verden.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  8726778 Dec  5 00:10 vestbredden-bryllupper-begravelser-razziaer-2026.mp3
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  5249149 Dec  5 00:10 voldsomme-scener-derby-parken-udebanefans.mp3
+
+assets/css:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 23:32 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    67475 Dec  4 05:27 broadsheet.css
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5009 Nov 16 10:53 emner.css
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      199 Nov 13 00:55 kilder.css
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    50370 Dec  4 05:27 styles.css
+
+assets/fonts:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 16:23 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48256 Nov 11 01:35 inter-400.woff2
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48256 Nov 11 01:35 inter-600.woff2
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48256 Nov 11 01:35 inter-800.woff2
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1658 Nov 14 16:23 inter-lokal.css
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    14124 Nov 14 16:23 playfair-600i-latin-ext.woff2
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23176 Nov 14 16:23 playfair-600i-latin.woff2
+
+assets/img:
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26355 Dec  4 05:28 KILDER.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   205894 Nov 12 18:05 ai-agents-nordic.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 ai-debat
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 09:06 ai-ude-af-kontrol
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 09:01 al-khalili
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 12:25 alles-laegehus-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 10:40 amoc-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 08:24 annoncer
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39915 Nov 13 09:53 apple-touch-icon.png
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 23:37 baggrund
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 20:51 bill-burr-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 05:27 cannabis-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5282 Nov 12 18:05 cph-skyline.svg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov  9 08:09 credits
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 23:41 crop-circles
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 25 22:54 del
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 10:21 derby-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 08:56 dobbeltspalte
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 domstol
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   383011 Nov 12 18:06 eu-ai-act-bruessels.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3153 Nov 13 09:53 favicon-32.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   171582 Nov 18 03:10 favicon.svg
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 03:51 frimurerne-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 28 21:51 gaeldssanering-2026
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 14 13:50 gaza-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:47 gaza-whistleblowere-2026
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 16 23:41 gta6-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   286804 Nov 12 18:06 hero-aurora-copenhagen.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 27 20:25 hertil-2026
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 25 22:53 historie-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 22:26 horsens-varmestue-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39915 Nov 13 09:53 i180.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    56015 Nov 13 09:53 icon-192.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   128411 Nov 18 03:10 icon-512.png
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 10:32 iran-dc-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 15:23 jacob-haugaard-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 22:26 jesper-hansen-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    92069 Nov 10 02:38 jordens-skjulte-vande.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 02:51 kaffepause
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:47 karachi-redning-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 12 17:45 konspiration
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   308292 Nov 13 09:53 logo-mark.png
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 02:39 lpff-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 22:35 magtens-maend
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 07:58 mike-marcum-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 20:29 mormonkirken-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:46 nepal-tunnel-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   210395 Nov 12 18:06 newsroom-night-desk.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   135152 Nov 18 03:10 nordlys-app-circle-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25515 Nov 18 03:10 nordlys-apple-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    28337 Nov 18 03:10 nordlys-icon-192-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1809 Nov 18 03:10 nordlys-icon-32-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   128411 Nov 18 03:10 nordlys-icon-512-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    62664 Nov 18 03:10 nordlys-lockup-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   128411 Dec  4 05:29 nordlys-logo-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   171582 Nov 18 03:10 nordlys-mark-broadsheet.svg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    59760 Nov 18 03:10 nordlys-share-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   164813 Nov 18 03:10 nordlys-share-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    41071 Nov 18 03:10 nordlys-wave-2026.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   188751 Nov 12 18:06 offshore-wind-denmark.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    53633 Nov 13 09:53 og-image.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 20 05:52 operation-highjump-1946-1947
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 18 19:51 peter-thiel-palantir
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 protokol
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   188906 Nov  9 17:30 pyramide-resonans.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 16:11 simon-squibb-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 23:49 soares-advarsel-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 23:38 tip-os
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 10:44 trump-produkter
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   311836 Nov  9 17:31 tunguska.jpg
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 23 06:21 tupac-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  1 16:31 udland-nov-2026
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  1 11:17 us-and-them-2026
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    79035 Nov 20 14:43 video-ai-questions-poster.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 13 12:08 voldsoffer-debat
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   185119 Nov  9 17:31 wardenclyffe.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   176863 Nov 17 23:33 watercolor-paper-wash.jpg
+
+assets/img/ai-debat:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    84348 Nov 10 07:53 andrew-mcafee.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   209286 Nov 10 07:54 ed-zitron.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    96521 Nov 10 07:54 geoffrey-hinton.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   544811 Nov 10 07:54 hero-serverhall.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   110044 Nov 10 07:54 nate-soares.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   152963 Nov 10 07:54 roman-yampolskiy.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   162014 Nov 10 07:54 sam-altman.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   144968 Nov 11 02:12 serverhall-gang.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   363828 Nov 11 02:12 serverhall-naer.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   156966 Nov 10 07:54 waymo.jpg
+
+assets/img/ai-ude-af-kontrol:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 09:06 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   269183 Nov 16 10:53 datacenter.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   159104 Nov 16 10:53 dommedagsur.jpg
+
+assets/img/al-khalili:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 09:01 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   243687 Nov 16 10:53 forelaesningssalen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   139969 Nov 16 10:53 radio-studiet.jpg
+
+assets/img/alles-laegehus-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 12:25 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 12:25 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    37299 Nov 17 23:33 lagedaekning.jpg
+
+assets/img/alles-laegehus-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 12:25 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 12:25 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    96705 Nov 17 23:33 lagedaekning.jpg
+
+assets/img/amoc-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 10:40 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   282420 Nov 21 10:40 chicago-vinter.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   194281 Nov 21 10:40 fluer.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   284732 Nov 21 10:40 groenland.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   136000 Nov 21 10:40 havstroem.jpg
+
+assets/img/annoncer:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 08:24 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    52994 Nov 15 08:24 nordlys-ai-sidebar.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    41026 Nov 15 08:24 nordlys-ai-topbanner-800.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   146388 Nov 15 08:24 nordlys-ai-topbanner.jpg
+
+assets/img/baggrund:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 23:37 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   546903 Dec  4 05:27 kbh-relief-computer-16x9.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   408366 Dec  4 05:28 kbh-relief-computer-16x9.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   272212 Dec  4 05:28 kbh-relief-mobil-1x1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   177064 Dec  4 05:28 kbh-relief-mobil-1x1.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   417327 Dec  4 05:28 kbh-relief-tablet-4x3.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   308576 Dec  4 05:28 kbh-relief-tablet-4x3.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   811000 Dec  4 05:28 kbh-relief-tv-16x9.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   528232 Dec  4 05:28 kbh-relief-tv-16x9.webp
+
+assets/img/bill-burr-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 20:51 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    87614 Dec  4 05:28 bill-burr-mikrofon.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   165140 Dec  4 05:28 bill-burr-standup-scene.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   180988 Dec  4 05:28 comedy-cellar-new-york.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    97451 Dec  4 05:28 delekort-1200x630.jpg
+
+assets/img/cannabis-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 05:27 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   141484 Dec  4 05:27 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   247686 Dec  4 05:27 kvinde-ryger-i-bilen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   283431 Dec  4 05:27 pusher-street-opgravet-2024.jpg
+
+assets/img/credits:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov  9 08:09 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1641 Nov 12 18:05 CREDITS.md
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   114554 Nov 12 18:05 pol_p1_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   133406 Nov 12 18:05 pol_p1_1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   336377 Nov 12 18:05 pol_p2_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   304291 Nov 12 18:05 pol_p2_1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   265950 Nov 12 18:06 prs_p1_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   472662 Nov 12 18:06 prs_p3_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   177235 Nov 12 18:06 prs_p3_1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   267494 Nov 12 18:06 prs_p4_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   267494 Nov 12 18:06 prs_p4_1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   461907 Nov 12 18:06 prs_p4_2.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   461907 Nov 12 18:06 prs_p4_3.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   181126 Nov 12 18:06 prs_p5_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   181126 Nov 12 18:06 prs_p5_1.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   349535 Nov 12 18:06 prs_p6_0.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   349535 Nov 12 18:06 prs_p6_1.jpg
+
+assets/img/crop-circles:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 23:41 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   397733 Nov 10 23:26 ancona-2007.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   978620 Nov 10 23:27 ancona-inside-2007.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   156341 Nov 10 23:27 arecibo-1974-chilbolton-2001.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1133 Nov 10 23:01 barbury-1991.svg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   230830 Nov 10 23:27 bedersdorf-fake.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   222063 Nov 10 23:27 constellation-merger.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   522301 Nov 10 23:27 diessenhofen-2008.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   184927 Nov 10 23:01 diessenhofen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   173340 Nov 10 23:27 dietzenbach-2008.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    85652 Nov 10 23:27 field-south-of-stonehenge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   176226 Nov 10 23:01 hero-spiral.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   782599 Nov 10 23:27 julia-set-c.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1727590 Nov 10 23:41 julia-set-stonehenge-1996.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   218586 Nov 10 23:01 knoll-down.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   158690 Nov 10 23:27 mandelbrot.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   232974 Nov 10 23:01 milk-hill-field.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   107193 Nov 10 23:01 pi-barbury.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    68033 Nov 10 23:27 sarraltroff-2018.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   218943 Nov 10 23:27 sh-1906-balloon.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   427894 Nov 10 23:27 sh-from-a303.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   406799 Nov 10 23:27 sh-stones-close.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   101389 Nov 10 23:27 stonehenge-1996-diagram.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   190477 Nov 10 23:01 swiss-2009.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   360015 Nov 10 23:27 teckborn-2009.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1114837 Nov 10 23:27 teckborn-detail-2009.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   130290 Nov 10 23:27 viljaympyra.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    97714 Nov 10 23:27 wheat-stonehenge.jpg
+
+assets/img/del:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 25 22:54 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   155831 Nov 11 19:11 agentic-ai-danish-back-office.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    81695 Nov 17 23:33 alles-laegehus-lagemangel-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   131392 Nov 11 19:11 crop-circles-409-cirkler.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   255139 Nov 11 19:11 de-hundrede-knapper-ai-risiko.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   124817 Nov 13 12:08 debat-voldsoffer-erstatningssystemet-svigter.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   128136 Nov 11 19:12 editorial-disclose-machines.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   142400 Nov 11 19:12 eu-ai-act-plain-language.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   186049 Nov 11 19:12 faengsler-kvindebesog-prostitution.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   142400 Nov 11 19:12 five-things-european-ai-november.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   222025 Nov 15 07:58 frimurerne-lysbyggerne-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   285105 Nov 14 15:03 gaza-og-vestbredden-i-billeder-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   271300 Nov 16 23:41 grand-theft-auto-vi-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   117502 Nov 11 19:12 hoejsterets-dom-noegenvisitation.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   110459 Nov 11 19:12 how-danish-one-person-companies-get-paid.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   140443 Nov 11 19:12 ikke-en-sammensvaergelse-et-system.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    90375 Nov 17 10:31 iran-radioaktiv-bombe-washington-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   236131 Nov 13 12:08 israelsk-luftangreb-nasser-hospital-gaza.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    83144 Nov 12 17:45 konspirationsteorier-der-viste-sig-at-vaere-sande.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   177773 Nov 11 19:12 kronik-to-aartier-i-skyggen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   137070 Nov 17 02:37 london-palestine-film-festival-27-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   252759 Nov 15 07:58 mike-marcum-tidsmaskinen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    96073 Nov 11 19:12 nordic-offshore-wind.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   139244 Nov 20 05:51 operation-highjump-1946-1947.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   224768 Nov 25 22:54 otte-aartier-krig-israel-1948-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   153740 Nov 11 19:12 paragraf-6-visitationszoner-analyse.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   177278 Nov 19 12:18 peter-thiel-og-palantir.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   175650 Nov 14 16:11 simon-squibb-oekonomi-raad-max-amini-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   166119 Nov 11 19:12 trump-produkter-forretningsimperium.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   214294 Nov 23 06:21 tupac-officiel-udlaegning-tvivl-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   108976 Nov 11 19:12 vandet-under-verden.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    93427 Nov 14 15:03 vestbredden-bryllupper-begravelser-razziaer-2026.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   132091 Nov 11 19:12 voldsomme-scener-derby-parken-udebanefans.jpg
+
+assets/img/derby-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 10:21 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   125704 Nov 11 10:21 fanmarch-politi-oesterbrogade.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   160680 Nov 11 10:21 fanmarch-pressefotograf-oesterbrogade.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   185221 Nov 11 10:21 parken-tunnel-stewards-tifo.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   195326 Nov 11 10:21 parken-udebaneafsnit-pyro-roeg.jpg
+
+assets/img/dobbeltspalte:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 08:56 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   174160 Nov 16 10:53 enkelt-elektroner.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   119631 Nov 16 10:53 laser-dobbeltspalte.jpg
+
+assets/img/domstol:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   239967 Nov 11 02:12 christiansborg-slotsholmen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   259887 Nov 11 02:12 hoejesteret-bygning.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   175145 Nov 11 02:12 hoejesteret-slotsholmen.jpg
+
+assets/img/frimurerne-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 03:51 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   102644 Nov 15 07:58 01-lysbyggernes-loge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   106181 Nov 15 07:57 02-hiram-abiff-soejlerne.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   129216 Nov 15 07:58 03-rosslyn-stenhuggere.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   101063 Nov 15 07:57 04-oplysning-illuminati-bibliotek.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   135399 Nov 15 07:57 05-hjoernestenen-1793.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    54943 Nov 15 07:58 07-skyggelogen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    51671 Nov 15 07:58 08-arezzo-1981.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    59982 Nov 15 07:57 09-diana-vaughan-1897.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 03:51 1600
+
+assets/img/frimurerne-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 03:51 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 03:51 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   336302 Nov 15 07:58 01-lysbyggernes-loge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   337770 Nov 15 07:58 02-hiram-abiff-soejlerne.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   411918 Nov 15 07:58 03-rosslyn-stenhuggere.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   334892 Nov 15 07:58 04-oplysning-illuminati-bibliotek.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   418803 Nov 15 07:58 05-hjoernestenen-1793.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   177399 Nov 15 07:58 07-skyggelogen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   162891 Nov 15 07:58 08-arezzo-1981.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   195770 Nov 15 07:58 09-diana-vaughan-1897.jpg
+
+assets/img/gaeldssanering-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 28 21:51 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48640 Nov 28 22:07 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   146823 Nov 28 22:08 geografi-2025.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    98265 Nov 28 22:08 saadan-foregaar-det.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39907 Nov 28 22:08 sagsstroem-2023-2025-800.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   102606 Nov 28 22:08 sagsstroem-2023-2025.jpg
+
+assets/img/gaza-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 14 13:50 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 13:51 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   106698 Nov 14 13:50 2026-rantisi.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    87532 Nov 14 13:50 forside-vestbredden.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   105831 Nov 14 13:50 gaza-deir-al-balah-drone.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   140909 Nov 14 13:50 gaza-hassan-el-banna.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   126729 Nov 14 13:50 gaza-khan-younis-seqaly.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   148505 Nov 14 13:50 gaza-khan-younis-sikali.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   176601 Nov 14 13:50 gaza-rafah-luftfoto.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   129415 Nov 14 13:50 gaza-rimal-2023.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    51860 Nov 14 13:50 gaza-rog-tasnim.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    70370 Nov 14 13:50 gaza-telte-unicef.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   100410 Nov 14 13:50 gaza-vand.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   305551 Nov 12 23:23 khan-younis-al-seqaly-2024.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   252686 Nov 12 23:23 khan-younis-hovedgade-2025-arkivfoto.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   250444 Nov 12 23:23 khan-younis-hovedgade-2025.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3915 Nov 12 23:23 kort-gaza-nasser-hospital-mobil.svg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4371 Nov 12 23:23 kort-gaza-nasser-hospital.svg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    35947 Nov 14 13:50 vestbredden-jenin-razzia.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    58235 Nov 14 13:50 vestbredden-mughayyir-brandt-hus.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    92907 Nov 14 13:50 vestbredden-mughayyir-brandte-biler.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   153616 Nov 14 13:50 vestbredden-mughayyir-dyr.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    40077 Nov 14 13:50 vestbredden-silwad-moske.jpg
+
+assets/img/gaza-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 13:51 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 14 13:50 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   422064 Nov 14 13:51 2026-rantisi.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   299089 Nov 14 13:51 gaza-deir-al-balah-drone.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   260674 Nov 14 13:51 gaza-hassan-el-banna.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   323295 Nov 14 13:51 gaza-khan-younis-seqaly.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   155000 Nov 14 13:51 gaza-khan-younis-sikali.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   328503 Nov 14 13:51 gaza-rafah-luftfoto.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   515736 Nov 14 13:51 gaza-rimal-2023.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   129153 Nov 14 13:51 gaza-rog-tasnim.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   265415 Nov 14 13:51 gaza-telte-unicef.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   179237 Nov 14 13:51 gaza-vand.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   166294 Nov 14 13:51 vestbredden-jenin-razzia.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   141978 Nov 14 13:51 vestbredden-mughayyir-brandt-hus.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   231454 Nov 14 13:51 vestbredden-mughayyir-brandte-biler.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   592516 Nov 14 13:51 vestbredden-mughayyir-dyr.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    88890 Nov 14 13:51 vestbredden-silwad-moske.jpg
+
+assets/img/gaza-whistleblowere-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:47 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   136036 Dec  4 05:29 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    42941 Dec  4 23:48 jabalia-destruction.jpg
+
+assets/img/gta6-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 16 23:41 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 23:41 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   121431 Nov 16 23:41 leonida-highway.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   132191 Nov 16 23:41 vice-city-neon.jpg
+
+assets/img/gta6-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 16 23:41 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 16 23:41 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   314431 Nov 16 23:41 leonida-highway.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   348650 Nov 16 23:41 vice-city-neon.jpg
+
+assets/img/hertil-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 27 20:25 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    97206 Dec  4 23:48 hertil-og-ikke-laengere-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    55793 Dec  4 23:48 imperiets-storhedstid-og-nedfald-800.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   295376 Dec  4 23:48 imperiets-storhedstid-og-nedfald-kilde.png
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   161509 Dec  4 23:48 imperiets-storhedstid-og-nedfald.jpg
+
+assets/img/historie-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 25 22:53 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 25 22:54 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    59704 Nov 25 22:53 1967.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    50946 Nov 25 22:53 1973.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    67850 Nov 25 22:53 campdavid.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   136825 Nov 25 22:53 flygtninge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48635 Nov 25 22:53 gaza.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    88142 Nov 25 22:53 hero.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    61559 Nov 25 22:53 iron.jpg
+
+assets/img/historie-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 25 22:54 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 25 22:53 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   226619 Nov 25 22:54 1967.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    81407 Nov 25 22:54 1973.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   272735 Nov 25 22:54 campdavid.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   459844 Nov 25 22:53 flygtninge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   108336 Nov 25 22:54 gaza.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   427072 Nov 25 22:53 hero.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   219400 Nov 25 22:54 iron.jpg
+
+assets/img/horsens-varmestue-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 22:26 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   153366 Dec  4 05:29 varmestue-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   170510 Dec  4 05:29 varmestue-illustration.jpg
+
+assets/img/iran-dc-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 10:32 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 10:31 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   179717 Nov 17 10:31 scott-bessent-treasury.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   104614 Nov 17 10:31 treasury-building-night.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    38445 Nov 17 10:31 washington-capitol-dusk.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   116489 Nov 17 10:32 white-house-south.jpg
+
+assets/img/iran-dc-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 10:31 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 10:32 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   418682 Nov 17 10:31 scott-bessent-treasury.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   377352 Nov 17 10:31 treasury-building-night.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   140630 Nov 17 10:31 washington-capitol-dusk.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   473915 Nov 17 10:31 white-house-south.jpg
+
+assets/img/jacob-haugaard-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 15:23 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   104091 Dec  4 05:29 jacob-haugaard-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   190079 Dec  4 05:29 jacob-haugaard-gron-2008.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   120089 Dec  4 05:29 jacob-haugaard-gron-2010.jpg
+
+assets/img/jesper-hansen-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 22:26 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   205870 Dec  4 05:28 parken-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   218268 Dec  4 05:28 parken-stadion.jpg
+
+assets/img/kaffepause:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 02:51 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   156390 Dec  4 23:48 bbc-uvildighed.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   176326 Dec  4 23:48 caracol-cali.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   254294 Dec  4 23:48 maskani-sabzevar.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   181745 Dec  4 23:48 newsweek-indtjening.jpg
+
+assets/img/karachi-redning-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:47 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    39267 Dec  4 05:29 boligblokke-karachi.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   130103 Dec  4 05:29 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   183356 Dec  4 05:29 shahrah-e-faisal-karachi.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    57244 Dec  4 05:29 usar-redningshold-ruiner.jpg
+
+assets/img/konspiration:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 12 17:45 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   255166 Nov 12 17:45 batteriskift-telefon.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    54496 Nov 12 17:45 edward-snowden-2013.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   298000 Nov 12 17:45 epstein-domstolen-2019.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    65659 Nov 12 17:45 hero-uap-gimbal.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    70435 Nov 12 17:45 mkultra-dokument-1953.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    59041 Nov 12 17:45 odni-uap-rapport-2021.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   259580 Nov 12 17:45 operation-northwoods-1962.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   286555 Nov 12 17:45 serverracks-bots.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   150725 Nov 12 17:45 tuskegee-studiet.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   158761 Nov 12 17:45 wuhan-institut-for-virologi.jpg
+
+assets/img/lpff-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 02:39 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 02:38 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   114779 Nov 17 02:38 barbican-centre-lakeside.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   107971 Nov 17 02:38 curzon-mayfair.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    86002 Nov 17 02:39 rio-cinema-dalston.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   114808 Nov 17 02:39 soas-university-london.jpg
+
+assets/img/lpff-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 17 02:38 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 17 02:39 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   469834 Nov 17 02:37 barbican-centre-lakeside.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   617209 Nov 17 02:38 curzon-mayfair.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   317233 Nov 17 02:38 rio-cinema-dalston.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   449192 Nov 17 02:38 soas-university-london.jpg
+
+assets/img/magtens-maend:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 22:35 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   202928 Nov 21 22:35 avis-arkiv.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   166478 Nov 21 22:35 christiansborg-skygge.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   274225 Nov 21 22:35 lukkede-doere.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   190668 Nov 21 22:35 tom-retssal.jpg
+
+assets/img/mike-marcum-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 07:58 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   115898 Nov 15 07:58 01-vortexen-i-baghaven.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    99666 Nov 15 07:58 02-jacobs-ladder-paa-verandaen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   104260 Nov 15 07:58 03-lagerbygningen-i-kansas.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    75912 Nov 15 07:58 04-marken-i-ohio.jpg
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 07:58 1600
+
+assets/img/mike-marcum-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 07:58 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 15 07:58 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   396863 Nov 15 07:58 01-vortexen-i-baghaven.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   353367 Nov 15 07:58 02-jacobs-ladder-paa-verandaen.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   378440 Nov 15 07:58 03-lagerbygningen-i-kansas.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   308870 Nov 15 07:58 04-marken-i-ohio.jpg
+
+assets/img/mormonkirken-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  2 20:29 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   233932 Dec  4 05:28 mormontempel-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   280058 Dec  4 05:28 mormontempel-frederiksberg.jpg
+
+assets/img/nepal-tunnel-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 16:46 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   207889 Dec  4 05:28 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    42653 Dec  4 05:28 nepals-haer-helikopter-redning.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   207496 Dec  4 05:28 vandkraft-reservoir-rasuwa.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   303155 Dec  4 05:28 vandkrafttunnel-rasuwa-nepal.jpg
+
+assets/img/operation-highjump-1946-1947:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 20 05:52 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23183 Nov 20 05:52 base.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   131695 Nov 20 05:52 byrd.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   127963 Nov 20 05:52 carrier.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    37136 Nov 20 05:52 sennet.jpg
+
+assets/img/peter-thiel-palantir:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 18 19:51 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   285067 Nov 18 19:51 dansk-politi.jpg
+
+assets/img/protokol:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 01:48 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   292062 Nov 11 02:11 politi-i-indsats.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   305535 Nov 11 02:11 politi-ved-demonstration.jpg
+
+assets/img/simon-squibb-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 14 16:11 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   464329 Nov 14 16:11 emirates-towers-dubai-1bfs.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   466170 Nov 14 16:11 london-finansdistrikt-ivarksatteri.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    83161 Nov 14 16:11 publikum-1bfs-wild-truth.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   247202 Nov 14 16:11 simon-squibb-max-amini-wild-truth.jpg
+
+assets/img/soares-advarsel-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 23:49 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    63888 Dec  4 23:49 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   138370 Dec  4 23:48 sortimeret-rapport.jpg
+
+assets/img/tip-os:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 30 23:38 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   170921 Dec  4 05:29 dansk-postkasse-tip-os.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    60320 Dec  4 05:29 dansk-postkasse-tip-os.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    20885 Dec  4 05:28 postkasse-bund.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8676 Dec  4 05:28 postkasse-bund.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    55844 Dec  4 05:29 postkasse-midte.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    14354 Dec  4 05:29 postkasse-midte.webp
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    99408 Dec  4 05:29 postkasse-top.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    43278 Dec  4 05:29 postkasse-top.webp
+
+assets/img/trump-produkter:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 10:44 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    67083 Nov 11 10:44 trump-mobile-t1-telefon.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   290385 Nov 11 10:44 trump-shuttle-727-laguardia.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   287769 Nov 11 10:44 trump-signature-collection-saet.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   372042 Nov 11 10:44 trump-tower-atrium-rulletrappe.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   315694 Nov 11 10:44 trump-tower-indgang.jpg
+
+assets/img/tupac-2026:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 23 06:21 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 23 06:21 1600
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    98270 Nov 23 06:21 court.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   243255 Nov 23 06:21 graffiti.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   103366 Nov 23 06:20 mgm.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   248153 Nov 23 06:21 star.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   100086 Nov 23 06:20 strip.jpg
+
+assets/img/tupac-2026/1600:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 23 06:21 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 23 06:21 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   159715 Nov 23 06:21 court.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   854551 Nov 23 06:21 graffiti.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   396733 Nov 23 06:21 mgm.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   904938 Nov 23 06:21 star.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   358408 Nov 23 06:21 strip.jpg
+
+assets/img/udland-nov-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  1 16:31 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   145151 Dec  4 05:27 berlaymont-eu-kommissionen-bruxelles.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    83120 Dec  4 05:27 ebola-behandlingsenhed-beskyttelsesdragt.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   160766 Dec  4 05:27 ebola-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   222217 Dec  4 05:27 fn-generalforsamling-new-york.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   154801 Dec  4 05:27 geneve-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   106962 Dec  4 05:27 havvindmoeller-nordsoeen-thorntonbank.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   185742 Dec  4 05:27 london-finansdistrikt-primrose-hill.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   190639 Dec  4 05:27 monusco-ebola-forsyninger-beni-drc.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    73969 Dec  4 05:27 mq9-reaper-drone-creech.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   118025 Dec  4 05:27 palais-des-nations-fn-geneve.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   186371 Dec  4 05:27 skat-delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    88948 Dec  4 05:27 vind-delekort-1200x630.jpg
+
+assets/img/us-and-them-2026:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  1 11:17 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   154770 Dec  4 05:29 delekort-1200x630.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   222992 Dec  4 05:29 folketingssalen-christiansborg.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   238528 Dec  4 05:29 movia-bus-vesterbrogade.jpg
+
+assets/img/voldsoffer-debat:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 13 12:08 .
+drwxr-xr-x  47 nordlysco.dk nordlysco.dk     4096 Dec  4 23:48 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   216046 Nov 13 12:08 domhuset-nytorv-med-lov.jpg
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   334262 Nov 13 12:08 folketingssalen-christiansborg.jpg
+
+assets/js:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  4 02:50 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    20951 Dec  4 23:48 articles-index.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3254 Dec  4 05:27 brand-wordmark.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    37283 Dec  4 23:48 edition-data.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    15157 Dec  4 05:27 edition-nav.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    17660 Dec  4 23:48 emner.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1890 Dec  4 05:26 forside-annoncer.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    20170 Dec  4 05:26 forside-maskine.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8188 Dec  4 05:26 forside-prioritering.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    26660 Nov 15 08:34 forum.js
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 15:27 fraser
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    36420 Dec  4 05:26 fraser-i18n.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    10543 Dec  4 23:48 gspeech-aktiver.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25470 Dec  4 05:27 i18n.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    67980 Dec  3 00:00 indhold-i18n.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8679 Dec  4 23:48 kaffepause.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5356 Dec  4 05:27 kilder.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   187874 Dec  4 05:27 kurateret-2026-11-30.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   150860 Dec  4 05:26 kurateret-2026-12-02.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48566 Dec  4 05:26 main.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    12485 Dec  3 00:00 menu-emner.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    44136 Dec  4 23:48 meta-artikler.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    14533 Dec  3 00:01 oversaet-krop.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     6507 Dec  4 05:27 samtykke.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    10880 Dec  3 00:01 seneste-historier.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    12501 Dec  4 05:27 sprog-2026-11-30.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    14620 Dec  4 05:26 sprog-2026-12-02.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   202882 Dec  4 05:27 sprog-mirakler-2026.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    25205 Dec  4 05:27 sprog-tillaeg.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2165 Dec  4 05:27 vaekst-config.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    48059 Dec  4 05:26 vaekst.js
+
+assets/js/fraser:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 11 15:27 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Dec  4 02:50 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8400 Dec  4 05:26 about.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    12151 Nov 11 15:27 advertise.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2330 Dec  4 05:26 contact.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1008 Nov 17 00:00 forside.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     7173 Nov 11 15:27 newsletter.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     9265 Dec  4 05:26 privacy.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    13284 Nov 11 15:27 standards.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1659 Dec  4 05:26 stoet.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4481 Nov 11 15:27 terms.js
+
+assets/video:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 21 10:40 .
+drwxr-xr-x   8 nordlysco.dk nordlysco.dk     4096 Dec  3 20:12 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  1817221 Nov 21 10:40 amoc-atlantisk-stroem-dk.mp4
+-rw-r--r--   1 nordlysco.dk nordlysco.dk  8935101 Nov 20 14:43 rough-eu-ai-act-3-questions-ROUGH-VOICEOVER-2026-11-20.mp4
+
+data:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Dec  4 06:01 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      361 Nov 13 03:03 .htaccess
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   114688 Dec  4 06:01 forum.sqlite
+
+lyd:
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      343 Nov 10 04:23 .htaccess
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:14 assets
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     8078 Nov 10 04:15 index.html
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   126533 Nov 10 04:14 logo.png
+drwxr-xr-x   4 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 modeller
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:14 ort
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 piper
+
+lyd/assets:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:14 .
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3509 Nov 10 04:14 index-CcopP79a.js
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 14848852 Nov 10 04:14 ort-wasm-simd-threaded-qh98TCA_.wasm
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   179099 Nov 10 04:14 worker-FuXRk2DT.js
+
+lyd/modeller:
+drwxr-xr-x   4 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 ..
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 da
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 en
+
+lyd/modeller/da:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   4 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 da_DK
+
+lyd/modeller/da/da_DK:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 talesyntese
+
+lyd/modeller/da/da_DK/talesyntese:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 medium
+
+lyd/modeller/da/da_DK/talesyntese/medium:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 63201294 Nov 10 04:15 da_DK-talesyntese-medium.onnx
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4878 Nov 10 04:15 da_DK-talesyntese-medium.onnx.json
+
+lyd/modeller/en:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   4 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 en_GB
+
+lyd/modeller/en/en_GB:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 northern_english_male
+
+lyd/modeller/en/en_GB/northern_english_male:
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 medium
+
+lyd/modeller/en/en_GB/northern_english_male/medium:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   3 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 63201294 Nov 10 04:15 en_GB-northern_english_male-medium.onnx
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     4847 Nov 10 04:15 en_GB-northern_english_male-medium.onnx.json
+
+lyd/ort:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:14 .
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    24738 Nov 10 04:14 ort-wasm-simd-threaded.mjs
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 14848852 Nov 10 04:14 ort-wasm-simd-threaded.wasm
+
+lyd/piper:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 10 04:15 .
+drwxr-xr-x   6 nordlysco.dk nordlysco.dk     4096 Nov 10 04:23 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk 18077249 Nov 10 04:14 piper_phonemize.data
+-rw-r--r--   1 nordlysco.dk nordlysco.dk   635212 Nov 10 04:15 piper_phonemize.wasm
+
+nyhedsbrev:
+drwxr-xr-x   2 nordlysco.dk nordlysco.dk     4096 Nov 15 10:59 .
+drwxr-xr-x   9 nordlysco.dk nordlysco.dk    12288 Nov 30 16:47 ..
+-rw-r--r--   1 nordlysco.dk nordlysco.dk       88 Nov 16 10:53 .htaccess
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2219 Nov 16 10:53 afmeld.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     2979 Nov 16 10:53 bekraeft.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      162 Nov 16 10:53 index.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk    23957 Nov 16 10:53 lib.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     5912 Nov 16 10:53 send.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     1938 Nov 16 10:53 smtp-test.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk      787 Nov 16 10:53 status.php
+-rw-r--r--   1 nordlysco.dk nordlysco.dk     3932 Nov 16 10:53 tilmeld.php
+
