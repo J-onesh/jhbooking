@@ -132,3 +132,25 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   MP3, men artiklen er endnu ikke optaget i rss.xml — det er en
   feed-redaktionel beslutning (titel/kategori/dato), ikke en lyd-teknisk;
   afventer redaktørens ordre.
+- **4. dec. 2026 (forside-story, Soares-varslet):** Redaktøren bad om en
+  forsidesag om narrativet i videoen «He Turned Down $200 Million To Warn You:
+  They Hid The 60-Page AI Report! | Nate Soares» (The Diary Of A CEO, 30. nov.
+  2026) — i tredje person, uden plagiater, med interviewets tråd som hovedhistorie
+  og de øvrige narrativer ordnet under den. Artikel: `articles/nate-soares-90-pct-udryddelse-2026.html`
+  (kategori Tech & AI · Reportage, 12 min). Kildedisciplin: Riemann-beviset
+  (Alpöge/Anthropic, 20. nov., Lean FRO + Mathlib, Scientific American/Nature),
+  Navier-Stokes (OpenAI, 8. sep., Quanta), METR-rapporten og sortimeringerne
+  (5. nov.), Amodes speed limit (Reuters/Ars Technica, 30. nov.), Byrnes brev
+  (parliament.uk, 27. nov.), Coxon + Hugging Face (Fortune, 27. okt.) er
+  verificeret med kilde og dato; 90-pct.-anslaget, 6–18-måners uret, «hundredevis
+  af problemer», $200-million-rubrikken og tegningerne af Hubinger/Christiano er
+  mærket som Soares' egne påstande. Illustrationer: to AI-billeder med credit.
+  Wiring: meta-artikler.js, articles-index.js, edition-data.js, emner.js, rss.xml
+  og sitemap.xml opdateret (commit da97bf1). MP3 renderet i CI (run 47449135721,
+  9.628.525 bytes) og enclosed i rss.xml (commit 133c929); deploy 47449140688 og
+  47452799344 begge ✓; live verificeret (artikelside, «Seneste»-block, RSS
+  førsteitem). Teknisk notat: den lokale gren stod her på ce15b45 (main's
+ grenpunkt) pga. en tabt remote-tracking-ref; repareret med fetch + reset til
+  origin + recommit — mønsteret er det kendte. Platformens fetcher returnerer
+  HTTP 500 på binære MP3-filer (også på kendt virkende filer), så lydverifikation
+  sker via CI-kæden (render-run + sizes.json + deploy), ikke via fetch.
