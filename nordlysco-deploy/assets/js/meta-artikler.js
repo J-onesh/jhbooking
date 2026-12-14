@@ -6,6 +6,31 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/g20-florida-chips-putin-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+    "kategori": "Udland & Sikkerhed · Reportage",
+    "dato": "2026-12-14",
+    "tid": "18:00",
+    "min": 11,
+    "billede": "g20-florida-chips-putin-2026/delekort-1200x630.jpg",
+    "alt": "Verdensledere ved G20-bordet på Trump National Doral den 14. december 2026",
+    "manchet": "På topmødets første dag i Doral talte Burnham, Merz, Macron, Meloni og Carney Putin midt imod gennem storskærmen, mens værten selv faldt hen ved bordet. To videoer fra samme dag følger både konfrontationen og den anden tråd — dronemotorer erklæret som »mobile generator sæt«, chips høstet fra regnemaskiner og halvledere ad tredjelande — der holder Ruslands krigsmaskine kørende, mens dens fabrikker brænder.",
+    "emner": [
+      "udland",
+      "sikkerhed",
+      "g20",
+      "topmoede",
+      "putin",
+      "trump",
+      "chips",
+      "halvledere",
+      "eksportkontrol",
+      "rusland",
+      "ukraine"
+    ]
+  },
+  {
     "url": "articles/anthropic-model-7-sikkerhedsstop-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Model 7 krydsede Anthropics sikkerhedstråd: selskabet tør ikke love at fange en løbsk kopi",

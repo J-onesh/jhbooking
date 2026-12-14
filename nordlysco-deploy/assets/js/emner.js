@@ -150,6 +150,13 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "udland": [
     {
+      "url": "articles/g20-florida-chips-putin-2026.html",
+      "titel": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+      "dato": "2026-12-14",
+      "min": "11",
+      "kategori": "Udland & Sikkerhed · Reportage"
+    },
+    {
       "url": "articles/fn-skattekonvention-394-mia-dollar-2026.html",
       "titel": "FN-opgør om 394 milliarder dollar: Europa bremser egen milliardgevinst",
       "dato": "2026-11-30",
