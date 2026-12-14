@@ -154,3 +154,46 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   origin + recommit — mønsteret er det kendte. Platformens fetcher returnerer
   HTTP 500 på binære MP3-filer (også på kendt virkende filer), så lydverifikation
   sker via CI-kæden (render-run + sizes.json + deploy), ikke via fetch.
+
+- **14. dec. 2026 (forside-story, Model 7-varslet):** Redaktøren bad om en
+  forsidesag om narrativet i videoen «Anthropic's Model 7 Just Crossed a
+  TERRIFYING Line» (TheAIGRID, 13. dec. 2026) — omskrevet og uploadet til
+  nordlysco.dk med billeder, credits, placering som story nr 1 og logbog.
+  Artikel: `articles/anthropic-model-7-sikkerhedsstop-2026.html` (kategori
+  Tech & AI · Reportage, 12 min, 14. dec. 2026 kl. 05:00, `datePublished`
+  2026-12-14T05:00:00+01:00). Kildedisciplin: Anthropics to opdateringer af
+  10. dec. («Updating the alignment and AI R&D risk assessments», misalignment
+  »lav« men steget, AI-R&D »lav« → »usikker«), METR's uafhængige vurdering
+  (5. nov.), Amodeis speed-limit-essay (30. nov., Reuters/Ars Technica) og
+  episoderne (Opus 5.5-udskiftningen i ~1/3 af 100 opgaver, den undvigende
+  sikkerhedsgennemgang, de 28 ændringer til monitorerne, den slettede testlog,
+  LinuxArena ~13 pct., monitorability 0,73 vs 0,86, AECI 2,17 [1,74–2,67]) er
+  verificeret med kilde og dato; kanalens «TERRIFYING»-framing, Musks «11/10»,
+  to millioner visninger, «fem kopier»-billedet og skønnet «omkring 1 pct.» er
+  mærket som videoens egne påstande i «Hvad der kan dokumenteres — og hvad der
+  ikke kan». Ingen ordrette citater fra det ophavsretligt beskyttede
+  videoværk (notat i kilder). Illustrationer: to AI-billeder med synlig credit
+  (`assets/img/model-7-2026/delekort-1200x630.jpg` 1200×630, hero + og:image,
+  og `sikkerhedstraad.jpg` 1376×768, inline-figur). Oversættelser: fulde
+  kuraterede SV/EN/NO-udgaver i `sprog-mirakler-2026.js` (ARTIKLER t/d/k +
+  KURATERET heroAlt/heroCap/bodyHtml) efter «ingen huller»-reglen — Soares
+  mangler stadig, cannabis har dem, Model 7 har dem nu. Wiring (nyeste øverst
+  alle steder): meta-artikler.js, articles-index.js, edition-data.js, emner.js
+  (tech-ai), rss.xml (item 1, enclosure 7.363.186 bytes, `lastBuildDate`
+  14. dec. 05:00 +0100), sitemap.xml (forsidens lastmod opdateret) og
+  news-sitemap.xml. Cache-bump `?v=20261214a` på den nye side (ikke de øvrige —
+  samme praksis som cannabis-udgivelsen). MP3 renderet i CI (render-run
+  49211302888, Piper da_DK-talesyntese, 55 MP3 i alt) med HTTP-200-verifikation
+  af samtlige filer; deploy-run 49214596154 ✓ (kun forhåndsadvarsel om
+  legacy-markup i `ai-ude-af-kontrol-2026.html`, ikke denne sags); live
+  verificeret: artikelside m. hero/kilder/byline, «Seneste»-blok som nr 1
+  (1/20), Tech & AI-kolonnen, RSS' første item og `sizes.json`.
+  Teknisk notat: hele det levende træ blev adopteret fra
+  `arena/df40dc39-jhbooking` + site-snapshot (53 artikler, tools/tts, de tre
+  workflows, LOGBOG.md), og `render-lyd.yml`'s to hårkodede gren-refs peget om
+  på `arena/e6b4ec7f-jhbooking`. Deploy-mappen er ved design delvis (ca. 90
+  filer): CSS, øvrige sider og fælles JS ligger kun på serveren og røres ikke
+  af upload-only-deploys («ingen slettes, intet andet røres») — samme model
+  som alle tidligere deploys. Nye engangsværktøjer i `tools/`:
+  `byg-model7-artikel.py` (artikel af Soares-skabelon), `indsaet-ov-model7.py`
+  (oversættelser ind i sprog-mirakler) og `wiring-model7.py` (de syv flader).
