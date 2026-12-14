@@ -18,6 +18,10 @@ on:
           assets/js/articles-index.js
           assets/js/meta-artikler.js
           assets/js/emner.js
+      fra_sitemap:
+        description: 'Skriv JA for også at hente ALLE artikel-HTML-filer, der står i live-sitemap.xml'
+        required: true
+        default: 'NEJ'
 
 jobs:
   hent_snapshot:
@@ -34,7 +38,16 @@ jobs:
         run: |
           set +e
           mkdir -p snapshot
-          echo "$FILLISTE" > filliste.txt
+          if [ "${{ github.event.inputs.fra_sitemap }}" = "JA" ]; then
+            # Udvid listen med alle artikel-HTML-filer ifølge live-sitemap.xml,
+            # så hele artikelsamlingen kan hentes i ét kørsel (fx før MP3-render).
+            curl -s --connect-timeout 20 --ftp-ssl --insecure -u "$FTP_USER:$FTP_PASS" \
+              "ftp://$FTP_HOST:21/public_html/sitemap.xml" -o sitemap-live.xml
+            grep -o 'articles/[A-Za-z0-9._-]*\.html' sitemap-live.xml | sort -u > filliste.txt
+            echo "=== udvidet filliste fra sitemap ($(wc -l < filliste.txt) filer) ==="
+          else
+            echo "$FILLISTE" > filliste.txt
+          fi
           cat filliste.txt
           fail=0
           while IFS= read -r fil; do

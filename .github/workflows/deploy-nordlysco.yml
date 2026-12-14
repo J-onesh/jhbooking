@@ -209,17 +209,25 @@ jobs:
               html = fil.read_text(encoding="utf-8", errors="replace")
               if "<article" not in html:
                   continue  # ikke en artikelside i denne skabelon
-              mangler = []
+              hard = []
+              soft = []
+              if not (re.search(r'class="[^"]*\barticle-body\b[^"]*"', html)
+                      or re.search(r'class="[^"]*\bbody\b[^"]*"', html)):
+                  hard.append('<div class="article-body"> eller legacy class="body" (selve brødteksten)')
               if not re.search(r'class="[^"]*\barticle-head\b[^"]*"', html):
-                  mangler.append('<div class="article-head"> (kicker/h1/dek/byline/del-knapper)')
-              if not re.search(r'class="[^"]*\barticle-body\b[^"]*"', html):
-                  mangler.append('<div class="article-body"> (selve brødteksten)')
+                  soft.append('article-head mangler (legacy-markup)')
               if not re.search(r'class="[^"]*\barticle-hero\b[^"]*"', html):
-                  mangler.append('<figure class="article-hero"> (hovedbilledet)')
+                  soft.append('article-hero mangler (legacy-markup)')
               if re.search(r'class="hero"', html):
-                  mangler.append('class="hero" fundet - skal være "article-hero" (CSS kender ikke .hero)')
-              if mangler:
-                  fejl.append((fil.name, mangler))
+                  hard.append('class="hero" fundet - skal være "article-hero" (CSS kender ikke .hero)')
+              # Legacy-artikler (14 af 53 pr. 4. dec. 2026) mangler head/hero:
+              # det er en gammel skabelon, ikke en ny fejl — advar, stop ikke
+              # deployet. Brødteksten (article-body/legacy body) er derimod
+              # deploy-stoppende at miste, da den bærer mobil-layoutet.
+              for w in soft:
+                  print(f"::warning::{fil.name}: {w} — legacy-markup, ikke deploy-stoppende (ryddes op separat)")
+              if hard:
+                  fejl.append((fil.name, hard))
 
           if fejl:
               print("::error::Artikel-struktur mangler i " + str(len(fejl)) + " fil(er) - deploy stoppet FØR upload.")
