@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
+    "category": "Udland & Sikkerhed · Reportage",
+    "date": "2026-12-15",
+    "author": "Jonas Håkansson",
+    "minutes": 12,
+    "image": "joe-kent-havana-syndrom-hustru-2026/delekort-1200x630.jpg",
+    "alt": "Joe Kent og hustruen Heather Kaiser Kent med deres to sønner, december 2025",
+    "deck": "Tidligere chef for USA's nationale terrorcenter Joe Kent siger, at hans hustru gennem måneder har fået neurologiske episoder svarende til Havana-syndromet — og at det sker, efter at han offentligt har kritiseret Iran-krigen. Han peger indad, mod »Deep State« og udenlandske efterretningstjenester. Midt i en ny kongresrapport om CIA's cover-up er hverken hans påstand bevist — eller den officielle afvisning intakt.",
+    "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
+    "time": "06:00"
+  },
+  {
     "title": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
     "category": "Udland & Sikkerhed · Reportage",
     "date": "2026-12-14",

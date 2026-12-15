@@ -292,11 +292,11 @@ jobs:
       - name: Verificér efter upload (http-status på de nye/ændrede sider)
         run: |
           for url in \
-            "https://nordlysco.dk/articles/g20-florida-chips-putin-2026.html" \
-            "https://nordlysco.dk/assets/img/g20-florida-chips-putin-2026/delekort-1200x630.jpg" \
-            "https://nordlysco.dk/assets/img/g20-florida-chips-putin-2026/trump-doever-g20-bordet.jpg" \
-            "https://nordlysco.dk/assets/img/g20-florida-chips-putin-2026/alabuga-droneproduktion.jpg" \
-            "https://nordlysco.dk/assets/audio/g20-florida-chips-putin-2026.mp3" \
+            "https://nordlysco.dk/articles/joe-kent-havana-syndrom-hustru-2026.html" \
+            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/kent-familie-heather.jpg" \
+            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/joe-kent-x-video.jpg" \
+            "https://nordlysco.dk/assets/audio/joe-kent-havana-syndrom-hustru-2026.mp3" \
             "https://nordlysco.dk/assets/js/sprog-mirakler-2026.js" \
             "https://nordlysco.dk/assets/js/edition-data.js" \
             "https://nordlysco.dk/assets/js/meta-artikler.js" \

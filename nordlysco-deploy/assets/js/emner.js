@@ -150,6 +150,13 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "udland": [
     {
+      "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
+      "titel": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
+      "dato": "2026-12-15",
+      "min": "12",
+      "kategori": "Udland & Sikkerhed · Reportage"
+    },
+    {
       "url": "articles/g20-florida-chips-putin-2026.html",
       "titel": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
       "dato": "2026-12-14",

@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
+    "cat": "Udland & Sikkerhed · Reportage",
+    "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
+    "tags": "havana syndrom ahi joe kent heather kaiser nctc terrorcenter tulsi gabbard odni direktiveret energi radiofrekvens kongresrapport cia nih cover-up deep state tucker carlson julian dorey mario nawfal walter reed havana act kuba efterretningstjenester usa israel fbi video"
+  },
+  {
     "title": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
     "cat": "Udland & Sikkerhed · Reportage",
     "url": "articles/g20-florida-chips-putin-2026.html",

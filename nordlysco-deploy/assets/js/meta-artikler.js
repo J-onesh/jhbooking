@@ -6,6 +6,32 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
+    "kategori": "Udland & Sikkerhed · Reportage",
+    "dato": "2026-12-15",
+    "tid": "06:00",
+    "min": 12,
+    "billede": "joe-kent-havana-syndrom-hustru-2026/delekort-1200x630.jpg",
+    "alt": "Joe Kent og hustruen Heather Kaiser Kent med deres to sønner, december 2025",
+    "manchet": "Tidligere chef for USA's nationale terrorcenter Joe Kent siger, at hans hustru gennem måneder har fået neurologiske episoder svarende til Havana-syndromet — og at det sker, efter at han offentligt har kritiseret Iran-krigen. Han peger indad, mod »Deep State« og udenlandske efterretningstjenester. Midt i en ny kongresrapport om CIA's cover-up er hverken hans påstand bevist — eller den officielle afvisning intakt.",
+    "emner": [
+      "udland",
+      "sikkerhed",
+      "havana-syndrom",
+      "joe-kent",
+      "efterretningstjenester",
+      "cia",
+      "nih",
+      "kongresrapport",
+      "direktiveret-energi",
+      "usa",
+      "tucker-carlson",
+      "julian-dorey"
+    ]
+  },
+  {
     "url": "articles/g20-florida-chips-putin-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
