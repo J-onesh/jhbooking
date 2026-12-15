@@ -291,3 +291,34 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   ATTER rullet tilbage til ce15b45 mellem sessionerne — denne gang opdagede
   det forkerte commit før push (»create mode« + afvist push); repareret med
   fetch + reset --mixed til origin (denne gang var remote det sande spejl).
+
+## 2026-12-15 — Havana-syndromet: Joe Kent-historien med indrammet forklaring (alle 4 sprog)
+Opgave: videoartikel fra Julian Dorey-klippet (youtu.be/ysJmmGh-XCw, 15.12.2026,
+klippets 0:00–4:30) om Joe Kent og hustruen Heather Kaiser Kent — med en
+INDRAMMET forklaringssektion om Havana-syndromet midt i artiklen, i alle fire
+sprogversioner. Titel: »Et skjult våben mod hustruen? Havana-syndromet er
+tilbage i Washington« (slug joe-kent-havana-syndrom-hustru-2026, 12 min,
+pub 15.12.2026 kl. 06:00). Kildekryds: House Intel-rapporten »Medical
+Malfeasance« (8.12.2026), Gabbards tilbagekaldelse (11.6.2026), NIH/JAMA 2024,
+NASEM 2020, ODNI 2023/2025, Kent-påstandene (X-video 3.12 + Nawfal/Dorey/Carlson)
+— alt i artiklens Kilder + metode-note nederst. 5 billeder: Kent-familie (People),
+Kent X-video-still (DCNF), NCTC-portræt (Wikimedia), Havana-ambassade (Getty),
+delekort 1200×630. Struktur: lead → Heathers forløb → Manden → INDRAMMET
+»Havana-syndromet — hvad er det?« (div m. border + baggrund, normal skrift,
+h2 indeni, også i SV/EN/NO) → våbenkontekst → tvivl/kritik/Rusland-pivoten →
+dokumenteret vs. påstande → Kilder → metode-note (¾, sidst, div).
+sprog-mirakler: ARTIKLER {t,d,k}×4 + KURATERET sv/en/no (figurparitet, ramme og
+note oversat), node --check ✓, lokal extract-test ✓ (rammen midt i talen,
+noten sidst, ingen captions/kilder i tale). Wiring ×7 + verify-liste i
+.github/workflows/deploy-nordlysco.yml + enclosures (MP3 6.296.973 bytes,
+render 49607605838 ✓, commits ac5515e + 562fae6). TO VIGTIGE LÆRINGER:
+(1) DEPLOY KRÆVER `--ref arena/e6b4ec7f-jhbooking` — `gh workflow run` uden
+--ref dispatcher på MAIN (headSha ce15b45) og deploy'er gammelt indhold helt
+stille (verify-loopen printer kun koder og fejler ikke!). Første deploy 49614042115
+var spild; genkørt som 49614945743 med --ref ✓ (headSha 562fae6). Tjek ALTID
+run'ets headSha. (2) fetch_page cacher fejl: siden var live, men 404'eren fra
+første deploy huskedes — et ?v=-cache-buster gav korrekt læsning. Derudover:
+metode-noten skal ligge INDE i .article-body (extract_reading_text i
+render_audio.py fanger kun indhold dér — noten udenfor røg ud af talen, fanget
+af extract-test før push). Alt live-verificeret: artiklen (forside #1), rss,
+news-sitemap, sitemap, MP3-enclosure. Deploy-run 49614945743 ✓.
