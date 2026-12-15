@@ -151,7 +151,7 @@ window.NORDLYS_EMNE_STOF = {
   "udland": [
     {
       "url": "articles/g20-florida-chips-putin-2026.html",
-      "titel": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+      "titel": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
       "dato": "2026-12-14",
       "min": "11",
       "kategori": "Udland & Sikkerhed · Reportage"

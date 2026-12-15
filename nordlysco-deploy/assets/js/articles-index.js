@@ -1,7 +1,7 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
-    "title": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+    "title": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
     "cat": "Udland & Sikkerhed · Reportage",
     "url": "articles/g20-florida-chips-putin-2026.html",
     "tags": "g20 florida doral trump putin zelenskyj chips halvledere eksportkontrol dronemotorer alabuga l550e garpiya shahed iskander kinzhal bolkhov planeta velikij novgorod julevaabenhvile lavrov burnham merz macron meloni carney megaspeed nvidia nvidia-chips desertor krigsoekonomi business basics adam mockler video topmoede tredjelande dual-use"

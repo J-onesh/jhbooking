@@ -1,7 +1,7 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
-    "title": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+    "title": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
     "category": "Udland & Sikkerhed · Reportage",
     "date": "2026-12-14",
     "author": "Jonas Håkansson",

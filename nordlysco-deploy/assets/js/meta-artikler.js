@@ -8,7 +8,7 @@ window.NORDLYS_META = [
   {
     "url": "articles/g20-florida-chips-putin-2026.html",
     "forfatter": "Jonas Håkansson",
-    "titel": "G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland",
+    "titel": "Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20",
     "kategori": "Udland & Sikkerhed · Reportage",
     "dato": "2026-12-14",
     "tid": "18:00",

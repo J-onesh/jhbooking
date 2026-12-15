@@ -246,22 +246,22 @@
     },
     'g20-florida-chips-putin-2026': {
       da: {
-        t: 'G20 på Trumps golfbane: Putin blev forhørt på skærmen, Trump døsede — og chipsene flød stadig til Rusland',
+        t: 'Motorer som generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20',
         d: 'På topmødets første dag i Doral talte Burnham, Merz, Macron, Meloni og Carney Putin midt imod gennem storskærmen, mens værten selv faldt hen ved bordet. To videoer fra samme dag følger både konfrontationen og den anden tråd — dronemotorer erklæret som »mobile generator sæt«, chips høstet fra regnemaskiner og halvledere ad tredjelande — der holder Ruslands krigsmaskine kørende, mens dens fabrikker brænder.',
         k: 'Udland & Sikkerhed · Reportage'
       },
       sv: {
-        t: 'G20 på Trumps golfbana: Putin förhördes på skärmen, Trump somnade — och chipsen flödade fortfarande till Ryssland',
+        t: 'Motorer som generatorer och chips från kalkylatorer: Rysslands krigsekonomi under G20',
         d: 'På toppmötets första dag i Doral talte Burnham, Merz, Macron, Meloni och Carney Putin midt emot genom storskärmen, medan värdaren själv slumrade vid bordet. Två videor från samma dag följer både konfrontationen och den andra tråden — drönarmotorer deklarerade som »mobila generatorer«, chips skördade från miniräknare och halvledare via tredjelande — som håller Rysslands krigsmaskin igång medan dess fabriker brinner.',
         k: 'Utrikes & Säkerhet · Reportage'
       },
       en: {
-        t: 'G20 at Trump\'s golf resort: Putin grilled on screen as Trump dozed — and the chips kept flowing to Russia',
+        t: 'Engines as generators and chips from calculators: Russia\'s war economy under the G20',
         d: 'On the summit\'s first day in Doral, Burnham, Merz, Macron, Meloni and Carney spoke directly against Putin through the giant screen, while the host himself nodded off at the table. Two videos from the same day follow both the confrontation and the other thread — drone engines declared as »mobile generator sets«, chips harvested from calculators and semiconductors routed through third countries — that keep Russia\'s war machine running while its factories burn.',
         k: 'World & Security · Feature'
       },
       no: {
-        t: 'G20 på Trumps golfbane: Putin ble forhørt på skjermen, Trump duppet av — og chipsene fløt fortsatt til Russland',
+        t: 'Motorer som generatorer og brikker fra regnemaskiner: Russlands krigsøkonomi under G20',
         d: 'På toppmøtets første dag i Doral talte Burnham, Merz, Macron, Meloni og Carney Putin midt imot gjennom storskjermen, mens verten selv duppet av ved bordet. To videoer fra samme dag følger både konfrontasjonen og den andre tråden — dronemotorer erklært som »mobile generator-sett«, chips høstet fra kalkulatorer og halvledere via tredjeland — som holder Russlands krigsmaskin i gang mens fabrikkene brenner.',
         k: 'Utland & Sikkerhet · Reportasje'
       }
