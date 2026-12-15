@@ -268,3 +268,12 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   Model 7-siden med verificeret lyd) — ikke en fejl; lydverifikation sker via
   CI-kæden. Sprog-modulets indsatser syntaks-tjekket med `node --check` + runtime-
   registreringstjek af `window.NORDLYS_INDHOLD`/`NORDLYS_KURATERET`.
+  Titelskift 15. dec. (redaktørens valg): artiklen er omdøbt til »Motorer som
+  generatorer og chips fra regnemaskiner: Ruslands krigsøkonomi under G20« —
+  propageret til artikel (h1/og/twitter/JSON-LD, 7 steder), de fem JS-flader
+  (inkl. SV/EN/NO-oversatte titler), rss/news-sitemap/sitemap-image-title og
+  ?v=20261215a-bump på alle sider der citerer de ændrede JS (65 filer, commit
+  a2d11ec). Da overskriften tales i MP3'en, kørte render-lyd automatisk igen
+  (run 49433732580 ✓, g20-mp3 nu 7.356.708 bytes); alle 55 enclosures atter
+  synkroniseret (commit 4043ad3), deploy-run 49437168864 ✓, live verificeret
+  (h1 + RSS nr 1 = ny titel).
