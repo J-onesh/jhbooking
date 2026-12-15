@@ -197,3 +197,74 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   som alle tidligere deploys. Nye engangsværktøjer i `tools/`:
   `byg-model7-artikel.py` (artikel af Soares-skabelon), `indsaet-ov-model7.py`
   (oversættelser ind i sprog-mirakler) og `wiring-model7.py` (de syv flader).
+
+- **14. dec. 2026 (forside-story, G20 i Florida + chips):** Redaktøren bad om en
+  ny forsidesag bygget på TO videoer fra samme dag — Business Basics'
+  »100,000 Russian Soldiers Suddenly STOP Fighting… Then Something INSANE
+  Happens« (youtu.be/xmRfNJtZ7uo, 27:27) og Adam Mocklers »Watch Every Leader
+  Confront Trump ON THIS!« (youtu.be/6jyu7l-5ccU, 26:29) — med redaktørens
+  vinkel: »Fokus på chips og lign. inkludere g26 mødet i Florida og
+  verdenslederes udsklædning af Putin og Trumps nærmest demente tilstedeværelse
+  og støtte til Rusland«. Artikel: `articles/g20-florida-chips-putin-2026.html`
+  (kategori Udland & Sikkerhed · Reportage, 11 min, 14. dec. 2026 kl. 18:00,
+  `datePublished` 2026-12-14T18:00:00+01:00). Kildedisciplin (verificeret med
+  kilde og dato): motorkravet — kinesisk våbenmarkedsførers opkrævning af
+  1.600 Limbach L550E-motorer (~12.000 $/stk, ~19,2 mio. $) med sluttbrukererklæring
+  af 11. aug. 2026 til »mobile generator sæt« og Tatarstan-stempel (Defence Blog
+  9. dec., gengivet af Euromaidan Press/Global Defense Corp/NDTV; NDTVs forbehold
+  om kontoens verifikation og beløbets enhed indarbejdet) plus Reuters-precedentet
+  »industrielle køleenheder« til Kupol; chip-angrebet — Bolkhov-halvlederfabrikken
+  10. dec. (≈3 mio. enheder/år, forsyning til ≥19 forsvarsvirksomheder, 2 dræbte,
+  guvernør Klytsjkov) og OKB-Planeta i Velikij Novgorod 11.–12. dec. (printkort til
+  Iskander-M, Kinzhal, 700+ ansatte, RTI; Bloomberg/NV.ua/Kyiv Post/generalstaben —
+  videoens »Novograd« rettet til Velikij Novgorod); G20-rammen (Reuters: Burnham/
+  Merz/Macron/Meloni/Carneys konfrontationer af Putin på videolink, Lavrov stiv i
+  ansigtet, julevåbenhvile 24.–26. dec., Trumps udsagn; Al Jazeera: 16 gæstelande,
+  Zelenskyy udeladt; Guardian: mødet på præsidentens eget resort); Megaspeed-
+  tiltalen for Nvidia-chipsmugling og 2027-forsvarsloven (CBS/ABC/AP); desertørtallet
+  (Le Monde 13. dec.: 100.000+ kumulativt siden 2022 via Idite Lesom/Proshchai
+  Oruzhiye — videoens »pludselig« markeret som dramaturgi); russisk økonomi (Moscow
+  Times: bolighandler −12,3 %/−37,8 % Moskva; Izvestija/centralbanken: forfaldne lån
+  +43 %; Expert RA/Cbonds: obligationskonkurser højeste siden 2009). I «Hvad der kan
+  dokumenteres» mærket som kanalernes påstande: »100.000 stoppede pludselig«,
+  Business Basics' 10-virksomheder/9-regioner-optælling, regnemaskine-chipsene som
+  konkret metode, Ivashovs kollaps-profeti, videoens −45 % boligsalgskurve (modsagt
+  af de dokumenterede tal), Mocklers karakteristikker »old and deranged«/DSM-5 (den
+  redaktionelle vinkel om »nærmest demente tilstedeværelse« er ført som dokumenteret
+  adfærd — Trump der døser ved bordet, nu også pressefotodokumenteret — plus
+  kommentatorens karakteristik, ikke medicinsk faktapåstand) og navnet »G26« (alle
+  kilder siger G20; artiklen forklarer label-forskellen eksplicit). Ingen ordrette
+  citater fra de to videoværker (notat i kilder). Billeder (redaktørens ønske om
+  ægte »screenshots fra video tabeller mm.«): fem rigtige fotos/skærmbilleder med
+  synlige credits — hero: Trump ved G20-bordet (Getty Images via AFP/Hindustan
+  Times); Alabuga-droneproduktion (skærmbillede: TV Zvezda via Militarnyi, samme
+  fabriksmiljø videoerne viser); Bolkhov-røgen (Euromaidan Press); Planeta-branden
+  over Velikij Novgorod (skærmbillede: Exilenova+/Telegram via Euromaidan Press);
+  guldstatuen (AP/Julia Demaree Nikhinson) — plus delekort 1200×630 fra
+  G20-familiefotoet. Vide-thumbnails og motorcertifikatets tweet kunne ikke hentes
+  direkte (sandbox-netværk); autentisk materiale fra samme begivenheder er brugt i
+  stedet — aldrig fabrikerede skærmbilleder af faktiske begivenheder. Oversættelser:
+  fulde kuraterede SV/EN/NO-udgaver i `sprog-mirakler-2026.js` (ARTIKLER t/d/k +
+  KURATERET heroAlt/heroCap/bodyHtml, 6 sektioner + 4 figurer 1:1) efter «ingen
+  huller»-reglen. Wiring (nyeste øverst alle steder): meta-artikler.js (emner:
+  udland m.fl.), articles-index.js, edition-data.js, emner.js (udland),
+  rss.xml (item 1, `lastBuildDate` 14. dec. 18:00 +0100), sitemap.xml og
+  news-sitemap.xml; Model 7 rykket til nr 2. Verify-listen i `deploy-nordlysco.yml`
+  er skiftet til den nye sags URL'er (inkl. MP3'en, så deployet verificerer lyden)
+  — sammen med soft/hard-opdelingen af legacy-markup-advarslerne, som nu er
+  committet. MP3: render-run 49423883233 (manuel, ✓, Piper da_DK, 56 MP3 i alt,
+  7.361.306 bytes til denne sag) med HTTP-200-verifikation af samtlige filer; det
+  push-triggede tvilling-run 49423869681 faldt i netop det verifikationstrin, fordi
+  de to runs uploadede samtidigt mod FTP-proxyen — det manuelle run genskabte alt
+  og verificerede rent (lærdom: ét render-run ad gangen). Da genrenderingen ændrede
+  samtlige MP3-størrelser marginalt, er ALLE 55 rss-enclosure-længder synkroniseret
+  med `sizes.json` (commit 4170632, [skip ci]). Deploy-run 49429067563 ✓; live
+  verificeret: artikelside m. hero/credits/kilder/byline, RSS' første item,
+  sitemaps og «Seneste»-fladen som nr 1 via meta-artikler. Teknisk notat: det
+  lokale greb stod igen på ce15b45 med hele træet ulogget; repareret med `git fetch`
+  + `git reset --mixed` til origin-grenens top (e61046b) — identisk mønster med
+  Soares-notatet ovenfor. Platformens fetcher viser »Lydfilen er under produktion«
+  på artikelsiden (den kan ikke hente MP3-binærfiler; samme tekst ses på
+  Model 7-siden med verificeret lyd) — ikke en fejl; lydverifikation sker via
+  CI-kæden. Sprog-modulets indsatser syntaks-tjekket med `node --check` + runtime-
+  registreringstjek af `window.NORDLYS_INDHOLD`/`NORDLYS_KURATERET`.
