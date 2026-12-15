@@ -276,4 +276,18 @@ men **med billede til hver sag** og **eventuelt forfatter** på den henviste art
   a2d11ec). Da overskriften tales i MP3'en, kørte render-lyd automatisk igen
   (run 49433732580 ✓, g20-mp3 nu 7.356.708 bytes); alle 55 enclosures atter
   synkroniseret (commit 4043ad3), deploy-run 49437168864 ✓, live verificeret
-  (h1 + RSS nr 1 = ny titel).
+  (h1 + RSS nr 1 = ny titel). Note-flytning 15. dec. (redaktørens ønske):
+  methodenoten »Reportage. Gennemgangen…« er flyttet fra toppen til bunden af
+  artiklen i alle fire sprog (DA + SV/EN/NO i sprog-mirakler) og indrammet i
+  en boks med ¾ skriftstørrelse (`div.metode-note`, inline style — CSS'et
+  bor kun på serveren). Vigtig lære: wrapperen blev først `<aside>`, men
+  `render_audio.py`'s SKIP_TAGS indeholder `aside` (noten røg UD af MP3'en,
+  ~240 KB) og reader-tilstande/fetch-udtræk dropper også `<aside>` — derfor
+  `<div>`, som begge systemer behandler. Bevist lokalt med selve ekstraktoren
+  (noten i talen: ja, præcis 1 gang, sidst). Commits: f410a74 (flytning),
+  6e5a0e5 (aside→div), 6140564 (enclosures); render-run 49463312668 ✓
+  (g20-mp3 7.374.680 bytes m. noten), deploy-run 49467072097 ✓, live
+  verificeret (noten nederst i bund-uddrag). Teknisk: det lokale greb var
+  ATTER rullet tilbage til ce15b45 mellem sessionerne — denne gang opdagede
+  det forkerte commit før push (»create mode« + afvist push); repareret med
+  fetch + reset --mixed til origin (denne gang var remote det sande spejl).
