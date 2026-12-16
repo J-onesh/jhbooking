@@ -322,3 +322,35 @@ metode-noten skal ligge INDE i .article-body (extract_reading_text i
 render_audio.py fanger kun indhold dér — noten udenfor røg ud af talen, fanget
 af extract-test før push). Alt live-verificeret: artiklen (forside #1), rss,
 news-sitemap, sitemap, MP3-enclosure. Deploy-run 49614945743 ✓.
+
+15.12.2026 — NY SEKTION »KULTUR« + JOHN DALY-PORTRÆTTET (artikel: »Golfens
+Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona«,
+Kultur · Portræt, 15.12. kl. 19:00, 12 min). DA-brødtekst + kuraterede SV/EN/NO
+i sprog-mirakler (ARTIKLER + KURATERET, 1:1-paritet), indrammet faktaboks
+»Karrieren i tal« midt i artiklen (guld-ramme, normal skrift — husets
+indholdsboks-mønster) og metode-note nederst (¾ skrift). Billeder: Wanamaker-
+pokalen 1991 (Getty), Diet Coke 1999 (Daily Mail), Swilken Bridge 1995 (Getty),
+spraglede bukser 2025 (Sports Illustrated) + AI-delekort — alle krediterede.
+NY SEKTION: emner.js (NORDLYS_EMNER + NORDLYS_EMNE_STOF["kultur"]) giver
+automatisk dropdown via menu-emner.js; forside-sektion #kultur + nav-link; ny
+emne-side emne-kultur.html (FØRSTE emne-side i repoet — de øvrige lever kun på
+serveren som statiske lister; skabelon hentet via fetch-site-snapshot-grenen +
+git show origin/site-snapshot:<sti>). Haugaard-portrættet flyttet fra tech-ai
+(ind under Kultur; Daly øverst som sektionens nye hovedhistorie). NORDLYS_KAT
++ 'Kultur'/'Portræt'. Wiring: articles-index, edition-data, meta-artikler,
+emner, sprog, rss (pubDate 15.12. 19:00), news-sitemap, sitemap, verify-liste
+(14 URLs inkl. emne-kultur.html), ?v=20261215b i 60 HTML-filer. Værktøjer:
+tools/byg-daly-artikel.py + tools/wiring-daly*.py. Runs: render 49712837302 ✓
+(MP3 5.006.524 bytes; sizes.json a4a1808), deploys 49717012575 ✗ + 49718151054
+✓ + 49720016015 ✓ (emne-fix). Chain 4a1b9c3 → a4a1808 → 5554b05 → 6396d73 →
+d6b71c6. TRE LÆRINGER: (1) Simply.coms FTP-proxy kaster transiente upload-fejl —
+deploy-trinnet havde ingen retry, og ét curl-fald fejlede hele run'et; curl
+hærdet med --retry 3 --retry-delay 2 --retry-all-errors (6396d73). (2) Ikke-
+greedy regex mod statiske HTML-lister: `.*?\n  </div>` stoppede ved første
+indre </div> og lod gamle kort stå på emne-kultur.html — brug `.*` op til et
+entydigt slutanker (emne-fod), og husk at .replace() rammer ALLE forekomster
+(brødsmule-søgningen ramte to kort-labels). (3) fetch_page kan levere en
+forkortet ekstraktion (kun chrome, ingen artikel) — genhent med nyt ?v= før der
+konkluderes, at siden er i stykker. Alt live-verificeret med ?v=-busters:
+artiklen (begge chunks, metode-note sidst), forside #1, rss-top + enclosure,
+emne-kultur.html (2 kort), Kultur-dropdown i menuen.
