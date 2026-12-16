@@ -28,6 +28,11 @@ window.NORDLYS_EMNER = [
     "kort": "Myter, mysterier og historiens skjulte lag."
   },
   {
+    "slug": "kultur",
+    "navn": "Kultur",
+    "kort": "Portrætter, kulturhistorie og underholdningens bagland."
+  },
+  {
     "slug": "tech-ai",
     "navn": "Tech & AI",
     "kort": "Kunstig intelligens, regulering og teknologisk magt."
@@ -394,6 +399,22 @@ window.NORDLYS_EMNE_STOF = {
       "kategori": "Klima & Energi · Essay"
     }
   ],
+  "kultur": [
+    {
+      "url": "articles/john-daly-portraet-2026.html",
+      "titel": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
+      "dato": "2026-12-15",
+      "min": "12",
+      "kategori": "Kultur · Portræt"
+    },
+    {
+      "url": "articles/jacob-haugaard-portraet-2026.html",
+      "titel": "Englen bag tossen: Portræt af Jacob Haugaard",
+      "dato": "2026-12-02",
+      "min": "14",
+      "kategori": "Kultur · Portræt"
+    }
+  ],
   "tech-ai": [
   {
     "url": "articles/anthropic-model-7-sikkerhedsstop-2026.html",
@@ -408,13 +429,6 @@ window.NORDLYS_EMNE_STOF = {
       "dato": "2026-12-04",
       "min": "12",
       "kategori": "Tech & AI · Reportage"
-    },
-    {
-      "url": "articles/jacob-haugaard-portraet-2026.html",
-      "titel": "Englen bag tossen: Portræt af Jacob Haugaard",
-      "dato": "2026-12-02",
-      "min": "14",
-      "kategori": "Kultur · Portræt"
     },
     {
       "url": "articles/geneve-autonome-vaaben-draeberrobotter-2026.html",

@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
+    "cat": "Kultur · Portræt",
+    "url": "articles/john-daly-portraet-2026.html",
+    "tags": "john daly golf wild thing long john grip it and rip it persona portræt pga championship 1991 crooked stick the open 1995 st andrews costantino rocca wanamaker claret jug loudmouth diet coke cigaretter mullet spil gambling afvænning pga tour champions insperity sanford international 19 slag sean hannity anna cladakis fuzzi zoeller tiger woods arkansas dardanelle"
+  },
+  {
     "title": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
     "cat": "Udland & Sikkerhed · Reportage",
     "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",

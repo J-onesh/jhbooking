@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
+    "category": "Kultur · Portræt",
+    "date": "2026-12-15",
+    "author": "Jonas Håkansson",
+    "minutes": 12,
+    "image": "john-daly-portraet-2026/delekort-1200x630.jpg",
+    "alt": "AI-genereret delekort: sølvbæger, driver og golfbold",
+    "deck": "Niende reserve, natkørsel fra Memphis og en pokal fejret i en McDonald’s-limo. John Daly vandt to majors på fire år, tabte omkring 50 millioner dollar på spil og blev afvist af golfens etablissement — og af ingen andre end sig selv. Portrættet af den figur, der blev større end sit cv.",
+    "url": "articles/john-daly-portraet-2026.html",
+    "time": "19:00"
+  },
+  {
     "title": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
     "category": "Udland & Sikkerhed · Reportage",
     "date": "2026-12-15",

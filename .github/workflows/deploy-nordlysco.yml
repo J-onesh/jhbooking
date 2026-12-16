@@ -292,12 +292,13 @@ jobs:
       - name: Verificér efter upload (http-status på de nye/ændrede sider)
         run: |
           for url in \
-            "https://nordlysco.dk/articles/joe-kent-havana-syndrom-hustru-2026.html" \
-            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/delekort-1200x630.jpg" \
-            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/kent-familie-heather.jpg" \
-            "https://nordlysco.dk/assets/img/joe-kent-havana-syndrom-hustru-2026/joe-kent-x-video.jpg" \
-            "https://nordlysco.dk/assets/audio/joe-kent-havana-syndrom-hustru-2026.mp3" \
+            "https://nordlysco.dk/articles/john-daly-portraet-2026.html" \
+            "https://nordlysco.dk/emne-kultur.html" \
+            "https://nordlysco.dk/assets/img/john-daly-portraet-2026/delekort-1200x630.jpg" \
+            "https://nordlysco.dk/assets/img/john-daly-portraet-2026/hero-wanamaker-1991.jpg" \
+            "https://nordlysco.dk/assets/audio/john-daly-portraet-2026.mp3" \
             "https://nordlysco.dk/assets/js/sprog-mirakler-2026.js" \
+            "https://nordlysco.dk/assets/js/emner.js" \
             "https://nordlysco.dk/assets/js/edition-data.js" \
             "https://nordlysco.dk/assets/js/meta-artikler.js" \
             "https://nordlysco.dk/assets/js/articles-index.js" \

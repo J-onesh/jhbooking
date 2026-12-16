@@ -6,6 +6,32 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/john-daly-portraet-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
+    "kategori": "Kultur · Portræt",
+    "dato": "2026-12-15",
+    "tid": "19:00",
+    "min": 12,
+    "billede": "john-daly-portraet-2026/delekort-1200x630.jpg",
+    "alt": "AI-genereret delekort: sølvbæger, driver og golfbold",
+    "manchet": "Niende reserve, natkørsel fra Memphis og en pokal fejret i en McDonald’s-limo. John Daly vandt to majors på fire år, tabte omkring 50 millioner dollar på spil og blev afvist af golfens etablissement — og af ingen andre end sig selv. Portrættet af den figur, der blev større end sit cv.",
+    "emner": [
+      "kultur",
+      "sport",
+      "golf",
+      "john-daly",
+      "portræt",
+      "persona",
+      "pga-championship",
+      "the-open",
+      "pga-tour-champions",
+      "usa",
+      "spil",
+      "loudmouth"
+    ]
+  },
+  {
     "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",
