@@ -1,6 +1,18 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Hvorfor bliver rige mennesker onde? Musk ler midt i krigen, og Zuckerberg er det perfekte eksempel",
+    "category": "Kronik · Samfund & Teknologi",
+    "date": "2026-12-15",
+    "author": "Jonas Håkansson",
+    "minutes": 20,
+    "image": "hvorfor-bliver-rige-mennesker-onde-2026/delekort-1200x630.jpg",
+    "alt": "AI-genereret delekort: gyldne vægtskåle med en mikrofon i den ene og en lille overvågningsdrone i den anden",
+    "deck": "Den 28. februar 2026 faldt raketterne over Teheran, gengældelsen ramte israelske byer — og manden bag X fejrede, at platformen aldrig havde haft flere brugere. Det er ikke tilfældigt. Forskningen om rigdom og adfærd har i årevis forudsagt den slags fritfald, og Mark Zuckerberg er det skarpeste eksempel på, hvor systematisk det sker.",
+    "url": "articles/hvorfor-bliver-rige-mennesker-onde-2026.html",
+    "time": "22:00"
+  },
+  {
     "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
     "category": "Kultur · Portræt",
     "date": "2026-12-15",

@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Hvorfor bliver rige mennesker onde? Musk ler midt i krigen, og Zuckerberg er det perfekte eksempel",
+    "cat": "Kronik · Samfund & Teknologi",
+    "url": "articles/hvorfor-bliver-rige-mennesker-onde-2026.html",
+    "tags": "rigdom ondskab musk zuckerberg milliardærer empati rigdomspsykologi keltner piff kraus monopoly-eksperimentet vagusnerven anduril palantir lattice vaabenindustri deep state svingdor x meta instagram stemmeaktier aktionaerer ubs billionaire ambitions iran-krigen 2026 teheran netanyahu rogan hummus starlink hormuz midtvejsvalget kronik samfund teknologi"
+  },
+  {
     "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
     "cat": "Kultur · Portræt",
     "url": "articles/john-daly-portraet-2026.html",

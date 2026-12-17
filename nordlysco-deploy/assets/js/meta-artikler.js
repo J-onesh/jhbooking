@@ -6,6 +6,30 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/hvorfor-bliver-rige-mennesker-onde-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Hvorfor bliver rige mennesker onde? Musk ler midt i krigen, og Zuckerberg er det perfekte eksempel",
+    "kategori": "Kronik · Samfund & Teknologi",
+    "dato": "2026-12-15",
+    "tid": "22:00",
+    "min": 20,
+    "billede": "hvorfor-bliver-rige-mennesker-onde-2026/delekort-1200x630.jpg",
+    "alt": "AI-genereret delekort: gyldne vægtskåle med en mikrofon i den ene og en lille overvågningsdrone i den anden",
+    "manchet": "Den 28. februar 2026 faldt raketterne over Teheran, gengældelsen ramte israelske byer — og manden bag X fejrede, at platformen aldrig havde haft flere brugere. Det er ikke tilfældigt. Forskningen om rigdom og adfærd har i årevis forudsagt den slags fritfald, og Mark Zuckerberg er det skarpeste eksempel på, hvor systematisk det sker.",
+    "emner": [
+      "kronik-debat",
+      "tech-ai",
+      "samfund",
+      "rigdom",
+      "magt",
+      "musk",
+      "zuckerberg",
+      "vaabenindustri",
+      "psykologi",
+      "iran"
+    ]
+  },
+  {
     "url": "articles/john-daly-portraet-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",

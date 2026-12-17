@@ -509,6 +509,14 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "kronik-debat": [
+  {
+    "url": "articles/hvorfor-bliver-rige-mennesker-onde-2026.html",
+    "titel": "Hvorfor bliver rige mennesker onde? Musk ler midt i krigen, og Zuckerberg er det perfekte eksempel",
+    "dato": "2026-12-15",
+    "min": "20",
+    "kategori": "Kronik · Samfund & Teknologi"
+  },
+
     {
       "url": "articles/us-and-them-danmark-klogere-end-busreklamer-2026.html",
       "titel": "»Us and Them«: Danmark er klogere end banale busreklamer",
