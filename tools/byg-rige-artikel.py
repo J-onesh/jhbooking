@@ -176,7 +176,7 @@ BODY = '''    <nav aria-label="Brødkrumme" style="font-size:.7rem;color:var(--m
 
       <figure class="inline-fig">
         <img src="''' + IMG + '''lattice-anduril-skarmbillede.jpg''' + V + '''" width="1024" height="639" alt="Skærmbillede af Andurils Lattice-system: korts over terræn med droner, sporingspaneler og knapper mærket Classify og Engage">
-        <figcaption>Andurils kommandosystem Lattice: droner spores på kortet, og operatøren vælger mellem knapperne »Classify« og «Engage«. Systemet er kernen i hærens 20 milliarder dollars aftale fra marts 2026. Skærmbillede: Anduril Industries.</figcaption>
+        <figcaption>Andurils kommandosystem Lattice: droner spores på kortet, og operatøren vælger mellem knapperne »Classify« og »Engage«. Systemet er kernen i hærens 20 milliarder dollars aftale fra marts 2026. Skærmbillede: Anduril Industries.</figcaption>
       </figure>
 
       <p>Bag kontrakterne sidder menneskene. Brennan Center for Justice beskrev i marts 2026, hvordan en tidligere Anduril-chef blev godkendt som viceminister for hæren med ansvar for netop indkøb, og hvordan Trump-administrationen lod chefer fra Palantir, Meta, OpenAI og Thinking Machines indtræde som oberstløjtnanter i hæren. Microsofts kuldsejlede milliardkontrakt om soldaters briller blev givet videre til — Anduril. Og de klassificerede AI-programmer, der formentlig er de største, optræder slet ikke i de offentlige budgetter. Det er ikke en sammensværgelse med hætteklædte mænd. Det er en svingdør med regneark.</p>
