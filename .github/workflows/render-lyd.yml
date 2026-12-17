@@ -19,7 +19,7 @@ on:
   # og denne fil når det ikke før den er mergede ind i main. Indtil da startes
   # renderen ved push. Fjern evt. når filen merger til main.
   push:
-    branches: [arena/e6b4ec7f-jhbooking]
+    branches: [arena/63d4691c-jhbooking]
     paths:
       - 'tools/tts/**'
       - 'nordlysco-deploy/articles/**'
@@ -117,5 +117,5 @@ jobs:
             echo "Ingen ændring i sizes.json."
           else
             git commit -m "sizes.json: MP3-størrelser fra render-run"
-            git push origin HEAD:arena/e6b4ec7f-jhbooking
+            git push origin HEAD:arena/63d4691c-jhbooking
           fi
