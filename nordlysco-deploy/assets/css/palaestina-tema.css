@@ -41,3 +41,21 @@ header.masthead,
   border-radius: 2px;
   background: #fff;
 }
+
+/* Flag-banner: det danske og det palæstinensiske flag pryder siderne øverst */
+.flag-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0 4px;
+}
+.flag-banner svg {
+  width: 76px;
+  height: auto;
+  border: 1px solid rgba(0,0,0,0.28);
+  border-radius: 3px;
+  box-shadow: 0 1px 7px rgba(0,0,0,0.20);
+  background: #fff;
+}
+.flag-banner svg.flag-ps { width: 98px; }
