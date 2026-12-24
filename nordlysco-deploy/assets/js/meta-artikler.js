@@ -6,6 +6,24 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/hormuz-olie-ruter-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Hormuz er blevet Irans pressmiddel — men oliehandlen holder stand",
+    "kategori": "Udland & Sikkerhed · Kort nyt",
+    "dato": "2026-12-17",
+    "tid": "15:00",
+    "min": 3,
+    "manchet": "Iran ramte mindst otte tankskibe på et døgn, ifølge maritime sikkerhedskilder citeret af Reuters. Seks transporterede råolie. Det er den mest omfattende enkeltdagsbølge siden krigen mellem USA, Israel og Iran begyndte i februar.",
+    "emner": [
+      "udland",
+      "sikkerhed",
+      "iran",
+      "hormuz",
+      "olie",
+      "skibsfart"
+    ]
+},
+  {
     "url": "articles/john-daly-portraet-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",

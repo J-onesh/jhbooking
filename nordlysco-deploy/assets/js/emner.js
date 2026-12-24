@@ -154,6 +154,7 @@ window.NORDLYS_EMNE_STOF = {
     }
   ],
   "udland": [
+    {"url": "articles/hormuz-olie-ruter-2026.html", "titel": "Hormuz er blevet Irans pressmiddel — men oliehandlen holder stand", "dato": "2026-12-17", "min": "3", "kategori": "Udland & Sikkerhed · Kort nyt"},
     {
       "url": "articles/joe-kent-havana-syndrom-hustru-2026.html",
       "titel": "Et skjult våben mod hustruen? Havana-syndromet er tilbage i Washington",

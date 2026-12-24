@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Hent repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Sæt Python op
         uses: actions/setup-python@v5
@@ -47,11 +49,89 @@ jobs:
       - name: Hent dansk stemmefil (HuggingFace)
         run: python3 -m piper.download_voices da_DK-talesyntese-medium --data-dir tools/tts/models
 
-      - name: Render alle artikler til MP3
-        run: python3 tools/tts/render_audio.py --engine piper
+      - name: Render ny artikel til MP3 (eller hele biblioteket ved manuel kørsel)
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            mapfile -t artikler < <(git diff --name-only HEAD^ HEAD -- nordlysco-deploy/articles/ | grep -E '^nordlysco-deploy/articles/[^/]+\.html$' || true)
+            if [ "${#artikler[@]}" -eq 1 ]; then
+              slug=$(basename "${artikler[0]}" .html)
+              echo "Push indeholder én ny/ændret artikel: $slug — renderer kun denne."
+              python3 tools/tts/render_audio.py --engine piper --article "$slug" --force
+            else
+              echo "Push indeholder ${#artikler[@]} artikelændringer — renderer hele biblioteket for sikkerheds skyld."
+              python3 tools/tts/render_audio.py --engine piper --force
+            fi
+          else
+            python3 tools/tts/render_audio.py --engine piper --force
+          fi
 
       - name: Vis filstørrelser (bruges siden til RSS-enclosure)
         run: stat -c '%n %s bytes' nordlysco-deploy/assets/audio/*.mp3
+
+      - name: "REVISION: fuld filliste af hele /public_html/ før lyd-upload"
+        env:
+          FTP_HOST: ftp.simply.com
+          FTP_USER: ${{ secrets.NORDLYSCO_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.NORDLYSCO_FTP_PASSWORD }}
+        run: |
+          set -e
+          mkdir -p revision
+          out="revision/server-revision-$(date -u +%Y-%m-%d_%H%M).txt"
+          err=revision/curl-errors.txt
+          : > "$err"
+          curl -sS --connect-timeout 20 --ftp-ssl --insecure -u "$FTP_USER:$FTP_PASS" \
+            -X "LIST -R" "ftp://$FTP_HOST:21/public_html/" > "$out" 2>"$err" || true
+          if [ ! -s "$out" ]; then
+            : > "$out"
+            crawl() {
+              local dir="$1" listing line type name
+              listing=$(curl -sS --connect-timeout 20 --ftp-ssl --insecure -u "$FTP_USER:$FTP_PASS" \
+                -X MLSD "ftp://$FTP_HOST:21${dir}/" 2>>"$err") || return 1
+              while IFS= read -r line; do
+                [ -z "$line" ] && continue
+                type=$(printf '%s' "$line" | grep -oE 'type=[A-Za-z]+' | head -1 | cut -d= -f2)
+                name=$(printf '%s' "$line" | sed -E 's/^[^ ]*; //')
+                [ -z "$name" ] && continue
+                case "$type" in
+                  file) echo "FILE ${dir}/${name}" >> "$out" ;;
+                  dir) echo "DIR  ${dir}/${name}" >> "$out"; crawl "${dir}/${name}" ;;
+                esac
+              done <<< "$listing"
+            }
+            crawl /public_html
+          fi
+          test -s "$out" || { echo "::error::Ingen brugbar fuld server-filliste — upload stoppet."; exit 1; }
+          echo "Server revision: $(wc -l < "$out") linjer."
+
+      - name: "BACKUP: gem eksisterende MP3-filer, der bliver overskrevet"
+        env:
+          FTP_HOST: ftp.simply.com
+          FTP_USER: ${{ secrets.NORDLYSCO_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.NORDLYSCO_FTP_PASSWORD }}
+        run: |
+          set -e
+          mkdir -p backup-foer-upload
+          for fil in nordlysco-deploy/assets/audio/*.mp3; do
+            [ -e "$fil" ] || continue
+            navn=$(basename "$fil")
+            mkdir -p backup-foer-upload
+            if curl -fsS --connect-timeout 20 --ftp-ssl --insecure -u "$FTP_USER:$FTP_PASS" \
+              "ftp://$FTP_HOST:21/public_html/assets/audio/$navn" -o "backup-foer-upload/$navn"; then
+              echo "Backup OK: $navn"
+            else
+              rm -f "backup-foer-upload/$navn"
+              echo "Ingen eksisterende serverfil at overskrive: $navn"
+            fi
+          done
+
+      - name: Gem revision + lydbackup som artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-og-lydbackup-${{ github.run_id }}
+          path: |
+            revision/
+            backup-foer-upload/
+          retention-days: 90
 
       - name: Upload MP3 til serveren (FTPS; opretter mappe om nødvendigt)
         env:
@@ -63,9 +143,10 @@ jobs:
           fail=0
           : > upload-output.txt
           for fil in nordlysco-deploy/assets/audio/*.mp3; do
+            [ -e "$fil" ] || continue
             navn=$(basename "$fil")
             echo "Uploader: $navn"
-            curl -s --connect-timeout 20 --ftp-ssl --insecure --ftp-create-dirs \
+            curl -s --connect-timeout 20 --ftp-ssl --insecure --ftp-create-dirs --retry 3 --retry-delay 2 --retry-all-errors \
               -u "$FTP_USER:$FTP_PASS" \
               -T "$fil" \
               "ftp://$FTP_HOST:21/public_html/assets/audio/$navn" >> upload-output.txt 2>&1
@@ -79,7 +160,7 @@ jobs:
             echo "::error::En eller flere MP3-filer kunne ikke uploades."
             exit 1
           fi
-          echo "Alle MP3-filer uploadet."
+          echo "Alle genererede MP3-filer uploadet."
 
       - name: Verificér efter upload (http-status på de live MP3-filer)
         run: |
@@ -104,7 +185,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           python3 - <<'PY'
           import json, glob, os
-          sizes = {}
+          path = 'nordlysco-deploy/assets/audio/sizes.json'
+          try:
+              with open(path) as f:
+                  sizes = json.load(f)
+          except (FileNotFoundError, json.JSONDecodeError):
+              sizes = {}
           for p in sorted(glob.glob('nordlysco-deploy/assets/audio/*.mp3')):
               sizes[os.path.basename(p)] = os.path.getsize(p)
           os.makedirs('nordlysco-deploy/assets/audio', exist_ok=True)

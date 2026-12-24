@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Hormuz er blevet Irans pressmiddel — men oliehandlen holder stand",
+    "cat": "Udland & Sikkerhed · Kort nyt",
+    "url": "articles/hormuz-olie-ruter-2026.html",
+    "tags": "iran hormuz olie tankskibe strædet omanbugten irak basra forenede arabiske emirater usa blokade oliepriser"
+},
+  {
     "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
     "cat": "Kultur · Portræt",
     "url": "articles/john-daly-portraet-2026.html",

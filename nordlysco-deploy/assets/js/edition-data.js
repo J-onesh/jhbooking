@@ -1,6 +1,16 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Hormuz er blevet Irans pressmiddel — men oliehandlen holder stand",
+    "category": "Udland & Sikkerhed · Kort nyt",
+    "date": "2026-12-17",
+    "author": "Jonas Håkansson",
+    "minutes": 3,
+    "deck": "Iran ramte mindst otte tankskibe på et døgn, ifølge maritime sikkerhedskilder citeret af Reuters. Seks transporterede råolie. Det er den mest omfattende enkeltdagsbølge siden krigen mellem USA, Israel og Iran begyndte i februar.",
+    "url": "articles/hormuz-olie-ruter-2026.html",
+    "time": "15:00"
+},
+  {
     "title": "Golfens Wild Thing blev aldrig tæmmet: Portræt af John Daly og karrieren som persona",
     "category": "Kultur · Portræt",
     "date": "2026-12-15",
