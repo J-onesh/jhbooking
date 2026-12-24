@@ -59,3 +59,23 @@ header.masthead,
   background: #fff;
 }
 .flag-banner svg.flag-ps { width: 98px; }
+
+/* Faktaboks midt i artiklen + billeder i brødteksten (efter logbogens billedregler) */
+.factbox {
+  border: 2px solid #171717;
+  background: rgba(244,241,234,0.92);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.factbox h3 { margin-top: 0; }
+.article-body figure:not(.article-hero) { margin: 1.25rem 0; }
+.article-body figure:not(.article-hero) img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid rgba(0,0,0,0.22);
+}
+.article-body figure:not(.article-hero) figcaption {
+  font-size: 0.85em;
+  color: #3d3a33;
+  margin-top: 0.35rem;
+}
