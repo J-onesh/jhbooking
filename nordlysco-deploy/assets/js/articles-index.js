@@ -1,6 +1,12 @@
 /* Search index for Nordlys & Co. articles (newest first) */
 window.NORDLYS_INDEX = [
   {
+    "title": "Fra 1948 til i dag: Alle krigene mellem Israel, Palæstina og regionen",
+    "cat": "Udland · Analyse",
+    "url": "articles/israel-palaestina-dokumenteret-historie-2026.html",
+    "tags": "israel palæstina 1948 nakba delingsplan 1947 junikrigen 1967 besættelse oslo 1993 gaza vestbredden folkeret tabstal udland analyse historie"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "cat": "Udland · Dokumentation",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",

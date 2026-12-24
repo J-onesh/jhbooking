@@ -6,6 +6,19 @@
    edition-data.js, emner.js, rss.xml og sitemap.xml. */
 window.NORDLYS_META = [
   {
+    "url": "articles/israel-palaestina-dokumenteret-historie-2026.html",
+    "forfatter": "Jonas Håkansson",
+    "titel": "Fra 1948 til i dag: Alle krigene mellem Israel, Palæstina og regionen",
+    "kategori": "Udland · Analyse",
+    "dato": "2026-12-24",
+    "tid": "09:00",
+    "min": 18,
+    "billede": "gaza-whistleblowere-2026/jabalia-destruction.jpg",
+    "alt": "Ødelæggelser i Jabalia-lejren i Gazastriben",
+    "manchet": "Fra Nakba i 1948 over Junikrigen 1967 til Gaza-krigene og Iran i dag: hele historien om Israel, Palæstina og regionen fra Golanhøjderne over Jordan og Syrien til Iran — krigene, besættelsen og en konstruktiv vej ud. Af Jonas Håkansson.",
+    "emner": ["udland", "historie", "mellemoesten", "folkeret"]
+  },
+  {
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
     "forfatter": "Jonas Håkansson",
     "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
@@ -14,8 +27,8 @@ window.NORDLYS_META = [
     "tid": "14:00",
     "min": 9,
     "billede": "gaza-whistleblowere-2026/jabalia-destruction.jpg",
-    "alt": "Ødelæggelser efter israelsk bombardement af Jabalia-lejren i Gazastriben",
-    "manchet": "ITV-dokumentaren »Breaking Ranks: Inside Israel's War« bragte sjældne vidnesbyrd fra aktive og tidligere israelske soldater frem i offentligheden — om gabet mellem officiel doktrin og hverdagens praksis i Gaza.",
+    "alt": "Ødelæggelser i Jabalia-lejren i Gazastriben",
+    "manchet": "ITV-dokumentaren »Breaking Ranks: Inside Israel's War« bragte sjældne vidnesbyrd fra aktive og tidligere soldater fra den israelske hær (IDF) frem i offentligheden — om gabet mellem officiel doktrin og hverdagens praksis i Gaza.",
     "emner": [
       "udland",
       "mellemoesten",

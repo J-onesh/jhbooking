@@ -1,0 +1,43 @@
+/* Nordlys & Co. — Palæstina-tema: ruiner som baggrund (24. dec. 2026)
+   Bevidst nedtonet/gråt, så tekst forbliver læsbar. Ændrer ikke indholdet,
+   kun sidens baggrund. Billedet er det samme frit licenserede UNRWA-foto
+   (Hussein Jaber, CC BY-SA 4.0), som artiklen "Bag pigtråden" bruger. */
+html {
+  background: #f4f1ea;
+}
+body {
+  position: relative;
+  background: #f4f1ea;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/gaza-whistleblowere-2026/jabalia-destruction.jpg") center top / cover no-repeat;
+  filter: grayscale(1) blur(1.5px) brightness(1.06) contrast(0.92);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Baggrund: ruiner i Palæstina i stedet for København (mastheadens evt. baggrundsbillede overstyres) */
+header.masthead,
+.masthead {
+  background-color: #f4f1ea;
+  background-image: linear-gradient(rgba(244,241,234,0.90), rgba(244,241,234,0.90)), url("../img/gaza-whistleblowere-2026/jabalia-destruction.jpg");
+  background-size: cover, cover;
+  background-position: center, center top;
+  background-repeat: no-repeat;
+}
+/* Ét palæstinensisk flag ved siden af det danske (sprogskiftets flag-række) */
+.palestine-flag {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.35rem;
+}
+.palestine-flag svg {
+  border: 1px solid rgba(0,0,0,0.30);
+  border-radius: 2px;
+  background: #fff;
+}

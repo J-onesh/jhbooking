@@ -100,6 +100,13 @@ window.NORDLYS_EMNE_STOF = {
   ],
   "udland": [
     {
+      "url": "articles/israel-palaestina-dokumenteret-historie-2026.html",
+      "titel": "Fra 1948 til i dag: Alle krigene mellem Israel, Palæstina og regionen",
+      "dato": "2026-12-24",
+      "min": "18",
+      "kategori": "Udland · Analyse"
+    },
+    {
       "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
       "titel": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
       "dato": "2026-11-26",

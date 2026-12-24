@@ -1,14 +1,26 @@
 /* Nordlys & Co. — artikelrækkefølge til swipe- og bladr-navigation (nyeste først). Genereret fra meta-artikler.js. */
 window.NORDLYS_EDITION = [
   {
+    "title": "Fra 1948 til i dag: Alle krigene mellem Israel, Palæstina og regionen",
+    "category": "Udland · Analyse",
+    "date": "2026-12-24",
+    "author": "Jonas Håkansson",
+    "minutes": 18,
+    "image": "gaza-whistleblowere-2026/jabalia-destruction.jpg",
+    "alt": "Ødelæggelser i Jabalia-lejren i Gazastriben",
+    "deck": "Hele historien fra N-A-K-B-A i 1948 til i dag: alle krigene, besættelsen og undertrykkelsen — fra Golanhøjderne over Jordan og Syrien til Iran — fortalt i rækkefølge og med samme målestok for civile liv på begge sider.",
+    "url": "articles/israel-palaestina-dokumenteret-historie-2026.html",
+    "time": "09:00"
+  },
+  {
     "title": "Bag pigtråden: Hvad whistleblowere afslørede om Gazas uskrevne regler",
     "category": "Udland · Dokumentation",
     "date": "2026-11-26",
     "author": "Jonas Håkansson",
     "minutes": 9,
     "image": "gaza-whistleblowere-2026/jabalia-destruction.jpg",
-    "alt": "Ødelæggelser efter israelsk bombardement af Jabalia-lejren i Gazastriben",
-    "deck": "ITV-dokumentaren »Breaking Ranks: Inside Israel's War« bragte sjældne vidnesbyrd fra aktive og tidligere israelske soldater frem i offentligheden — om gabet mellem officiel doktrin og hverdagens praksis i Gaza.",
+    "alt": "Ødelæggelser i Jabalia-lejren i Gazastriben",
+    "deck": "ITV-dokumentaren »Breaking Ranks: Inside Israel's War« bragte sjældne vidnesbyrd fra aktive og tidligere soldater fra den israelske hær (IDF) frem i offentligheden — om gabet mellem officiel doktrin og hverdagens praksis i Gaza.",
     "url": "articles/bag-pigtraaden-gaza-whistleblowere-2026.html",
     "time": "14:00"
   },
