@@ -15,8 +15,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background: url("../img/gaza-whistleblowere-2026/jabalia-destruction.jpg") center top / cover no-repeat;
-  filter: grayscale(1) blur(1.5px) brightness(1.06) contrast(0.92);
-  opacity: 0.45;
+  filter: grayscale(1) blur(1px) brightness(1.06) contrast(0.92);
+  opacity: 0.62;
   pointer-events: none;
 }
 
@@ -24,7 +24,7 @@ body::before {
 header.masthead,
 .masthead {
   background-color: #f4f1ea;
-  background-image: linear-gradient(rgba(244,241,234,0.90), rgba(244,241,234,0.90)), url("../img/gaza-whistleblowere-2026/jabalia-destruction.jpg");
+  background-image: linear-gradient(rgba(244,241,234,0.73), rgba(244,241,234,0.73)), url("../img/gaza-whistleblowere-2026/jabalia-destruction.jpg");
   background-size: cover, cover;
   background-position: center, center top;
   background-repeat: no-repeat;
